@@ -92,7 +92,7 @@ import reorg  # noqa: E402  1~3장 (발표 원고 1~3장: 배경·조직개편·
 st.markdown(reorg.CSS, unsafe_allow_html=True)
 T = yaml.safe_load((ROOT / "config" / "theory.yaml").read_text(encoding="utf-8"))
 S = structures()
-LINK = {"시뮬레이션": "시뮬레이션", "에이전트 시뮬레이션": "에이전트_시뮬레이션"}
+LINK = {"에이전트 시뮬레이션": "에이전트_시뮬레이션"}   # H1~H5는 Home에서 판정만 보여 주고 따로 볼 페이지가 없다
 
 
 def html(s: str):
@@ -158,7 +158,7 @@ verdicts.setdefault("H6", ("페이지에서 실행", "행동마다 법령·조�
 NOTES = {  # 지지되지 않거나 부분 지지일 때 읽는 법
     "H3": "교권보호단도 상근 전담관 수가 고정이라 급증 때 주 담당 대기가 쌓입니다. 분산 구조는 원래 위원회 대기가 "
           "길어 급증 영향이 묻힙니다. 유기적 구조의 이점은 인력을 사안에 다시 묶을 수 있을 때 나타난다는 해석이 "
-          "가능합니다 (시뮬레이션 사이드바에서 상근 인원을 바꿔 확인).",
+          "가능합니다.",
     "H5": "인천형은 상주 변호사 2명이 먼저 붙어 인수인계가 줄지만, 위촉 지원단(43명)은 경기와 같이 일정 조율이 "
           "필요하다고 가정해 대기가 남습니다. 인천은 사안 규모가 경기의 약 4분의 1(2024 교보위 277건 대 1,054건)이라 "
           "사안당 평균으로 비교합니다. 적합성은 구조 하나가 아니라 인력 구성·규모와 함께 정해진다는 Van de Ven의 주장과 "
@@ -177,7 +177,8 @@ for h in T["hypotheses"]:
         f'<span class="v {CLS.get(v, "v-na")}">{v}</span></div>'
         f'<p class="claim">{h["claim"]}</p><div class="meta">비교: {h["compare"]}</div>'
         f'<div class="ev">{SRC.get(h["id"], SRC["*"])}{ev}</div>' + (f'<div class="note">{note}</div>' if note else "")
-        + f'<a class="go" href="{LINK.get(page, page)}" target="_self">{h["page"]}에서 보기 →</a></div>')
+        + (f'<a class="go" href="{LINK[page]}" target="_self">{h["page"]}에서 보기 →</a>' if page in LINK else "")
+        + "</div>")
 html(section("4-1", "가설과 검증", "기본 설정 · 60일 · 하루 3건 · 시드 7") +
      f'<div class="h-grid wide">{"".join(cards)}</div>'
      '<div class="h-note">판정은 기본 설정 시뮬레이션 결과를 규칙으로 읽은 것입니다. 근거 수치는 모두 '
@@ -202,13 +203,12 @@ conds = "".join(
                     ("2", "안정적 전담 인력", "상근 수와 비상근 응답성 · H5"),
                     ("3", "제도화", "업무매뉴얼 (조례 제25조)과 성과평가 · H4")])
 limits = "".join(f"<li>{x}</li>" for x in T["limits"])
-html(section("4-3", "결론: 실효성 조건과 한계", "시뮬레이터에서 조건을 켜고 끌 수 있음") +
+html(section("4-3", "결론: 실효성 조건과 한계", "시뮬레이션에서 조건을 켜고 끈 결과") +
      f'<div class="h-grid">{conds}</div>'
      f'<div class="h-card" style="margin-top:12px"><h4>한계</h4><ul class="h-limits">{limits}</ul></div>')
 
 # ── 05 둘러보기 ──
-pages = [("📊", "시뮬레이션", "시뮬레이션", "H1~H5: 구조·조건별 수백 건 비교, 관할 지도, 분석"),
-         ("🧭", "사안 추적", "시뮬레이션?view=trace", "1호 사안이 위원회 절차(서식 1~15)를 거치는 과정 (시뮬레이션 안 보기)"),
+pages = [("🗺️", "구조 지도", "구조_지도", "학교 위치, 관할 교육지원청, 교육부에서 학교까지 감독 구조 (경기·인천)"),
          ("🤖", "에이전트 시뮬레이션", "에이전트_시뮬레이션", "H6: 행동마다 법령·조례로 허용·차단 판정"),
          ("📈", "실측 분석", "실측_분석", "공공 원자료로 본 침해 추세, 시도 비교, 교권보호단 출범 효과"),
          ("📚", "근거 자료", "근거_자료", "법령·매뉴얼·서식, 데이터 출처와 API 상태")]
@@ -244,8 +244,7 @@ def _row(s: dict) -> dict:
 
 with tab_cmp:
     st.dataframe(pd.DataFrame([_row(s) for s in S.values()]).set_index("구조").T, width="stretch")
-    st.caption(":orange-badge[🧪 가정값 포함] 인원·응답 비율·개최 간격 중 출처가 없는 값은 가정값이며 시뮬레이션 "
-               "사이드바에서 바꿀 수 있습니다.")
+    st.caption(":orange-badge[🧪 가정값 포함] 인원·응답 비율·개최 간격 중 출처가 없는 값은 가정값입니다.")
 
 with tab_terms:
     st.markdown(
