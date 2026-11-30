@@ -186,7 +186,7 @@ terms:
   남부: South
   넓고 간접적으로 영향을 주는 사회·문화·정치·법적 조건: Broad, indirect social, cultural, political and legal conditions
   다양한 분야 전문인력을 전담관으로, 피해 교원 중심 사안별 지원체계: Experts from many fields as officers; case-by-case, victim-centered support
-  다툼 사과 지도 후 아동학대 신고 (전북 군산 중학교, 2024, 사실 기반): Child-abuse report after guiding an apology (Gunsan middle school, 2024, fact-based)
+  다툼 사과 지도 후 아동학대 신고 (전북 군산 중학교, 2024.3, 사실 기반): Child-abuse report after guiding an apology (Gunsan middle school, 2024.3, fact-based)
   대전 용산초 교사 사망 (대전, 2023.9, 사실 기반): Death of a Yongsan Elementary teacher (Daejeon, 2023.9, fact-based)
   대중적 관심을 보여 주는 보조 사례 (직접 원인으로 단정하지 않음): Side example of public attention (not claimed as a direct cause)
   도움·연결: Help / link
@@ -284,7 +284,7 @@ terms:
   실행하면 인물마다 몇 번 움직였는지 함께 표시돼요.: After a run, each character shows how many times it acted.
   실험 설정: Experiment settings
   '실험 조건: 비교하는 네 가지 구조': 'Experimental conditions: four structures compared'
-  싸움 지도 후 아동학대 신고·맞소송 (광주, 2022~2023, 사실 기반): Child-abuse report and counter-suit after breaking up a fight (Gwangju, 2022–2023, fact-based)
+  싸움 지도 후 아동학대 신고·맞소송 (광주, 2022.4~2023.6, 사실 기반): Child-abuse report and counter-suit after breaking up a fight (Gwangju, 2022.4–2023.6, fact-based)
   악성 민원에 교육청은 어떻게 대응하나요?: How does the office respond to abusive complaints?
   악성민원 학부모 상대 교감 손해배상 승소 (전주 초등, 2026.5, 사실 기반): Vice-principal wins damages against an abusive parent (Jeonju elementary, 2026.5, fact-based)
   안정적 전담 인력: Stable dedicated staff
@@ -675,7 +675,7 @@ terms:
   ? 학교알리미 '학교폭력 심의 결과' 공시(전국 초·중·고 약 1만 2천 곳)를 시도별로 더했습니다. 4월 공시는 전 학년도 실적이라 공시연도에서 1을 뺀 학년도로 표시합니다. 공시 원자료는 학교알리미 화면에만 있어 공개 집계(school-violence-map)에서 받았습니다.
   : School Info 'school-violence committee results' disclosures (about 12,000 schools nationwide) summed by province. April disclosures cover the previous school year, so they are shown as disclosure year minus 1. Raw disclosures exist only on School Info screens, so they come from a public aggregation (school-violence-map).
   학교알리미 Open API에는 학교폭력 심의 결과 항목이 없어, 이 키는 연도별 학생 수(분모)에만 씁니다.: The School Info Open API has no school-violence results, so this key is used only for student counts by year (the denominator).
-  학부모의 수업 중 교사 폭행 (인천, 2021 / 2023.11 1심, 사실 기반): Parent assaults a teacher during class (Incheon, 2021 / first ruling 2023.11, fact-based)
+  학부모의 수업 중 교사 폭행 (인천, 2021.11 / 2023.11 1심, 사실 기반): Parent assaults a teacher during class (Incheon, 2021.11 / first ruling 2023.11, fact-based)
   학생 간 다툼을 중재한 교사가 학부모로부터 악성 민원과 소송을 당함. 교육감이 1호 사안으로 지정하고 학부모를 형사 고발. [경인일보 8.10, 연합뉴스]: A teacher who mediated a fight between students faces abusive complaints and a lawsuit from a parent. The superintendent designates it Case No. 1 and files a criminal complaint against the parent. [Kyeongin Ilbo 8.10, Yonhap]
   '학생 수: KESS 시도별 학생수 (초+중+고, 4.1. 기준). 해당 연도 초·중·고 학생 수(4.1. 기준)로 나눴습니다.': 'Students: KESS students by province (elementary + middle + high, as of 4.1.). Divided by that year''s K-12 student count (as of 4.1.).'
   학생·가정에 대한 상담·복지 연계가 부족하면 교사–학부모 대립이 심해질 수 있다 (허프포스트코리아). 시뮬레이터는 이 부분을 다루지 않는다.: Without counseling and welfare links for students and families, teacher–parent conflict can deepen (HuffPost Korea). The simulator does not cover this.
