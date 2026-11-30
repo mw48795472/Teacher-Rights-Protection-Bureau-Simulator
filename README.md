@@ -55,6 +55,16 @@ python -m collector.pipeline   # 지식베이스 만들기 (키가 없으면 시
 streamlit run app/Home.py
 ```
 
+### Docker로 실행
+
+파이썬 설치 없이 Docker Desktop만으로 띄울 수 있습니다. 처음 하는 분은 [docs/DOCKER.md](docs/DOCKER.md)를 순서대로 따라 하세요.
+
+```bash
+cp .env.example .env        # 키 입력 (선택)
+docker compose up --build -d
+# 브라우저에서 http://localhost:8501
+```
+
 ## 키 설정 (`.env`)
 
 | 변수 | 용도 | 없으면 |
