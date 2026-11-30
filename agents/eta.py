@@ -10,8 +10,8 @@ from __future__ import annotations
 import threading
 from collections import deque
 
-CALLS_PER_TURN = 1.4     # 최대 행동 22회 기준 교권보호단 31회 호출 (행위자 25 + 심사 6)
-DEFAULT_CALL_SEC = 5.0   # 실측 전 가정값 (effort low, 구조화 출력). 실측이 쌓이면 쓰지 않는다
+CALLS_PER_TURN = 1.45    # 최대 행동 20회 기준 교권보호단 29회 호출 (행위자 23 + 심사 6)
+DEFAULT_CALL_SEC = 5.0   # 실측 전 가정값 (effort low, 구조화 출력, 조연은 Haiku라 더 빠를 수 있음). 실측이 쌓이면 쓰지 않는다
 
 _runs: deque[tuple[int, float, int]] = deque(maxlen=20)  # (최대 행동 수, 걸린 초, 호출 수)
 _lock = threading.Lock()

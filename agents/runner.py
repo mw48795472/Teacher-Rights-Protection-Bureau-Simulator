@@ -40,6 +40,7 @@ class AgentRun:
     case_text: str
     turns: list[Turn]
     closed: bool
+    skipped_waits: int = 0   # 할 일이 없을 게 뻔해 Claude를 부르지 않고 넘긴 차례 수
 
     @property
     def metrics(self) -> dict:
@@ -84,6 +85,8 @@ def case_text(spec: dict) -> str:
 
 
 MAX_TURNS = 25  # 한 구조에서 행동은 최대 25회
+DEFAULT_TURNS = 20  # 화면 기본값 (한 번 실행을 1분대로)
+WAIT_REASK_AFTER = 3  # '지켜본다'로 대기한 조연은 요청이 오거나 행동이 이만큼 더 쌓여야 다시 묻는다
 
 
 def run_agents(spec: dict, structure_key: str, retriever: Retriever, max_turns: int = 16,
@@ -98,6 +101,8 @@ def run_agents(spec: dict, structure_key: str, retriever: Retriever, max_turns: 
     history: list[str] = []
     turns: list[Turn] = []
     closed = False
+    waited_at: dict[str, int] = {}   # 대기('기타')를 고른 역할 → 그때의 진행 기록 길이
+    skipped = 0
 
     def enqueue(role: str, front: bool = False):
         if role not in s.roles:
@@ -114,9 +119,18 @@ def run_agents(spec: dict, structure_key: str, retriever: Retriever, max_turns: 
         if not queue:
             queue.append(s.lead)
         actor = queue.popleft()
+        # 방금 '지켜본다'로 대기한 역할에게 그 뒤 구체적인 요청(차단 뒤 대안·후속 절차)이 오지 않았고
+        # 행동도 WAIT_REASK_AFTER개 미만으로 쌓였다면 또 대기할 가능성이 크다. 단순 알림(notify)만으로는 다시 묻지 않고
+        # 이 차례는 Claude를 부르지 않고 넘긴다 (버려지는 호출 줄이기)
+        if (actor != s.lead and actor in waited_at and not hints.get(actor)
+                and len(history) - waited_at[actor] < WAIT_REASK_AFTER):
+            skipped += 1
+            continue
         action, amode = agents[actor].decide(text, history, hints.pop(actor, []), n + 1)
         if action.intent == "기타" and actor != s.lead:
+            waited_at[actor] = len(history)
             continue   # '지켜본다'·'기다린다' 같은 대기는 장면으로 치지 않고 심사도 하지 않는다 (실행 시간 단축)
+        waited_at.pop(actor, None)
         n += 1
         review = compliance.review(actor, action, text, history)
         v = review.verdict
@@ -155,4 +169,4 @@ def run_agents(spec: dict, structure_key: str, retriever: Retriever, max_turns: 
             on_turn(turn)
         if closed:
             break
-    return AgentRun(structure_key, text, turns, closed)
+    return AgentRun(structure_key, text, turns, closed, skipped)

@@ -24,6 +24,16 @@ def model_name() -> str:
     return os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 
 
+def minor_model_name() -> str:
+    """조연 인물(주 담당·피해 교원·학부모가 아닌 역할)의 행위자 모델. 짧은 행동 하나를 고르는 일이라 빠른 모델을 쓴다."""
+    return os.environ.get("ANTHROPIC_MINOR_MODEL", "claude-haiku-5-5")
+
+
+def _supports_fallback(model: str) -> bool:
+    # Haiku는 서버 측 refusal fallback이 없다 (보내면 거절된다)
+    return not model.startswith("claude-haiku")
+
+
 _client = None
 _client_lock = threading.Lock()
 
@@ -41,6 +51,7 @@ def _get_client():
 class CallStat:
     schema: str
     seconds: float
+    model: str = ""
     input_tokens: int = 0
     cache_read: int = 0
     cache_write: int = 0
@@ -69,8 +80,8 @@ def stats_summary() -> dict:
             "캐시 적중률": round(sum(x.cache_read for x in xs) / prompt, 3) if prompt else 0.0}
 
 
-def _record(schema: str, seconds: float, usage) -> None:
-    st = CallStat(schema, seconds)
+def _record(schema: str, seconds: float, usage, model: str = "") -> None:
+    st = CallStat(schema, seconds, model)
     if usage is not None:
         st.input_tokens = usage.input_tokens or 0
         st.cache_read = getattr(usage, "cache_read_input_tokens", 0) or 0
@@ -81,7 +92,7 @@ def _record(schema: str, seconds: float, usage) -> None:
 
 
 def call_structured(system: str, user: str, schema: type[T], effort: str = "medium",
-                    max_tokens: int = 8000, context: str = "") -> T:
+                    max_tokens: int = 8000, context: str = "", model: str | None = None) -> T:
     """context: 한 실행 안에서 바뀌지 않는 앞부분(조직 구조·사안 등). 주면 system과 함께 캐시한다.
 
     프롬프트 캐싱은 앞부분이 바이트 단위로 같아야 적중하므로, 매 호출 달라지는 내용(진행 기록·심사할 행동)은
@@ -95,20 +106,21 @@ def call_structured(system: str, user: str, schema: type[T], effort: str = "medi
     if context:
         content.append({"type": "text", "text": context, "cache_control": {"type": "ephemeral"}})
     content.append({"type": "text", "text": user})
+    model = model or model_name()
+    extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"} if _supports_fallback(model) else {}
     t0 = time.perf_counter()
     try:
         resp = _get_client().beta.messages.parse(
-            model=model_name(),
+            model=model,
             max_tokens=max_tokens,
             # system은 역할·심사관마다 고정이라 캐시 지점을 둔다 (context가 바뀌어도 system 부분은 다시 쓴다)
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             output_config={"effort": effort},
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
             messages=[{"role": "user", "content": content}],
             output_format=schema,
+            **extra,
         )
-        _record(schema.__name__, time.perf_counter() - t0, getattr(resp, "usage", None))
+        _record(schema.__name__, time.perf_counter() - t0, getattr(resp, "usage", None), model)
     except anthropic.RateLimitError as e:
         raise LLMUnavailable(f"요청 한도 초과: {e}") from e
     except anthropic.APIStatusError as e:
