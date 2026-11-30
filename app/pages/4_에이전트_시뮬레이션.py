@@ -127,42 +127,42 @@ if rows:
             st.markdown(f"**{digest.VERDICT_TEXT.get(r['판정'], r['판정'])}**")
             st.caption(f"{r['가설']} · {r['이론']}  \n예측: {r['예측']}")
 
-# ── 자세히 보기: 켰을 때만, 고른 구조 하나만 그린다 (요소 수를 줄여 화면을 가볍게) ──
+# ── 대본: 실행하면 바로 보인다 (실행 전에는 위 st.stop()에서 멈춰 나오지 않음) ──
 st.divider()
-if not st.toggle("📜 자세히 보기 (대본·판정 로그·수치)", value=False):
-    st.stop()
-d1, d2 = st.columns([2, 3])
-dk = d1.selectbox("구조", list(runs), format_func=lambda k: STRUCTURES[k].name)
-view = d2.radio("보기", ["판정 로그", "대본", "수치 표"], horizontal=True)
+st.subheader("🎬 대본")
+dk = st.selectbox("구조", list(runs), format_func=lambda k: STRUCTURES[k].name) if len(runs) > 1 else next(iter(runs))
 run = runs[dk]
-docs = {d.id: d for d in retriever().docs}
+sc_ = build_script(run, spec["name"])
+text = script_text(sc_)
+data_label("agent", "대본 전체가 가상 장면입니다. 실존 인물·실제 사건 기록이 아닙니다.")
+st.html(drama_styles.html(sc_, "webtoon"))
+b1, b2 = st.columns(2)
+b1.download_button("대본 내려받기 (.txt)", text, file_name=f"drama_{dk}.txt", width="stretch")
+if b2.button("Claude로 각색하기", disabled=not llm_enabled(), width="stretch",
+             help=None if llm_enabled() else "ANTHROPIC_API_KEY가 있어야 합니다"):
+    with st.spinner("각색 중..."):
+        out, ok = adapt(text)
+    st.session_state[f"adapted-{dk}"] = out if ok else "각색에 실패했습니다. 잠시 뒤 다시 시도해 주세요."
+if st.session_state.get(f"adapted-{dk}"):
+    st.markdown(st.session_state[f"adapted-{dk}"])
 
-if view == "판정 로그":
-    rows = []
-    for t in run.turns:
-        a, v = t.review.action, t.review.verdict
-        rows.append({"#": t.n, "인물": t.actor, "행동": a.intent, "판정": v.decision, "분류": v.category,
-                     "이유": "" if v.decision == "허용" and v.category == "적법" else v.reason,
-                     "근거": ", ".join(docs[c].title for c in v.cited_ids if c in docs)})
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    st.download_button("로그 JSON 내려받기", json.dumps(run.to_dict(), ensure_ascii=False, indent=2),
-                       file_name=f"agent_run_{dk}.json", mime="application/json")
-elif view == "대본":
-    sc_ = build_script(run, spec["name"])
-    text = script_text(sc_)
-    data_label("agent", "대본 전체가 가상 장면입니다. 실존 인물·실제 사건 기록이 아닙니다.")
-    st.html(drama_styles.html(sc_, "webtoon"))
-    b1, b2 = st.columns(2)
-    b1.download_button("대본 내려받기 (.txt)", text, file_name=f"drama_{dk}.txt", width="stretch")
-    if b2.button("Claude로 각색하기", disabled=not llm_enabled(), width="stretch",
-                 help=None if llm_enabled() else "ANTHROPIC_API_KEY가 있어야 합니다"):
-        with st.spinner("각색 중..."):
-            out, ok = adapt(text)
-        st.session_state[f"adapted-{dk}"] = out if ok else "각색에 실패했습니다. 잠시 뒤 다시 시도해 주세요."
-    if st.session_state.get(f"adapted-{dk}"):
-        st.markdown(st.session_state[f"adapted-{dk}"])
-else:
-    summary = {STRUCTURES[k].name: {m: ("예" if v is True else "아니오" if v is False else v) for m, v in r.metrics.items()}
-               for k, r in runs.items()}
-    st.dataframe(pd.DataFrame(summary).astype(str), width="stretch")
-    st.markdown("\n".join(f"- {x}" for x in insights.agent_runs({STRUCTURES[k].name: r.metrics for k, r in runs.items()})))
+# ── 판정 로그: 행동별 판정과 구조별 수치를 한 화면에. 켰을 때만 그린다 (요소 수를 줄여 화면을 가볍게) ──
+st.divider()
+if not st.toggle("📜 판정 로그 자세히 보기", value=False):
+    st.stop()
+docs = {d.id: d for d in retriever().docs}
+st.markdown("**행동별 판정** (위 대본에서 고른 구조)")
+rows = []
+for t in run.turns:
+    a, v = t.review.action, t.review.verdict
+    rows.append({"#": t.n, "인물": t.actor, "행동": a.intent, "판정": v.decision, "분류": v.category,
+                 "이유": "" if v.decision == "허용" and v.category == "적법" else v.reason,
+                 "근거": ", ".join(docs[c].title for c in v.cited_ids if c in docs)})
+st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+st.download_button("로그 JSON 내려받기", json.dumps(run.to_dict(), ensure_ascii=False, indent=2),
+                   file_name=f"agent_run_{dk}.json", mime="application/json")
+st.markdown("**구조별 판정 수치**")
+summary = {STRUCTURES[k].name: {m: ("예" if v is True else "아니오" if v is False else v) for m, v in r.metrics.items()}
+           for k, r in runs.items()}
+st.dataframe(pd.DataFrame(summary).astype(str), width="stretch")
+st.markdown("\n".join(f"- {x}" for x in insights.agent_runs({STRUCTURES[k].name: r.metrics for k, r in runs.items()})))
