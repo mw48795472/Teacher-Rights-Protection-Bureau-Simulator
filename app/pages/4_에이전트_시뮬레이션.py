@@ -10,7 +10,7 @@ from common import data_label, llm_badge, retriever, scenario_kind, scenarios
 from agents import llm as agent_llm
 from agents.llm import llm_enabled, model_name, reset_stats, stats_summary
 from agents.roles import STRUCTURES
-from agents import digest, eta, relmap
+from agents import digest, drama_styles, eta, relmap
 from agents.drama import adapt, build_script, script_text
 from agents.runner import MAX_TURNS, run_agents
 from sim import insights
@@ -147,7 +147,7 @@ elif view == "대본":
     sc_ = build_script(run, spec["name"])
     text = script_text(sc_)
     data_label("agent", "대본 전체가 가상 장면입니다. 실존 인물·실제 사건 기록이 아닙니다.")
-    st.code(text, language=None, wrap_lines=True)
+    st.html(drama_styles.html(sc_, "webtoon"))
     b1, b2 = st.columns(2)
     b1.download_button("대본 내려받기 (.txt)", text, file_name=f"drama_{dk}.txt", width="stretch")
     if b2.button("Claude로 각색하기", disabled=not llm_enabled(), width="stretch",

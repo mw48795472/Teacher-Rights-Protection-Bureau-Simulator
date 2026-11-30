@@ -2,7 +2,7 @@
 
 - screenplay : 시나리오 원고   (나눔명조 · 흰 원고지, 장면 번호 여백, 인물 이름 가운데)
 - chat       : 메신저 대화     (Noto Sans KR · 말풍선, 피해 교원은 오른쪽, 판정은 가운데 알림)
-- webtoon    : 웹툰 컷         (도현·주아 · 장면마다 컷 테두리, 말풍선, 판정은 도장)
+- webtoon    : 웹툰 컷         (주아·고운돋움·도현 · 세로 스크롤 컷, 인물 일러스트와 말풍선, 판정은 손글씨 효과음)
 - novel      : 소설 문단       (고운바탕 · 지문은 서술, 대사는 따옴표, 막마다 첫 글자 장식)
 - stage      : 무대·방송 자막  (나눔고딕·송명 · 어두운 무대 카드, 판정은 하단 자막 띠)
 
@@ -11,9 +11,11 @@ html(script, style) 은 st.html 에 바로 넣을 수 있는 HTML 조각(<style>
 """
 from __future__ import annotations
 
+import base64
 from html import escape
 
 from .drama import Scene, Script
+from . import relmap_styles
 from .relmap import GROUP, NODE
 
 STYLES = {"screenplay": "A. 시나리오 원고", "chat": "B. 메신저 대화", "webtoon": "C. 웹툰 컷",
@@ -22,7 +24,7 @@ STYLES = {"screenplay": "A. 시나리오 원고", "chat": "B. 메신저 대화",
 FONTS = {
     "screenplay": "Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@400;700",
     "chat": "Noto+Sans+KR:wght@400;500;700",
-    "webtoon": "Do+Hyeon&family=Jua&family=Gaegu:wght@400;700",
+    "webtoon": "Do+Hyeon&family=Jua&family=Gaegu:wght@700&family=Gowun+Dodum",
     "novel": "Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@800",
     "stage": "Nanum+Gothic:wght@400;700;800&family=Song+Myung",
 }
@@ -65,7 +67,8 @@ def _eun(word: str) -> str:
 
 
 def _font_link(style: str) -> str:
-    return f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONTS[style]}&display=swap">'
+    # st.html 은 <link> 를 걸러 낼 수 있어 <style> 안의 @import 로 읽는다
+    return f"<style>@import url('https://fonts.googleapis.com/css2?family={FONTS[style]}&display=swap');</style>"
 
 
 # ── A. 시나리오 원고 ─────────────────────────────────────────
@@ -145,42 +148,76 @@ def _chat(sc: Script) -> str:
 
 
 # ── C. 웹툰 컷 ──────────────────────────────────────────────
+# 세로 스크롤 웹툰처럼: 컷 사이를 넉넉히 띄우고, 인물 얼굴(일러스트)을 번갈아 좌우에 두며,
+# 말풍선 꼬리가 말하는 사람을 가리킨다. 지문은 네모 해설 칸, 판정은 컷 귀퉁이의 손글씨 효과음.
+_SKY = {"학부모의 집 / 전화": "#fde8e4", "교실, 방과 후": "#fff3d6", "교장실": "#eceff3", "학교 복도": "#e9f1fb",
+        "경찰서": "#e3e8f4", "교육감실": "#efe9fb", "교육지원청 회의실": "#e5f5ef"}
+
+
+def _face_svg(actor: str, uid: str, size: int = 76) -> str:
+    r = size / 2 - 2
+    c = _color(actor)
+    role = actor if actor in relmap_styles.ROLE_ICON else "학교장"
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">'
+           f'<circle cx="{size / 2}" cy="{size / 2}" r="{r}" fill="#fff"/>'
+           + relmap_styles.node("illust", role, size / 2, size / 2, r, c, False, True, uid) + "</svg>")
+    # st.html 은 인라인 <svg> 를 걸러 내므로 그림 파일(data URI)로 넣는다
+    return f'<img alt="" width="{size}" height="{size}" src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">'
+
+
 def _webtoon(sc: Script) -> str:
     css = """
-.wt{font-family:'Jua',sans-serif;background:#fff;max-width:560px;margin:0 auto;padding:22px 18px;color:#111}
-.wt h1{font-family:'Do Hyeon',sans-serif;font-size:30px;margin:0;text-align:center;line-height:1.2}
-.wt .log{font-family:'Gaegu',cursive;font-size:19px;font-weight:700;text-align:center;color:#555;margin:4px 0 18px}
-.wt h2{font-family:'Do Hyeon';font-size:22px;background:#111;color:#fff;display:inline-block;padding:2px 14px;transform:rotate(-1.5deg);margin:22px 0 10px}
-.wt .cut{position:relative;border:3px solid #111;border-radius:4px;margin:0 0 14px;padding:14px 16px 16px;min-height:120px;
- background:linear-gradient(180deg,#fff 0,#fff 60%,var(--tint) 100%)}
-.wt .place{position:absolute;top:-3px;left:-3px;background:#ffe14d;border:3px solid #111;font-family:'Do Hyeon';font-size:14px;padding:1px 8px}
-.wt .no{position:absolute;top:6px;right:10px;font-family:'Do Hyeon';color:#bbb;font-size:13px}
-.wt .nar{font-family:'Jua';font-size:14.5px;color:#333;margin:22px 0 10px;background:#fffbe0;border:2px solid #111;padding:4px 10px;display:inline-block;max-width:92%}
-.wt .who{display:flex;align-items:flex-end;gap:10px}
-.wt .face{width:54px;height:54px;border-radius:50%;border:3px solid #111;color:#fff;font-family:'Do Hyeon';font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
-.wt .bal{position:relative;background:#fff;border:3px solid #111;border-radius:22px;padding:10px 16px;font-size:18px;line-height:1.45}
-.wt .bal:before{content:'';position:absolute;left:-14px;bottom:12px;border:8px solid transparent;border-right:12px solid #111}
-.wt .shout{border-radius:6px;font-family:'Do Hyeon';font-size:20px;background:#fff0f0}
-.wt .stamp{position:absolute;right:14px;bottom:10px;font-family:'Do Hyeon';font-size:22px;border:4px solid;padding:0 10px;border-radius:6px;transform:rotate(-8deg);background:rgba(255,255,255,.85)}
-.wt .note{font-family:'Jua';font-size:14px;margin-top:10px}
-.wt .end{border:3px solid #111;background:#111;color:#fff;padding:14px 16px;font-family:'Jua';font-size:16px;line-height:1.6;margin-top:10px}
+.wt{font-family:'Jua',sans-serif;background:#fff;max-width:560px;margin:0 auto;padding:30px 0 10px;color:#222}
+.wt .ttl{font-family:'Do Hyeon',sans-serif;font-size:28px;font-weight:400;margin:0 22px;text-align:center;line-height:1.25}
+.wt .log{font-family:'Gowun Dodum',sans-serif;font-size:14px;text-align:center;color:#888;margin:8px 30px 10px}
+.wt .ch{font-family:'Do Hyeon';font-size:19px;color:#555;text-align:center;margin:46px 0 22px;letter-spacing:.06em}
+.wt .ch:before,.wt .ch:after{content:'';display:inline-block;width:34px;height:2px;background:#ccc;vertical-align:middle;margin:0 12px}
+.wt .cut{position:relative;margin:0 14px 34px;border:2px solid #2b2b2b;border-radius:3px;padding:16px 16px 20px;
+ background:linear-gradient(180deg,var(--sky) 0,#fff 78%);overflow:hidden}
+.wt .cut.blk{background:repeating-linear-gradient(135deg,#f6f6f6 0 10px,#fff 10px 20px)}
+.wt .box{font-family:'Gowun Dodum',sans-serif;font-size:13.5px;line-height:1.55;background:#fffdf3;border:1.5px solid #2b2b2b;
+ padding:6px 10px;display:inline-block;max-width:70%;box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+.wt .box small{display:block;color:#999;font-size:11.5px;margin-bottom:1px}
+.wt .who{display:flex;align-items:flex-end;gap:14px;margin-top:18px}
+.wt .who.r{flex-direction:row-reverse}
+.wt .face{flex:none;text-align:center;font-family:'Gowun Dodum';font-size:11.5px;color:#666}
+.wt .face img{display:block;margin:0 auto}
+.wt .bal{position:relative;background:#fff;border:2px solid #2b2b2b;border-radius:28px;padding:12px 18px;font-size:17px;line-height:1.5;
+ margin-bottom:34px;max-width:72%}
+.wt .bal:after{content:'';position:absolute;bottom:-11px;left:26px;width:18px;height:18px;background:#fff;border-right:2px solid #2b2b2b;
+ border-bottom:2px solid #2b2b2b;transform:skewX(-35deg) rotate(30deg)}
+.wt .r .bal:after{left:auto;right:26px;transform:skewX(35deg) rotate(60deg)}
+.wt .bal.loud{font-size:19px;border-width:2.5px;border-radius:10px;box-shadow:0 0 0 4px #fff,0 0 0 6px #2b2b2b}
+.wt .bal.radio{border-style:dashed}.wt .bal.radio:after{display:none}
+.wt .blk .bal{color:#777}
+.wt .sfx{position:absolute;top:12px;right:14px;font-family:'Gaegu',cursive;font-weight:700;font-size:26px;transform:rotate(7deg);
+ -webkit-text-stroke:.6px currentColor;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff}
+.wt .note{font-family:'Gowun Dodum',sans-serif;font-size:12.5px;margin-top:12px;padding-top:6px;border-top:1px dashed #ccc}
+.wt .end{background:#222;color:#f3f3f3;padding:20px 22px;font-family:'Gowun Dodum';font-size:14.5px;line-height:1.75;margin:10px 14px 0;border-radius:3px}
+.wt .end b{font-family:'Do Hyeon';font-weight:400;font-size:18px;display:block;margin-bottom:4px}
 """
-    out = [f'<div class="wt"><h1>{escape(sc.title)}</h1><div class="log">{escape(sc.logline)}</div>']
+    sfx = {"차단": "막혔다!", "침해": "교권 침해!", "조건부": "일단 OK…?"}
+    out = [f'<div class="wt"><div class="ttl">{escape(sc.title)}</div><div class="log">{escape(sc.logline)}</div>']
+    side: dict[str, str] = {}
     for act, scenes in sc.acts:
-        out.append(f"<h2>{escape(act)}</h2>")
+        out.append(f'<div class="ch">{escape(act)}</div>')
         for x in scenes:
-            c, k = _color(x.actor), _kind(x)
-            shout = x.actor == "교권보호국 요원" or "폭언" in x.direction or x.decision == "차단"
-            stamp = (f'<div class="stamp" style="color:{VERDICT[k][1]};border-color:{VERDICT[k][1]}">{VERDICT[k][0]}</div>'
-                     if k else "")
-            note = f'<div class="note" style="color:{VERDICT[k][1]}">※ {_cap(x)}</div>' if k else ""
+            k = _kind(x)
+            if x.actor not in side:   # 처음 나온 순서대로 왼쪽·오른쪽을 번갈아 (피해 교원은 늘 오른쪽)
+                side[x.actor] = "r" if x.actor == "피해 교원" else ("l" if len(side) % 2 == 0 else "r")
+            line = x.line
+            radio = line.startswith("(무전)")
+            loud = not radio and (x.actor == "교권보호국 요원" or "폭언" in x.direction or line.endswith("!"))
+            cls = "radio" if radio else ("loud" if loud else "")
+            fx = f'<div class="sfx" style="color:{VERDICT[k][1]}">{sfx[k]}</div>' if k else ""
+            note = f'<div class="note" style="color:{VERDICT[k][1]}">⚖ {_cap(x)}</div>' if k else ""
             if x.unhandled:
-                note += f'<div class="note" style="color:#666">※ {_unhandled(x)}</div>'
-            out.append(f'<div class="cut" style="--tint:{c}22"><div class="place">{escape(x.place)}</div><div class="no">#{x.no}</div>'
-                       f'<div class="nar">{escape(x.direction)}</div><div class="who"><div class="face" style="background:{c}">'
-                       f'{escape(_short(x.actor)[:2])}</div><div class="bal{" shout" if shout else ""}">{escape(x.line)}</div></div>'
-                       f"{note}{stamp}</div>")
-    out.append(f'<div class="end">에필로그 — {escape(sc.ending)}</div></div>')
+                note += f'<div class="note" style="color:#777">{_unhandled(x)}</div>'
+            out.append(f'<div class="cut{" blk" if x.decision == "차단" else ""}" style="--sky:{_SKY.get(x.place, "#f1f3f5")}">{fx}'
+                       f'<div class="box"><small>#{x.no} · {escape(x.place)}</small>{escape(x.direction)}</div>'
+                       f'<div class="who {side[x.actor]}"><div class="face">{_face_svg(x.actor, f"w{x.no}")}{escape(_short(x.actor))}</div>'
+                       f'<div class="bal {cls}">{escape(line)}</div></div>{note}</div>')
+    out.append(f'<div class="end"><b>에필로그</b>{escape(sc.ending)}</div></div>')
     return f"<style>{css}</style>" + "".join(out)
 
 
