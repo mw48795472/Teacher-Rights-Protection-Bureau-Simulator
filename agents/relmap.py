@@ -155,7 +155,7 @@ def svg(structure: str, run: AgentRun | None = None, style: str = "illust", lang
         for t in run.turns:
             counts[t.actor] = counts.get(t.actor, 0) + 1
     out = ['<svg viewBox="0 0 640 560" width="100%" xmlns="http://www.w3.org/2000/svg" '
-           'style="font-family: inherit; max-width: 760px; display: block; margin: 0 auto;">', "<defs>"]
+           'style="font-family: inherit; max-width: 900px; display: block; margin: 0 auto;">', "<defs>"]
     for k, (c, _, _) in EDGE.items():
         out.append(f'<marker id="ar-{structure}-{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
                    f'markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>')
@@ -230,7 +230,7 @@ def legend_html(lang: str = "ko") -> str:
         style = f"border-top: 2.5px {'dotted' if k == 'covert' else 'dashed' if dash else 'solid'} {c};"
         items.append(f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;">'
                      f'<span style="display:inline-block;width:26px;{style}"></span>{name}</span>')
-    return f'<div style="font-size:.82rem;opacity:.8;margin:4px 0 2px;">{"".join(items)}</div>'
+    return f'<div style="font-size:.95rem;opacity:.92;margin:6px 0 4px;line-height:1.9;">{"".join(items)}</div>'
 
 
 def note(structure: str, lang: str = "ko") -> str:

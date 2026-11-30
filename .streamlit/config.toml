@@ -1,0 +1,20 @@
+# 화면 테마: 발표(빔프로젝터)와 오래 보는 화면 모두 눈이 덜 피로하게.
+# 글자를 키우고(18px), 순백 대신 따뜻한 미색 배경, 진한 남색 글자, 차분한 파랑 강조색을 쓴다.
+# 세부 여백·캡션·차트 글자 크기는 app/theme.py 에서 모든 페이지에 함께 적용한다.
+[theme]
+base = "light"
+baseFontSize = 18
+primaryColor = "#1f63a8"
+backgroundColor = "#fbfaf7"
+secondaryBackgroundColor = "#f1efe9"
+textColor = "#1c2230"
+linkColor = "#1f63a8"
+borderColor = "#d9d5cc"
+dataframeHeaderBackgroundColor = "#ecebe5"
+headingFontSizes = ["2.3rem", "1.7rem", "1.4rem", "1.2rem", "1.05rem", "1rem"]
+# 원색(빨강 #ff2b2b 등) 대신 채도를 낮춘 색. 순서는 파랑·주황·초록·장미·보라·청록·황토·회색 순.
+chartCategoricalColors = ["#2f6db5", "#e08a3c", "#3a9a6e", "#c2566b", "#7b61c4", "#3fa7b8", "#b08d2f", "#8a8f98", "#7fa6dc", "#e3a3b4"]
+
+[theme.sidebar]
+backgroundColor = "#f2f0ea"
+secondaryBackgroundColor = "#e8e5dd"

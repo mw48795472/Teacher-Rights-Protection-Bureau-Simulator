@@ -25,10 +25,12 @@ def resource_card(item: dict, icon: str, i: int):
                     unsafe_allow_html=True)
         st.caption(item["desc"])
         f = RES_DIR / item["file"] if item.get("file") else None
-        b1, b2 = st.columns(2)
+        has_file = bool(f and f.exists())
+        # 버튼은 나란히 두지 않고 위아래로 카드 폭을 다 써서 글자가 잘리지 않게 한다 (큰 글자·영어 모드)
+        b1 = b2 = st.container()
         if item.get("url"):
             b1.link_button("원문 보기", item["url"], width="stretch")
-        if f and f.exists():
+        if has_file:
             b2.download_button("파일 내려받기", f.read_bytes(), file_name=f.name, key=f"res-{icon}-{i}",
                                width="stretch")
         elif f and not item.get("url"):

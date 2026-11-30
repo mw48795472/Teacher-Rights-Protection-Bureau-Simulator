@@ -142,6 +142,11 @@ import i18n  # noqa: E402
 
 i18n.install()
 
+# 읽기 편한 화면 (글자 크기·줄 간격·차트 글자). 언어 선택 다음에 CSS를 넣는다.
+import theme  # noqa: E402
+
+theme.install()
+
 
 # ── 데이터 성격 표기: 가상(시뮬레이션·시나리오) vs 실측 ──
 DATA_KINDS = {
