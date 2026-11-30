@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import base64
 from html import escape
+import re
+from urllib.parse import quote
 
 from .drama import Scene, Script
 from . import relmap_styles
@@ -24,7 +26,7 @@ STYLES = {"screenplay": "A. 시나리오 원고", "chat": "B. 메신저 대화",
 FONTS = {
     "screenplay": "Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@400;700",
     "chat": "Noto+Sans+KR:wght@400;500;700",
-    "webtoon": "Do+Hyeon&family=Jua&family=Gaegu:wght@700&family=Gowun+Dodum",
+    "webtoon": "",  # _webtoon 이 대본에 쓰인 글자만 담은 부분 글꼴을 직접 받는다
     "novel": "Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@800",
     "stage": "Nanum+Gothic:wght@400;700;800&family=Song+Myung",
 }
@@ -67,6 +69,8 @@ def _eun(word: str) -> str:
 
 
 def _font_link(style: str) -> str:
+    if not FONTS[style]:
+        return ""
     # st.html 은 <link> 를 걸러 낼 수 있어 <style> 안의 @import 로 읽는다
     return f"<style>@import url('https://fonts.googleapis.com/css2?family={FONTS[style]}&display=swap');</style>"
 
@@ -150,6 +154,8 @@ def _chat(sc: Script) -> str:
 # ── C. 웹툰 컷 ──────────────────────────────────────────────
 # 세로 스크롤 웹툰처럼: 컷 사이를 넉넉히 띄우고, 인물 얼굴(일러스트)을 번갈아 좌우에 두며,
 # 말풍선 꼬리가 말하는 사람을 가리킨다. 지문은 네모 해설 칸, 판정은 컷 귀퉁이의 손글씨 효과음.
+_TAG = re.compile(r"<[^>]+>")
+MAX_SUBSET = 600  # text= 부분 글꼴로 받을 최대 글자 수 (넘으면 Google 이 통째 글꼴을 준다)
 _SKY = {"학부모의 집 / 전화": "#fde8e4", "교실, 방과 후": "#fff3d6", "교장실": "#eceff3", "학교 복도": "#e9f1fb",
         "경찰서": "#e3e8f4", "교육감실": "#efe9fb", "교육지원청 회의실": "#e5f5ef"}
 
@@ -161,8 +167,8 @@ def _face_svg(actor: str, uid: str, size: int = 76) -> str:
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">'
            f'<circle cx="{size / 2}" cy="{size / 2}" r="{r}" fill="#fff"/>'
            + relmap_styles.node("illust", role, size / 2, size / 2, r, c, False, True, uid) + "</svg>")
-    # st.html 은 인라인 <svg> 를 걸러 내므로 그림 파일(data URI)로 넣는다
-    return f'<img alt="" width="{size}" height="{size}" src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">'
+    # st.html 은 인라인 <svg> 를 걸러 내므로 그림 파일(data URI)로 만든다
+    return f"data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}"
 
 
 def _webtoon(sc: Script) -> str:
@@ -181,7 +187,7 @@ def _webtoon(sc: Script) -> str:
 .wt .who{display:flex;align-items:flex-end;gap:14px;margin-top:18px}
 .wt .who.r{flex-direction:row-reverse}
 .wt .face{flex:none;text-align:center;font-family:'Gowun Dodum';font-size:11.5px;color:#666}
-.wt .face img{display:block;margin:0 auto}
+.wt .fi{width:76px;height:76px;margin:0 auto;background-size:contain}
 .wt .bal{position:relative;background:#fff;border:2px solid #2b2b2b;border-radius:28px;padding:12px 18px;font-size:17px;line-height:1.5;
  margin-bottom:34px;max-width:72%}
 .wt .bal:after{content:'';position:absolute;bottom:-11px;left:26px;width:18px;height:18px;background:#fff;border-right:2px solid #2b2b2b;
@@ -199,10 +205,12 @@ def _webtoon(sc: Script) -> str:
     sfx = {"차단": "막혔다!", "침해": "교권 침해!", "조건부": "일단 OK…?"}
     out = [f'<div class="wt"><div class="ttl">{escape(sc.title)}</div><div class="log">{escape(sc.logline)}</div>']
     side: dict[str, str] = {}
+    faces: dict[str, int] = {}
     for act, scenes in sc.acts:
         out.append(f'<div class="ch">{escape(act)}</div>')
         for x in scenes:
             k = _kind(x)
+            faces.setdefault(x.actor, len(faces))
             if x.actor not in side:   # 처음 나온 순서대로 왼쪽·오른쪽을 번갈아 (피해 교원은 늘 오른쪽)
                 side[x.actor] = "r" if x.actor == "피해 교원" else ("l" if len(side) % 2 == 0 else "r")
             line = x.line
@@ -215,10 +223,22 @@ def _webtoon(sc: Script) -> str:
                 note += f'<div class="note" style="color:#777">{_unhandled(x)}</div>'
             out.append(f'<div class="cut{" blk" if x.decision == "차단" else ""}" style="--sky:{_SKY.get(x.place, "#f1f3f5")}">{fx}'
                        f'<div class="box"><small>#{x.no} · {escape(x.place)}</small>{escape(x.direction)}</div>'
-                       f'<div class="who {side[x.actor]}"><div class="face">{_face_svg(x.actor, f"w{x.no}")}{escape(_short(x.actor))}</div>'
+                       f'<div class="who {side[x.actor]}"><div class="face"><div class="fi fc{faces[x.actor]}"></div>{escape(_short(x.actor))}</div>'
                        f'<div class="bal {cls}">{escape(line)}</div></div>{note}</div>')
     out.append(f'<div class="end"><b>에필로그</b>{escape(sc.ending)}</div></div>')
-    return f"<style>{css}</style>" + "".join(out)
+    css_body = css + "".join(f".wt .fc{i}{{background-image:url({_face_svg(a, f'f{i}')})}}" for a, i in faces.items())
+    # 제목·막·효과음 글꼴은 쓰는 글자만 받는다 (Google Fonts text= 부분 글꼴)
+    body = "".join(out)
+    used = "".join(sorted(set(_TAG.sub("", body).replace("&quot;", '"').replace("&#x27;", "'").replace("&amp;", "&"))))
+    deco = sc.title + "".join(a for a, _ in sc.acts) + "에필로그"
+    # 글자가 너무 많으면 Google 이 부분 글꼴 대신 통째 글꼴을 주므로, 그때는 보통 방식(글자 범위별 조각)으로 받는다
+    body_fonts = (("Jua", used), ("Gowun+Dodum", used)) if len(used) <= MAX_SUBSET else ()
+    css = "".join(f"@import url('https://fonts.googleapis.com/css2?family={f}&text={quote(t)}&display=swap');"
+                  for f, t in (*body_fonts, ("Do+Hyeon", deco), ("Gaegu:wght@700", "".join(sfx.values()))))
+    if not body_fonts:
+        css += "@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap');"
+    css = css + css_body
+    return f"<style>{css}</style>" + body
 
 
 # ── D. 소설 문단 ─────────────────────────────────────────────
