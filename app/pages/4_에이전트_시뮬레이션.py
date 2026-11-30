@@ -10,7 +10,7 @@ from common import data_label, llm_badge, retriever, scenario_kind, scenarios
 from agents import llm as agent_llm
 from agents.llm import llm_enabled, minor_model_name, model_name, reset_stats, stats_summary
 from agents.roles import STRUCTURES
-from agents import digest, drama_en, drama_styles, eta, relmap
+from agents import digest, drama_en, drama_styles, eta, relmap, saved
 import i18n  # noqa: E402  인물관계도는 언어별 글자·폭으로 직접 그린다 (API 번역을 거치지 않음)
 from agents.drama import adapt, build_script, script_text
 from agents.runner import DEFAULT_TURNS, MAX_TURNS, run_agents
@@ -48,12 +48,25 @@ st.caption(spec.get("description", ""))
 data_label("agent", scenario_kind(spec) + " 인물의 대사·행동은 에이전트가 지어낸 가상 장면이고, 허용·차단 판정만 실제 법령·조례를 인용합니다.")
 
 @st.cache_resource(max_entries=32, show_spinner=False)
+def saved_result(spec_: dict, mtime: float):
+    """미리 저장해 둔 결과 (data/agent_runs, python -m agents.precompute로 만든다). 없으면 None.
+    파일을 새로 만들면 수정 시각이 바뀌어 다시 읽는다."""
+    return saved.load(spec_, retriever())
+
+
+@st.cache_resource(max_entries=32, show_spinner=False)
 def cached_run(spec_: dict, k: str, turns: int, llm: bool):
     """같은 시나리오·구조·행동 수로 다시 실행하면 저장된 결과를 바로 쓴다."""
     return run_agents(spec_, k, retriever(), turns)
 
 
-if llm_enabled() and keys:
+_sp = saved.path_for(spec)
+stored = saved_result(spec, _sp.stat().st_mtime if _sp.exists() else 0.0)
+live = st.session_state.get("agent_live")
+if live and live["scenario"] != spec["name"]:
+    live = None   # 다른 시나리오로 바꾸면 그 시나리오의 저장 결과를 보여 준다
+
+if llm_enabled() and keys and not stored:
     est = eta.estimate(max_turns)
     basis = (f"이 서버의 최근 실행 {est['runs']}번을 잰 값 기준" if est["measured"]
              else f"아직 잰 기록이 없어 호출 1회 {eta.DEFAULT_CALL_SEC:.0f}초로 가정한 값")
@@ -61,7 +74,9 @@ if llm_enabled() and keys:
             f"({len(keys)}개 구조는 동시에 돌아서 구조 수만큼 늘지 않아요). {basis}이고, 사안이 일찍 종결되면 더 빨리 끝나요. "
             "같은 조건으로 다시 실행하면 저장된 결과를 바로 보여 줘요.")
 
-if st.button("실행", type="primary", disabled=not keys):
+b_run, b_back = st.columns([1, 3])
+if b_run.button("새로 실행" if stored else "실행", type="primary" if not stored else "secondary", disabled=not keys,
+                help="Claude로 지금 다시 돌려요. 저장된 결과는 그대로 남아요." if stored else None):
     # 구조끼리는 서로 독립이라 동시에 돌린다 (Claude 모드에서 대기 시간이 구조 수만큼 늘지 않게)
     from concurrent.futures import ThreadPoolExecutor, wait
     import time
@@ -78,17 +93,37 @@ if st.button("실행", type="primary", disabled=not keys):
             left_txt = f"남은 시간 약 {eta.fmt(left)}" if left > 1 else "거의 다 됐어요"
             bar.progress(min(el / est["seconds"], 0.99) if est["seconds"] else 0.99,
                          text=f"실행 중 · Claude 호출 {done}/{est['calls']}회 · {eta.fmt(el)} 지남 · {left_txt}")
-        st.session_state["agent_runs"] = {k: f.result() for k, f in futs.items()}
+        live = {"scenario": spec["name"], "runs": {k: f.result() for k, f in futs.items()}}
+        st.session_state["agent_live"] = live
     bar.empty()
     elapsed = time.perf_counter() - t0
     st.session_state["agent_speed"] = {"전체(초)": round(elapsed, 1), **stats_summary()}
     eta.record(max_turns, elapsed, st.session_state["agent_speed"].get("호출 수", 0))
 
-if (sp := st.session_state.get("agent_speed")) and sp.get("호출 수"):
+if live and stored and b_back.button("저장된 결과로 돌아가기"):
+    st.session_state.pop("agent_live", None)
+    st.rerun()
+
+if live and (sp := st.session_state.get("agent_speed")) and sp.get("호출 수"):
     st.caption(f"⏱️ 이번 실행: 전체 {sp['전체(초)']}초 · Claude 호출 {sp['호출 수']}회 · 1회 평균 {sp['평균(초)']}초 "
                f"(중앙값 {sp['중앙값(초)']}초, 최대 {sp['최대(초)']}초) · 프롬프트 캐시 적중 {sp['캐시 적중률']:.0%}")
 
-runs = st.session_state.get("agent_runs", {})
+if live:
+    runs = live["runs"]
+elif stored:
+    runs = {k: r for k, r in stored.runs.items() if k in keys} or stored.runs
+    m = stored.meta
+    made = (m.get("created_at") or "")[:10]
+    by = "오프라인 예시" if m.get("model") == "offline" else f"Claude {m.get('model', '')}"
+    if i18n.lang() == "en":
+        by = "offline example" if m.get("model") == "offline" else f"Claude {m.get('model', '')}"
+        st.success(f"📦 Saved result, shown instantly ({made} · {by} · up to {stored.max_turns} actions). "
+                   "Press 'Run again' to run it live with Claude now.", icon="⚡")
+    else:
+        st.success(f"📦 미리 저장해 둔 결과예요 ({made} · {by} · 최대 행동 {stored.max_turns}회). "
+                   "지금 Claude로 다시 돌려 보려면 '새로 실행'을 누르세요.", icon="⚡")
+else:
+    runs = {}
 
 # ── 인물관계도 ──
 st.subheader("🗺️ 한눈에 보는 인물관계도")

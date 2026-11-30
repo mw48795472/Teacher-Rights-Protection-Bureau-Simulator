@@ -149,6 +149,35 @@ docker run -d --name teacher-sim -p 8501:8501 --env-file .env teacher-sim
 
 ---
 
+## 7단계 (발표 전, 선택). 에이전트 시뮬레이션 결과 미리 저장하기
+
+에이전트 시뮬레이션은 Claude로 한 번 돌리면 1분 넘게 걸립니다. 발표 때 시나리오를 고르자마자 결과가 뜨게 하려면
+시나리오 13개를 미리 돌려 `data/agent_runs/` 에 저장해 둡니다 (두 구조 = 교권보호단·드라마식, 최대 행동 20회, English 대본 포함).
+`.env` 에 `ANTHROPIC_API_KEY` 가 있어야 합니다. 키는 결과 파일에 들어가지 않습니다.
+
+앱 폴더에서 이미지를 새로 만든 뒤(4단계), 아래 한 줄을 입력합니다. 시나리오마다 진행 상황이 한 줄씩 나오고 전체 20~30분쯤 걸립니다.
+
+**Mac / Linux**
+```bash
+docker compose build
+docker compose run --rm -v "$PWD/data/agent_runs:/app/data/agent_runs" app python -m agents.precompute
+```
+
+**Windows (PowerShell)**
+```powershell
+docker compose build
+docker compose run --rm -v "${PWD}/data/agent_runs:/app/data/agent_runs" app python -m agents.precompute
+```
+
+- `-v ...` 는 컨테이너가 만든 결과를 내 컴퓨터의 `data/agent_runs` 폴더에 바로 남기게 합니다. 이게 없으면 결과가 컨테이너와 함께 사라집니다.
+- 중간에 끊기거나 실패한 시나리오가 있으면 같은 명령을 다시 입력하세요. 이미 저장된 시나리오는 건너뜁니다. 전부 다시 만들려면 끝에 `--force` 를 붙입니다.
+- 끝나면 `docker compose up --build -d` 로 앱을 다시 만들어야 저장된 결과가 이미지에 들어갑니다.
+- 저장된 결과는 git에 커밋해 두면 다른 컴퓨터·배포 환경에서도 그대로 뜹니다 (`git add data/agent_runs && git commit`).
+
+화면에서는 시나리오를 고르면 저장된 결과가 바로 나오고, **새로 실행** 을 누르면 그때 Claude로 다시 돌립니다.
+
+---
+
 ## 자주 나오는 오류
 
 | 화면에 나온 말 | 원인과 해결 |

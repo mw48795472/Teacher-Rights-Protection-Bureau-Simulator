@@ -4,6 +4,9 @@
 # 쌓인 캐시를 이 파일로 옮기려면: python -m app.i18n_warm --promote
 terms:
   '🎬 대본': '🎬 Script'
+  새로 실행: Run again
+  저장된 결과로 돌아가기: Back to saved result
+  Claude로 지금 다시 돌려요. 저장된 결과는 그대로 남아요.: Runs it again with Claude now. The saved result stays as it is.
   '📜 판정 로그 자세히 보기': '📜 Show verdict log in detail'
   '**행동별 판정** (위 대본에서 고른 구조)': '**Verdict per action** (structure chosen for the script above)'
   '**구조별 판정 수치**': '**Verdict figures by structure**'

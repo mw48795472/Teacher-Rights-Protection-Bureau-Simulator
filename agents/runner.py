@@ -12,6 +12,7 @@ from rag.retriever import Retriever
 
 from .actors import ActorAgent
 from .compliance import ComplianceAgent, Review
+from .models import Action, Verdict
 from .roles import STRUCTURES
 
 
@@ -29,7 +30,7 @@ class Turn:
             "turn": self.n, "actor": self.actor, "actor_mode": self.actor_mode,
             "compliance_mode": self.review.mode,
             "action": a.model_dump(), "verdict": v.model_dump(),
-            "evidence": [{"id": h.doc.id, "title": h.doc.title} for h in self.review.evidence],
+            "evidence": [{"id": h.doc.id, "title": h.doc.title, "score": round(h.score, 4)} for h in self.review.evidence],
             "unhandled_triggers": self.unhandled,
         }
 
@@ -64,7 +65,23 @@ class AgentRun:
 
     def to_dict(self) -> dict:
         return {"structure": self.structure, "case": self.case_text, "closed": self.closed,
+                "skipped_waits": self.skipped_waits, "mode": self.mode,
                 "metrics": self.metrics, "turns": [t.to_dict() for t in self.turns]}
+
+    @classmethod
+    def from_dict(cls, d: dict, retriever: Retriever | None = None) -> "AgentRun":
+        """to_dict()로 저장한 실행을 되살린다 (미리 저장해 둔 결과, agents/saved.py).
+        근거 자료는 지금 검색기에 있는 문서만 다시 붙인다 (대본·수치에는 cited_ids만 쓰므로 없어도 된다)."""
+        from rag.retriever import Hit
+        docs = {doc.id: doc for doc in (retriever.docs if retriever else [])}
+        turns = []
+        for t in d["turns"]:
+            action, verdict = Action.model_validate(t["action"]), Verdict.model_validate(t["verdict"])
+            ev = [Hit(docs[e["id"]], float(e.get("score", 0.0))) for e in t.get("evidence", []) if e["id"] in docs]
+            review = Review(action, t["actor"], verdict, ev, t.get("compliance_mode", "llm"))
+            turns.append(Turn(t["turn"], t["actor"], review, t.get("actor_mode", "llm"),
+                              list(t.get("unhandled_triggers", []))))
+        return cls(d["structure"], d["case"], turns, bool(d["closed"]), int(d.get("skipped_waits", 0)))
 
 
 MAX_COUNTERPART_TURNS = 4
