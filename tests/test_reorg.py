@@ -37,3 +37,15 @@ def test_flow_mapping_values_not_cut_by_commas():
     assert "," in R["summary3"][2]["text"]
     assert "," in next(o for o in R["ordinance"] if o["art"] == "제15조")["what"]
     assert all(len(r["v"]) == len(R["roles"]["columns"]) for r in R["roles"]["rows"])
+
+
+def test_raw_data_derived_figures():
+    import sys
+    sys.path.insert(0, "app")
+    import reorg
+    sl = reorg.staffing_load()
+    assert sl["officers"] == 300 and sl["offices"] == 25
+    assert round(sl["teachers_per"]) == round(sl["teachers"] / 300)
+    ir = reorg.intake_rate()
+    assert ir["days"] == 45  # 2026.8.24 ~ 10.8
+    assert ir["kbw_year"] == 1054

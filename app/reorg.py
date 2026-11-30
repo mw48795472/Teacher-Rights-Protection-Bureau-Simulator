@@ -10,6 +10,8 @@ import plotly.graph_objects as go
 import streamlit as st
 import yaml
 
+from datetime import date
+
 from common import ROOT
 from sim.metrics import METRICS
 
@@ -137,6 +139,34 @@ CSS = """
 .r-sub .k {font-size: .78rem; font-weight: 700; color: #1f63a8; margin-right: 6px;}
 </style>
 """
+
+
+def _cite(d: dict) -> str:
+    c = d["cite"]
+    return f'<a href="{d["url"]}" target="_blank">{c}</a>' if d.get("url") else c
+
+
+def staffing_load() -> dict:
+    """원자료(경기도교육청 행정구역별 학교·교원 현황 2025.4.1., 교육지원청 25곳 집계)로 전담관 1명당 담당 규모를 낸다."""
+    path = ROOT / "data" / "measured" / "gyeonggi_offices.csv"
+    if not path.exists():
+        return {}
+    d = pd.read_csv(path)
+    n = sum(a["n"] for a in R["regions"]["areas"])
+    return {"offices": len(d), "schools": int(d.schools.sum()), "teachers": int(d.teachers.sum()),
+            "students": int(d.students.sum()), "officers": n,
+            "teachers_per": d.teachers.sum() / n, "schools_per": d.schools.sum() / n}
+
+
+def intake_rate() -> dict:
+    """10.8까지 접수 170건을 하루 평균으로 바꾸고, 2024 경기 지역교권보호위원회 심의 건수(실측)와 같은 단위로 놓는다."""
+    from sim.calibration import load as measured
+    it = R["intake"]
+    y, m, d = (int(x) for x in it["asof"].split("."))
+    days = (date(y, m, d) - it["start"]).days
+    kbw = (((measured().get("committee_by_sido") or {}).get("y2024") or {}).get("counts") or {}).get("경기")
+    return {"days": days, "per_day": it["total"] / days, "kbw_year": kbw, "kbw_per_day": kbw / 365 if kbw else None,
+            "kbw_same_days": kbw * days / 365 if kbw else None}
 
 
 def html(s: str):
@@ -355,13 +385,24 @@ def chapter2(base: dict | None):
     c1, c2, c3 = st.columns(3)
     with c1:
         _chart(_hbar(rc["bars"], [SLATE, MUSTARD, TEAL], lambda v: f"{v:,}명", "모집 규모와 지원자 수"))
-        html(SRC_TAG[rc["source"]] + f'<span class="h-note">{rc["cite"]} · 경쟁률 약 36.5 대 1</span>')
+        html(SRC_TAG[rc["source"]] + f'<span class="h-note">{_cite(rc)} · 경쟁률 약 36 대 1 (1,823 ÷ 50 = 36.5)</span>')
     with c2:
         _chart(_donut(cp))
-        html(SRC_TAG[cp["source"]] + f'<span class="h-note">{cp["cite"]}</span>')
+        html(SRC_TAG[cp["source"]] + f'<span class="h-note">{_cite(cp)}</span>')
     with c3:
         html(_regions(rg))
-        html(SRC_TAG[rg["source"]] + '<span class="h-note">행정구역 지도가 아닌 권역 규모 비교</span>')
+        html(SRC_TAG[rg["source"]] + f'<span class="h-note">{_cite(rg)} · 행정구역 지도가 아닌 권역 규모 비교</span>')
+    sl = staffing_load()
+    if sl:
+        html('<div class="h-grid sm" style="margin-top:10px">' + "".join(
+            f'<div class="h-card h-stat"><div class="label">{lb}</div><div class="val">{v}</div><div class="from">{fr}</div></div>'
+            for lb, v, fr in [
+                ("경기 교원 (유·초·중·고·특수, 2025.4.1.)", f'{sl["teachers"]:,}명', f'학교·유치원 {sl["schools"]:,}곳 · 교육지원청 {sl["offices"]}곳'),
+                ("전담관 1명당 교원", f'{sl["teachers_per"]:,.0f}명', f'교원 {sl["teachers"]:,} ÷ 전담관 {sl["officers"]}'),
+                ("전담관 1명당 학교·유치원", f'{sl["schools_per"]:.1f}곳', f'학교 {sl["schools"]:,} ÷ 전담관 {sl["officers"]}'),
+            ]) + "</div>")
+        html(SRC_TAG["real"] + '<span class="h-note">원자료 전처리: 경기도교육청 「행정구역별 학제별 학급·학생·교원」(2025.4.1., '
+             '공공데이터포털)을 교육지원청 25곳으로 집계해 합산했습니다. 보도에 교육지원청별 권역 대응표가 없어 권역별로는 나누지 않았습니다.</span>')
     st.caption(cp["caution"])
 
     sub("2-4", "업무처리 변화: 피해 교원 중심의 사안별 지원 프로세스", "diagram")
@@ -374,7 +415,19 @@ def chapter2(base: dict | None):
     sub("2-4", f"초기 접수 사안 {it['total']}건 ({it['asof']} 기준)", it["source"])
     _chart(_hbar(it["types"], [BLUE, MUSTARD, TEAL],
                  lambda v: f"{v}건 ({v / it['total']:.1%})", "유형별 접수 건수", h=210))
-    st.caption(f"{it['caution']} {it['conflict']} 출처: {it['cite']}.")
+    ir = intake_rate()
+    if ir.get("kbw_year"):
+        html('<div class="h-grid sm" style="margin-top:4px">' + "".join(
+            f'<div class="h-card h-stat"><div class="label">{lb}</div><div class="val">{v}</div><div class="from">{fr}</div></div>'
+            for lb, v, fr in [
+                ("교권보호단 접수", f'하루 {ir["per_day"]:.1f}건', f'{it["total"]}건 ÷ {ir["days"]}일 (8.24 현장 투입 ~ {it["asof"]})'),
+                ("2024 경기 지역교권보호위원회 심의", f'하루 {ir["kbw_per_day"]:.1f}건',
+                 f'연 {ir["kbw_year"]:,}건 ÷ 365일 → 같은 {ir["days"]}일이면 약 {ir["kbw_same_days"]:.0f}건'),
+            ]) + "</div>")
+        html(SRC_TAG["real"] + '<span class="h-note">교보위 건수는 실측 자료(config/measured.yaml, 17개 시·도교육청 제출 2024년 현황)에서 '
+             "가져왔습니다. 교보위는 심의 건수, 교권보호단은 지원 접수 건수라 범위가 다릅니다. 같은 기간 위원회 심의 규모보다 많은 사안이 "
+             "전담관에게 들어왔다는 정도로만 읽어 주세요.</span>")
+    html(f'<div class="h-note">{it["caution"]} {it["conflict"]} 출처: {_cite(it)}.</div>')
 
     sub("2-5", "조례를 통한 공식화: 「경기도교육청 교권보호전담관 운영 조례」 (2026.10.7 시행)", "real")
     html(_ordinance())

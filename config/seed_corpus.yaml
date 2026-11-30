@@ -122,6 +122,21 @@ documents:
     verified: false
     text: 50명 모집에 1,823명이 지원해 선발 인원을 300명으로 확대했다. 부천 소재 초등학교 교사가 학생 간 다툼을 중재한 뒤 학부모로부터 악성 민원과 소송을 당한 사건을 교육감이 1호 사안으로 지정하고 학부모를 형사 고발했다.
 
+  - id: newscj-0810
+    source_type: news
+    title: 교권보호전담관 300명 구성·권역별 배치 (천지일보 8.10)
+    url: https://www.newscj.com/news/articleView.html?idxno=3423749
+    reliability: C
+    verified: false
+    text: 50명 모집에 1,823명이 지원했다. 서류심사로 512명을 면접 대상으로 골라 선발한 인원은 교원 110명, 경기도민 30명, 전문가 160명(변호사·의사·경찰·갈등조정전문가·상담사 등) 등 총 300명이다. 권역별로는 학교와 교원 수 등을 고려해 동부 58명, 서부 83명, 남부 96명, 북부 63명으로 배치했다.
+  - id: safetynews-1022
+    source_type: news
+    title: 교권보호 60일, 접수 사안 170건 (안전신문 10.22)
+    url: https://www.safetynews.co.kr/news/articleView.html?idxno=251141
+    reliability: C
+    verified: false
+    text: 10월 8일 기준 접수된 사안은 총 170건으로 교육활동 침해 81건, 아동학대 피신고 39건, 악성 민원 등 기타 50건이다. 사안별로 전담관을 배정해 법률·행정·심리 지원을 연계했고, 손해배상 소송을 당한 교원 3명을 위해 교원단체와 함께 탄원서 약 5,000명분을 법원에 냈다.
+
   # ── 정책 흐름 ──
   - id: moe-0122
     source_type: policy
