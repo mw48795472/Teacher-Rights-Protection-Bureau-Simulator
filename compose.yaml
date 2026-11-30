@@ -1,0 +1,12 @@
+# docker compose up --build  한 줄로 빌드와 실행을 한 번에 (docs/DOCKER.md 참고)
+services:
+  app:
+    build: .
+    image: teacher-sim
+    container_name: teacher-sim
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false   # .env가 없어도 키 없이(규칙 기반 요약) 실행된다
+    restart: unless-stopped
