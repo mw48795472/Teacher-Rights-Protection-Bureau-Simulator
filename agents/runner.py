@@ -102,7 +102,7 @@ def case_text(spec: dict) -> str:
 
 
 MAX_TURNS = 25  # 한 구조에서 행동은 최대 25회
-DEFAULT_TURNS = 20  # 화면 기본값 (한 번 실행을 1분대로)
+DEFAULT_TURNS = 15  # 화면 기본값 (한 번 실행을 1분 안팎으로)
 WAIT_REASK_AFTER = 3  # '지켜본다'로 대기한 조연은 요청이 오거나 행동이 이만큼 더 쌓여야 다시 묻는다
 
 

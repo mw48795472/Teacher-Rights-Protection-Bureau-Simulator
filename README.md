@@ -157,7 +157,7 @@ tests/
 - 조직 구조: 교권보호단 / 기존 분산 구조(후속 절차를 챙길 주체가 없으면 "처리 주체 없는 후속 절차"로 집계) / 드라마식 교권보호국(가상)
 - 코드: `agents/` (`compliance.py`, `actors.py`, `roles.py`, `runner.py`, 저장 결과 `saved.py`·`precompute.py`)
 
-**미리 저장한 결과 (발표용)**: `python -m agents.precompute`로 `config/scenarios.yaml`의 시나리오를 화면 기본값(교권보호단·드라마식, 최대 행동 20회)으로
+**미리 저장한 결과 (발표용)**: `python -m agents.precompute`로 `config/scenarios.yaml`의 시나리오를 화면 기본값(교권보호단·드라마식, 최대 행동 15회)으로
 모두 돌려 English 대본과 함께 `data/agent_runs/`에 저장합니다. 화면은 시나리오를 고르면 이 결과를 바로 보여 주고, **새로 실행**을 눌러야 Claude를 다시 부릅니다.
 시나리오 설명이 바뀌면 그 시나리오의 저장 결과는 쓰지 않습니다. Docker로 만드는 방법은 [docs/DOCKER.md](docs/DOCKER.md) 7단계.
 

@@ -3,6 +3,7 @@ import yaml
 from agents import drama_en, saved
 from agents.drama import build_script, script_text
 from agents.precompute import main as precompute
+from agents.runner import DEFAULT_TURNS, run_agents
 from collector.pipeline import load_seed
 from rag.retriever import Retriever
 
@@ -14,10 +15,9 @@ def test_saved_runs_round_trip_with_english(monkeypatch, tmp_path):
     assert precompute(["--offline", "--only", "1", "--out", str(tmp_path)]) == 0
     r = Retriever(load_seed())
     got = saved.load(SPECS[0], r, base=tmp_path)
-    assert got and set(got.runs) == {"integrated", "drama"} and got.max_turns == 20
-    from agents.runner import run_agents
+    assert got and set(got.runs) == {"integrated", "drama"} and got.max_turns == DEFAULT_TURNS
     for k, run in got.runs.items():
-        fresh = run_agents(SPECS[0], k, r, 20)
+        fresh = run_agents(SPECS[0], k, r, DEFAULT_TURNS)
         assert run.metrics == fresh.metrics and run.closed == fresh.closed
         assert script_text(build_script(run, SPECS[0]["name"])) == script_text(build_script(fresh, SPECS[0]["name"]))
         assert run.turns[0].review.evidence      # 근거 자료도 다시 붙는다
