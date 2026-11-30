@@ -1,0 +1,481 @@
+# 차트·표 안 글자의 영어 번역 (app/viz_i18n.py가 읽음).
+# terms: 한국어 → 영어. 문자열 전체가 같으면 그대로 바꾸고, 아니면 긴 표현부터 부분 치환한다.
+# patterns: 숫자가 섞인 표현 (정규식, 치환). terms보다 먼저 적용한다.
+# 사전에 없는 한국어만 Google 번역 API로 넘어간다. 새 차트를 만들면 여기에 라벨을 더해 주세요.
+
+patterns:
+  - ['사안 (\d+)건 · 위원회 대기 ([\d.]+)일 · 종결 ([\d.]+)일', '\1 cases · committee wait \2 d · closure \3 d']
+  - ['지원 1개당 ([+\-][\d.]+)일', '\1 days per extra need']
+  - ['지원 1개당 ([+\-][\d.]+)h', '\1 h per extra need']
+  - ['지원 1개당 ([+\-][\d.]+)', '\1 per extra need']
+  - ['지원 (%\{x\})개: 평균', '\1 needs: mean']
+  - ['합류 \(일정 조율 ([\d.]+)일\)', 'joins (scheduling \1 d)']
+  - ['(\d+)명 모집에 ([\d,]+)명 지원 \(약 ([\d.]+) 대 1\)', '\2 applied for \1 posts (about \3 to 1)']
+  - ['모집 규모 (\d+)명 → (\d+)명 확대', 'Recruitment expanded \1 → \2']
+  - ['교육감 (\d)호 결재로 교권보호단 운영계획 확정', 'Superintendent''s decree No. \1 finalizes the Unit''s plan']
+  - ['(\S+)이\(가\) 높은 시도일수록 교권 침해 심의도 많은가', 'Do provinces with higher \1 also have more teacher-rights cases?']
+  - ['^(\d{4})년$', '\1']
+  - ['^([\d,]+)명$', '\1']
+  - ['^명(?=\s|$|\()', '']
+  - ['^건(?=\s|$|\()', ' cases']
+  - ['하루 ([\d.]+)건', '\1 cases/day']
+  - ['^([\d.]+)곳$', '\1']
+  - ['(\d{4}) 건수', '\1 cases']
+  - ['(\d{4}) 비율\(%\)', '\1 share (%)']
+  - ['참고인 (\d+)명 진술서 받음', 'Statements from \1 witnesses']
+  - ['사안 회의로 전문가 (\d+)명 판단 조율', 'Case meeting aligns \1 experts']
+  - ['지원 사안 (\d+)건 이상 접수', '\1+ support cases received']
+
+terms:
+  # ── 구조 ──
+  A 분산 구조: A Distributed
+  B 교권보호단: B Protection Unit
+  B0 출범 초기: B0 Early launch
+  C 인천형: C Incheon model
+  A. 기존 분산 구조: A. Legacy distributed structure
+  B0. 교권보호단 출범 초기 (조례 시행 전): B0. Unit at launch (before ordinance)
+  B. 경기 교권보호단 (조례 시행 후): B. Gyeonggi Protection Unit (after ordinance)
+  C. 인천형 상주 통합: C. Incheon resident integrated model
+  교권보호단 (교육감 직속 + 사안팀): Protection Unit (under superintendent + case team)
+  기존 분산 구조: Legacy distributed structure
+  드라마식 교권보호국 (가상): Drama-style Protection Bureau (fictional)
+  추세: trend
+  구조: Structure
+  구조, 분석가능성: Structure, analyzability
+
+  # ── 지표 (sim/metrics.py) ──
+  첫 응답까지 (근무시간): Time to first response (work hours)
+  종결까지 (근무일): Time to closure (workdays)
+  "처리 기간: 위원회 대기 제외 (근무일)": "Processing time excl. committee wait (workdays)"
+  교사가 접촉한 기관 수: Agencies the teacher contacted
+  같은 내용 반복 진술: Repeated statements
+  조정 메시지 수: Coordination messages
+  업무 중복 건수: Duplicated work items
+  담당자 공백·인수인계: Handoffs / staff gaps
+  창구 착오: Misrouted requests
+  처리 사안 수: Cases handled
+  사안당 평균: Mean per case
+  지표: Metric
+  보는 것: What it shows
+  줄인: "Reduction in"
+  설명: Description
+  계수: Coefficient
+  표준오차: Std. error
+  표준화 계수: Standardized coef.
+  p값: p-value
+  변수: Variable
+  (절편): (Intercept)
+  "조정 부담은 누가 지는가: 교사(접촉·진술) vs 조직(조정 메시지)": "Who bears the coordination burden: teacher (contacts, statements) vs organization (messages)"
+  신속성: Speed
+  "신속성: 조정 실패 비용": "Speed: cost of coordination failure"
+  구조가 직접 좌우하는 신속성 (위원회 개최 간격의 영향을 뺌): Speed driven by structure (committee interval removed)
+  교사 부담, 피해 교원 중심 전달체계: Teacher burden, victim-centered delivery
+  조정 비용 (Thompson): Coordination cost (Thompson)
+  통합 (Lawrence & Lorsch): Integration (Lawrence & Lorsch)
+  공식화 (조례 제25조): Formalization (Ordinance Art. 25)
+  역할 구분 (조례 제17조): Role separation (Ordinance Art. 17)
+  전담 인력 안정성: Staffing stability
+
+  # ── 사안 유형·이론 축 ──
+  필요한 지원 개수: Number of support needs
+  지원 개수: Support needs
+  Thompson 상호의존 유형: Thompson interdependence
+  Perrow 조직기술 유형: Perrow technology type
+  집합적: Pooled
+  순차적: Sequential
+  교호적: Reciprocal
+  일상적: Routine
+  장인: Craft
+  공학적: Engineering
+  비일상적: Non-routine
+  분석가능성: Analyzability
+  분석가능성 높음: High analyzability
+  분석가능성 낮음: Low analyzability
+  분석가능성(해결 절차 명확성): Analyzability (clarity of procedure)
+  과업다양성: Task variety
+  낮음 (지원 1~2개): Low (1–2 needs)
+  높음 (지원 3개 이상): High (3+ needs)
+  위원회: Committee
+  위원회 심의 거침: Went to committee
+  위원회 안 거침: No committee
+  사안 유형: Case type
+  심각도: Severity
+  평균 ± 95% CI: Mean ± 95% CI
+  접수일: Intake day
+  단순 상담: Simple counseling
+  무고성 아동학대 신고: False child-abuse report
+  민·형사 소송: Civil/criminal suit
+  악성민원: Abusive complaint
+  폭언·폭행: Verbal abuse / assault
+  복합: combined
+  유형: Type
+  필요한 지원: Support needed
+  심각도 (경미/보통/중대): Severity (minor/moderate/serious)
+  경미 45%·보통 40%·중대 15%: Minor 45% · moderate 40% · serious 15%
+  상담: Counseling
+  법률: Legal
+  행정: Administrative
+  수사연계: Police liaison
+  갈등조정: Mediation
+  상담 · 법률: Counseling · Legal
+  상담 · 행정: Counseling · Administrative
+  상담 · 수사연계: Counseling · Police liaison
+  법률 · 상담 · 행정 · 수사연계: Legal · Counseling · Administrative · Police liaison
+  상담 · 갈등조정 · 법률: Counseling · Mediation · Legal
+  상담 · 갈등조정 · 행정: Counseling · Mediation · Administrative
+  상담 · 수사연계 · 법률: Counseling · Police liaison · Legal
+  상담 · 수사연계 · 행정: Counseling · Police liaison · Administrative
+  상담 · 수사연계 · 법률 · 행정: Counseling · Police liaison · Legal · Administrative
+
+  # ── 지도·감독 구조 ──
+  학교: Schools
+  교육지원청: District offices
+  관할 학교: Schools under jurisdiction
+  위원회<br>대기(일): Committee<br>wait (d)
+  대기(일): wait (d)
+  "교육감: 시도 교육행정 총괄": "Superintendent: provincial education administration"
+  "국가: 교원지위법·교육활동 보호 정책": "National: Teachers' Status Act, protection policy"
+  교육감 직속. 교권보호 119 접수, 상근·비상근 전담관 (조례): Under the superintendent. Intake via Hotline 119; full- and part-time officers (ordinance)
+  주 담당 배정, 전문가 연계 (조사·심의 권한 없음): Lead officer, links experts (no power to investigate or rule)
+  침해 여부 심의·조치, 분쟁 조정 (원문 확인 필요): Rules on infringement, orders measures, mediates (verify source)
+  관할 학교 지도·감독: Supervises schools in its district
+  경기도가평교육지원청: Gapyeong District Office
+  경기도고양교육지원청: Goyang District Office
+  경기도광명교육지원청: Gwangmyeong District Office
+  경기도광주하남교육지원청: Gwangju-Hanam District Office
+  경기도구리남양주교육지원청: Guri-Namyangju District Office
+  경기도군포의왕교육지원청: Gunpo-Uiwang District Office
+  경기도김포교육지원청: Gimpo District Office
+  경기도동두천양주교육지원청: Dongducheon-Yangju District Office
+  경기도부천교육지원청: Bucheon District Office
+  경기도성남교육지원청: Seongnam District Office
+  경기도수원교육지원청: Suwon District Office
+  경기도시흥교육지원청: Siheung District Office
+  경기도안산교육지원청: Ansan District Office
+  경기도안성교육지원청: Anseong District Office
+  경기도안양과천교육지원청: Anyang-Gwacheon District Office
+  경기도양평교육지원청: Yangpyeong District Office
+  경기도여주교육지원청: Yeoju District Office
+  경기도연천교육지원청: Yeoncheon District Office
+  경기도용인교육지원청: Yongin District Office
+  경기도의정부교육지원청: Uijeongbu District Office
+  경기도이천교육지원청: Icheon District Office
+  경기도파주교육지원청: Paju District Office
+  경기도평택교육지원청: Pyeongtaek District Office
+  경기도포천교육지원청: Pocheon District Office
+  경기도화성오산교육지원청: Hwaseong-Osan District Office
+  인천광역시남부교육지원청: Incheon South District Office
+  인천광역시북부교육지원청: Incheon North District Office
+  인천광역시동부교육지원청: Incheon East District Office
+  인천광역시서부교육지원청: Incheon West District Office
+  인천광역시강화교육지원청: Ganghwa District Office
+  경기도교육청: Gyeonggi Office of Education
+  인천광역시교육청: Incheon Office of Education
+  교육부: Ministry of Education
+
+  # ── 데이터 표기 ──
+  🧪 가상 데이터 · 시뮬레이션 결과: 🧪 Simulated data · simulation output
+  🧪 가상 시나리오 · 시뮬레이션 결과: 🧪 Fictional scenario · simulation output
+  가상 데이터 · 시뮬레이션 결과: Simulated data · simulation output
+
+  # ── 사안 추적 (case_trace) ──
+  경과일: Elapsed days
+  경과일 (근무일): Elapsed (workdays)
+  주체: Actor
+  행동: Action
+  근거: Basis
+  피해 교원: Victim teacher
+  학교 관리자: School administrator
+  상근 전담관: Full-time officer
+  상근 전담관 (주 담당): Full-time officer (lead)
+  비상근 전담관: Part-time officer
+  교권보호 119: Hotline 119
+  지역교권보호위원회: Local protection committee
+  지역교권보호지원센터: Local support center
+  지원센터: Support center
+  지원센터(갈등조정 겸임): Support center (also mediation)
+  법률지원 부서: Legal support team
+  수사기관: Police
+  교육감: Superintendent
+  교육감(단장): Superintendent (head)
+  부천 교육지원청: Bucheon District Office
+  부천 지역교권보호위원회: Bucheon protection committee
+  "[상담]": "[Counseling]"
+  "[법률]": "[Legal]"
+  "[행정]": "[Admin]"
+  "[수사연계]": "[Police]"
+  "[갈등조정]": "[Mediation]"
+  엉뚱한 창구에 문의해 다시 안내받음: asked the wrong desk and was redirected
+  처리 시작 (교사가 처음부터 다시 설명): starts (teacher re-explains from scratch)
+  서류·결과를 직접 전달: teacher hands over documents in person
+  연계절차로 사안팀 합류 (재진술 없음): joins case team via linkage procedure (no re-statement)
+  판단이 엇갈려 다시 조율 요청: disagree, ask to re-coordinate
+  판단이: judgment from
+  에서 맞지 않아 앞 기관에 다시 문의 (해결 절차 불명확): did not fit; teacher goes back (unclear procedure)
+  "1차 대응 후 '해당 부서에 문의하라'고 안내": "After first response, told to 'ask the relevant department'"
+  "사안 발생: 악성민원 + 소송 (심각도 3)": "Case occurs: abusive complaint + lawsuit (severity 3)"
+  사안 접수·분류: Case intake and triage
+  접수·분류: Intake and triage
+  사안 조사 (전담관이 지원계획·상담 기록 제공, 교사 재진술 없음) (서식 10): Investigation (officer provides plan and records, no re-statement) (Form 10)
+  "사안 조사: 교사가 처음부터 다시 진술 (서식 10)": "Investigation: teacher restates from scratch (Form 10)"
+  사안 종결 (사후 관리는 교사 몫): Case closed (follow-up left to teacher)
+  사안 종결 → 사후 관리로 전환: Case closed → follow-up care
+  (교사 참여 불필요): (no teacher attendance needed)
+  서면 의견서 혼자 작성 (서식 11-1): Writes statement alone (Form 11-1)
+  심의 후 조치 의결 (서식 14): Committee decides measures (Form 14)
+  교육활동 침해 사안 발생보고서 제출 (서식 6): Files incident report (Form 6)
+  교육활동 침해 사안 신고서 작성 지원 (서식 1): Helps file infringement report (Form 1)
+  조치 결정 통지 (서식 15): Notice of decision (Form 15)
+  "주 담당 배정, 1:1 초기 상담·지원계획 수립": "Lead officer assigned; 1:1 intake and support plan"
+  중대 사안 지정, 필요 시 고발 결정: Designated serious case; files complaint if needed
+  직접 경찰에 신고·고소 진행: Reports to police directly
+  출석통지서 발송 (서식 11): Sends notice to appear (Form 11)
+  침해 관련자 의견서 접수 (서식 3): Receives statements from parties (Form 3)
+  침해 여부 판단은 권한 밖 → 위원회 심의 요청 서류 대리 준비: Ruling is beyond its power → prepares committee request
+  피해교원 분리 의사 확인 후 즉시 분리 (서식 2): Separates victim teacher on request (Form 2)
+  피해교원 서면 의견서 작성 지원 (서식 11-1): Helps victim write statement (Form 11-1)
+  학교에 교육활동 침해 사안 신고서 직접 제출 (서식 1): Files report with school in person (Form 1)
+  해결 절차가 불명확해 사례 회의로 전문가 판단을 다시 맞춤: Unclear procedure; case meeting re-aligns experts
+  "조례 제12조 (교권보호전담관의 업무)": "Ordinance Art. 12 (Officer duties)"
+  "조례 제13조 (지원의 개시 및 배정)": "Ordinance Art. 13 (Start and assignment of support)"
+  "조례 제15조 (사실관계 확인 및 권한의 한계)": "Ordinance Art. 15 (Fact-finding and limits of authority)"
+  "조례 제17조 (관계 기관과의 협력)": "Ordinance Art. 17 (Cooperation with agencies)"
+  "조례 제23조 (활동실적 관리 및 평가)": "Ordinance Art. 23 (Performance records and evaluation)"
+  "조례 제25조 (업무매뉴얼)": "Ordinance Art. 25 (Work manual)"
+  "조례 제9조 (교권보호전담관)": "Ordinance Art. 9 (Protection officers)"
+  경기도교육청 교권보호전담관 운영 조례 제6조 (교권보호단의 설치 및 기능): Gyeonggi officer ordinance Art. 6 (Establishment and functions of the Unit)
+  경기도교육청 지역교권보호위원회 안내: Gyeonggi OE guide to local protection committees
+  경기형 교육활동 보호 길라잡이 서식 (교육지원청·위원회 단계): Gyeonggi protection guide forms (district / committee stage)
+  경기형 교육활동 보호 길라잡이 서식 (학교 단계): Gyeonggi protection guide forms (school stage)
+  교권보호단 신설 발표 (아시아경제 7.13): Unit announced (Asia Economy, 7.13)
+  사안 단위 조정 방식 (아주경제 7.21): Case-level coordination (Aju Business, 7.21)
+  변호사·의사·경찰·갈등조정·상담·전 인권위 조사관 등: Lawyers, doctors, police, mediators, counselors, ex-NHRC investigators, etc.
+
+  # ── 홈 2장 (config/reorg.yaml) ──
+  정책 구상: Policy design
+  조직·인력 구성: Organizing and staffing
+  현장 운영: Field operation
+  제도화: Institutionalization
+  모집 규모와 지원자 수: Recruitment size and applicants
+  당초 모집: Initial posts
+  지원자: Applicants
+  확대 선발: Expanded hiring
+  전담관 구성: Officer composition
+  전체 전담관: officers in total
+  교원: Teachers
+  전문가: Experts
+  경기도민: Residents
+  도민 참여: Resident participation
+  교육 현장 이해: Know schools
+  유형별 접수 건수: Cases received by type
+  교육활동 침해: Infringement of teaching
+  아동학대 피신고: Accused of child abuse
+  악성 민원 등 기타: Abusive complaints, other
+  교육감 직속 교육활동보호국 설치 구상 발표: Plan for a Protection Bureau under the superintendent
+  국 설치에 앞서 직속 추진단 우선 구성 방안 발표: Task force to be set up before the Bureau
+  교권보호전담관 공개 모집: Open recruitment of officers
+  전담관 발대식: Officers' launch ceremony
+  전담관 현장 업무 시작: Officers start field work
+  운영 조례 도의회 본회의 통과: Ordinance passes provincial council
+  운영 조례 시행: Ordinance takes effect
+
+  # ── 실측 분석 ──
+  학년도: School year
+  연도: Year
+  건수: Cases
+  출처: Source
+  교육부 원자료: MOE raw data
+  KEDI 교육정책포럼 (보도): KEDI Education Policy Forum (press)
+  비율(%): Share (%)
+  비율 변화(%p): Change (%p)
+  증감(건): Change (cases)
+  침해 유형 구성 (2020~2023): Infringement types (2020–2023)
+  교육활동 반복적 부당 간섭: Repeated undue interference
+  교육활동 방해: Obstructing teaching
+  공무 및 업무방해: Obstruction of duties
+  모욕·명예훼손: Insult / defamation
+  불법정보 유통: Distributing illegal content
+  상해·폭행: Injury / assault
+  성적 굴욕감·혐오감: Sexual humiliation
+  성폭력범죄: Sexual violence
+  손괴: Property damage
+  영상 무단 합성·배포: Deepfake / unauthorized video
+  협박: Threats
+  기타: Other
+  시도: Province
+  "시도, 지표": "Province, metric"
+  지역: Region
+  전국: National
+  서울: Seoul
+  부산: Busan
+  대구: Daegu
+  인천: Incheon
+  광주: Gwangju
+  대전: Daejeon
+  울산: Ulsan
+  세종: Sejong
+  경기: Gyeonggi
+  강원: Gangwon
+  충북: Chungbuk
+  충남: Chungnam
+  전북: Jeonbuk
+  전남: Jeonnam
+  경북: Gyeongbuk
+  경남: Gyeongnam
+  제주: Jeju
+  교권보호위원회 심의 건수: Protection committee cases
+  시도별 지역교권보호위원회 심의 건수 (2024.3.28~6.30, 17개 시도): Local committee cases by province (2024.3.28–6.30, 17 provinces)
+  2024년 전체 (보도에 나온 시도만): All of 2024 (provinces in press only)
+  교보위 심의 (2024.3.28~6.30): Committee cases (2024.3.28–6.30)
+  교보위 심의 / 교원 1천 명: Committee cases per 1,000 teachers
+  침해 주체: Infringer
+  "침해 주체: 인천 대 전국 (2024)": "Infringer: Incheon vs national (2024)"
+  인천 비율(%): Incheon share (%)
+  전국 비율(%): National share (%)
+  구분: Category
+  학생: Student
+  보호자: Parent/guardian
+  보호자 등: Parents etc.
+  아동학대 검거 후 처분 (전국, 경찰청 2016~2023): Child-abuse arrests by outcome (national, KNPA 2016–2023)
+  아동학대 판단 사례 (보건복지부 2015~2024): Confirmed child-abuse cases (MOHW 2015–2024)
+  처분: Outcome
+  인원·건: People / cases
+  기소: Indicted
+  불기소: Not indicted
+  보호사건: Protective case
+  기소(%): Indicted (%)
+  불기소·종결(%): Not indicted / closed (%)
+  보호사건(%): Protective case (%)
+  기타(%): Other (%)
+  교원 대상 신고 (2023.9~2024.4 종결 148건, 교육부): Reports against teachers (148 closed, 2023.9–2024.4, MOE)
+  "전체 아동학대 (2023, 경찰청)": "All child abuse (2023, KNPA)"
+  시도별 학교폭력 심의 건수 (학생 1천 명당): School-violence committee cases by province (per 1,000 students)
+  학폭 심의 / 학생 1천 명: School-violence cases per 1,000 students
+  자체해결 포함 / 학생 1천 명: Incl. resolved at school, per 1,000 students
+  학폭심의건수: School-violence cases
+  학생수: Students
+  교원수: Teachers
+  교원 1명당 학생 수: Students per teacher
+  피해응답률: Victimization rate
+  피해응답률(%): Victimization rate (%)
+  학교폭력 실태조사 피해응답률 (1차 전수조사, %): School-violence survey victimization rate (1st census, %)
+  시도별 촉법소년 (보도 값): Juvenile offenders under 14 by province (press figures)
+  촉법소년 (소년부 송치): Juvenile offenders under 14 (sent to juvenile court)
+  촉법소년 (소년부 송치) / 학생 1천 명: Juvenile offenders under 14 per 1,000 students
+  값: Value
+  예측: Predicted
+  잔차 (실제−예측): Residual (actual − predicted)
+  회귀선: Fit line
+  연도 표기가 명확하지 않음: Year label unclear
+  2024 보도의 전년 값: Prior-year value from 2024 report
+  2025 보도의 전년 값: Prior-year value from 2025 report
+  경기도교육청 결과표: Gyeonggi OE result table
+  충북교육청 보도자료: Chungbuk OE press release
+  전국 1차에 불참하고 자체 전수조사(12월 발표)라 다른 시도와 바로 비교하기 어려움: Skipped the national 1st survey (own census, Dec.), hard to compare directly
+  재정 / 학생: Budget per student
+  금액: Amount
+  심의 건수 / 재정 1조: Cases per 1 tn KRW budget
+
+  # ── 공통 표 머리 ──
+  항목: Item
+  현재 값: Current value
+  데이터: Data
+  링크: Link
+  열기: Open
+  받는 방법: How to get
+  비고: Notes
+  상태: Status
+  서비스: Service
+  신뢰도: Reliability
+  쓰이는 곳: Used in
+  왜 필요한가: Why needed
+  우선순위: Priority
+  원문 수집: Source collected
+  제공기관: Provider
+  제목: Title
+  지금: Now
+  키: Key
+  필요한 데이터: Data needed
+  형식: Format
+  기준일: As of
+  단위: Unit
+  점검: Check
+  차이: Gap
+  시뮬레이션: Simulation
+  실측: Measured
+  시작: Start
+  있음: Yes
+  없음: No
+  예: Yes
+  아니오: No
+  "없음 (교사가 직접)": "None (teacher does it)"
+  센터·법률·행정 창구를 교사가 각각: Teacher visits center, legal and admin desks separately
+  "통합 접수 창구 한 곳 (경기: 교권보호 119)": "One intake desk (Gyeonggi: Hotline 119)"
+  접수 창구: Intake desk
+  사안 조정자: Case coordinator
+  비상근 전문가: Part-time experts
+  비상근 즉시 응답: Part-time immediate response
+  교육감 직속: Under superintendent
+  연계절차 (제17조): Linkage procedure (Art. 17)
+  업무매뉴얼 (제25조): Work manual (Art. 25)
+  위원회 개최 간격: Committee interval
+  입력 확인: Input check
+  보정 기준: Calibration target
+  독립 비교: Independent comparison
+  가정: Assumed
+  인물: Character
+  판정: Verdict
+  분류: Category
+  이유: Reason
+  허용: Allowed
+  조건부 허용: Conditionally allowed
+  차단: Blocked
+  적법: Lawful
+  "지원 %{x}개: 평균 %{y:.2f} (n=%{customdata})<extra></extra>": "%{x} needs: mean %{y:.2f} (n=%{customdata})<extra></extra>"
+  "지원 %{x}개: 평균 %{y:.2f} (n=%{customdata})": "%{x} needs: mean %{y:.2f} (n=%{customdata})"
+
+  # ── 교육지원청 짧은 이름 (지도 이름표·표) ──
+  수원: Suwon
+  성남: Seongnam
+  의정부: Uijeongbu
+  부천: Bucheon
+  광명: Gwangmyeong
+  안양과천: Anyang-Gwacheon
+  동두천양주: Dongducheon-Yangju
+  고양: Goyang
+  구리남양주: Guri-Namyangju
+  안산: Ansan
+  평택: Pyeongtaek
+  화성오산: Hwaseong-Osan
+  시흥: Siheung
+  군포의왕: Gunpo-Uiwang
+  용인: Yongin
+  이천: Icheon
+  광주하남: Gwangju-Hanam
+  여주: Yeoju
+  양평: Yangpyeong
+  김포: Gimpo
+  파주: Paju
+  안성: Anseong
+  연천: Yeoncheon
+  가평: Gapyeong
+  포천: Pocheon
+  강화: Ganghwa
+  남부: South
+  동부: East
+  북부: North
+  서부: West
+  유치원: Kindergarten
+  초등학교: Elementary
+  중학교: Middle school
+  고등학교: High school
+  특수학교: Special school
+  학교급: School level
+  교권보호 119 접수: Hotline 119 intake
+  교권보호단: Protection Unit
+  기본 (절편): Baseline (intercept)
+  상근·비상근 전담관: Full- and part-time officers
+  심각도 1단계 높을 때: Severity one level higher
+  위원회 심의를 거침: Went to committee
+  지원 1개 늘 때 (상호의존·과업다양성): One more support need (interdependence, task variety)
+  항: Term
