@@ -729,3 +729,14 @@ terms:
   '실측 분석: 교권보호위원회 심의 건수 추세 보기': 'Measured analysis: see the trend in protection committee cases'
   구조: Structure
   지표: Metric
+  "구조 지도": "Structure map"
+  "🗺️ 구조 지도": "🗺️ Structure map"
+  "학교 위치, 관할 교육지원청, 교육부에서 학교까지 감독 구조 (경기·인천)": "School locations, district offices, and the supervision chain from the Ministry down to schools (Gyeonggi, Incheon)"
+  "학교 위치와 관할 교육지원청, 교육부에서 학교까지 이어지는 감독 구조를 지도와 도표로 봅니다. 경기는 교권보호단(B), 인천은 인천형(C) 구조의 지역입니다.": "See school locations, their district offices, and the supervision chain from the Ministry down to schools on a map and chart. Gyeonggi is the region of the Protection Unit (B); Incheon is the region of the Incheon model (C)."
+  "지역": "Region"
+  "교육지원청별 관할 학교": "Schools per district office"
+  "학교 위치 데이터에서 센 학교 수입니다.": "School counts from the school location data."
+  "관할 구·군": "Districts covered"
+  "합계": "Total"
+  "경기 학교와 교육지원청": "Gyeonggi schools and district offices"
+  "인천 학교와 교육지원청": "Incheon schools and district offices"
