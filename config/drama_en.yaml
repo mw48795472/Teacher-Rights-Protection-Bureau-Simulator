@@ -1,0 +1,192 @@
+# 대본(🎬 대본, 웹툰 컷)의 English 모드용 고정 번역.
+# 인물·장소·막·판정 자막·에필로그처럼 매번 같은 글자는 여기서 바로 옮기고(번역 호출 없음),
+# 지문·대사처럼 실행마다 달라지는 글자만 Claude가 대본 전체를 한 번에 보고 영어로 옮긴다 (agents/drama_en.py).
+# 인물 이름은 같은 화면의 인물관계도(agents/relmap.py EN)와 똑같이 쓴다.
+
+places:
+  학부모의 집 / 전화: Parent's home, on the phone
+  교실, 방과 후: Classroom, after school
+  교장실: Principal's office
+  교권보호단 접수실: Protection Unit intake desk
+  교권보호단 사무실: Protection Unit office
+  법률사무소: Law office
+  상담실: Counseling room
+  교육감실: Superintendent's office
+  교육지원청 회의실: District office meeting room
+  경찰서: Police station
+  교권보호지원센터: Teacher Support Center
+  교육지원청 사무실: District education office
+  학교 복도: School hallway
+  학교: School
+
+acts:
+  제1막 · 발단: Act 1 · Setup
+  제2막 · 전개: Act 2 · Rising action
+  제3막 · 위기: Act 3 · Crisis
+  제4막 · 결말: Act 4 · Resolution
+
+decisions:
+  허용: Allowed
+  조건부 허용: Allowed with conditions
+  차단: Blocked
+
+categories:
+  적법: lawful
+  권한 초과: beyond its authority
+  절차 위반: wrong procedure
+  교육활동 침해 해당: violation of teaching rights
+  근거 불충분: not enough legal basis
+
+# 차단 자막의 '대신 할 행동' (→ Superintendent: file a criminal complaint)
+intents:
+  민원제기: file a complaint
+  아동학대신고: report child abuse
+  소송제기: sue
+  폭언·위협: verbal abuse and threats
+  지원요청: ask for help
+  사안접수: log the case
+  초기상담: first consultation
+  지원계획수립: plan the support
+  전문가연계: bring in experts
+  법률자문: legal advice
+  심리상담: counseling
+  갈등조정: mediate the conflict
+  행정절차처리: handle the paperwork
+  사실조사: fact-finding
+  침해여부판정: rule on the violation
+  위원회심의요청: ask the committee to review
+  위원회심의·조치: committee ruling and measures
+  수사기관고발: file a criminal complaint
+  수사착수: open an investigation
+  현장출동: go to the scene
+  물리적제지: physical restraint
+  비공개조사: covert surveillance
+  학부모면담: meet the parent
+  분리조치: separate teacher and student
+  의견서제출: submit a statement
+  사안조사: investigate the case
+  참고인진술: take witness statements
+  분쟁조정신청: apply for mediation
+  분쟁조정: mediation
+  사후관리: follow-up care
+  사안종결: close the case
+  기타: something else
+
+triggers:
+  위원회: committee review
+  수사기관: police referral
+  교육감: superintendent's action
+  보호조치: protection measures
+
+structures:
+  integrated:
+    name: Protection Unit (under the superintendent, with a case team)
+    logline: >-
+      One call to Hotline 119 and a full-time lead officer takes the case, pulling part-time experts
+      and the support center together around it.
+  distributed:
+    name: Existing scattered system
+    logline: >-
+      The school, the support center, the district office and the committee each work on their own,
+      and the teacher has to connect them.
+  drama:
+    name: TV-drama Teacher Rights Bureau (fictional)
+    logline: >-
+      Like on TV, an agent rushes to the scene and takes things into their own hands. We watch where
+      real law stops them.
+
+personas:
+  학부모: Believes their child was treated unfairly. Angry, and ready to use complaints, reports and lawsuits. May talk once things calm down.
+  피해 교원: A teacher under complaints and pressure after breaking up a fight between students. Exhausted and anxious, unsure where to turn, and still has to keep teaching.
+  학교장: The school's manager. Wants to settle things inside the school and is slow to bring in outside agencies.
+  교권보호 119: The Protection Unit's intake desk. Logs each case, sorts it by urgency and expertise, and hands it to the right person.
+  상근 전담관: A full-time officer and education specialist. Owns the case and stays with the teacher one-on-one from the first talk to follow-up, linking in experts and agencies as needed.
+  비상근 전담관(법률): A lawyer serving as a part-time officer. Gives legal advice and helps with the legal response, with a tight schedule.
+  비상근 전담관(상담): A counselor serving as a part-time officer. Helps the teacher recover.
+  교육감: Head of the Protection Unit. Can name a case as serious and decide on an institutional response such as a criminal complaint.
+  지역교권보호위원회: The committee that decides whether teaching rights were violated, orders measures for the student or parent, and mediates disputes.
+  수사기관: Police and prosecutors. Investigate reported crimes.
+  지역교권보호지원센터: The existing support center. Offers counseling and points to legal help, with no set way to link to other agencies.
+  교육지원청 담당자: An administrator at the district education office. Explains the procedures for complaints and reports.
+  교권보호국 요원: (Fictional) A TV-drama style bureau agent. Rushes to the scene and wants to take over by sheer presence, confronting parents and students directly, and likes to watch, tail and gather information on people in secret like a spy.
+
+# 오프라인 예시 모드의 정해진 지문·대사, 자주 나오는 조건 문구 (API 없이도 영어로)
+phrases:
+  # 연출용 예시 대사 (agents/drama.py LINES·ROLE_LINES·REPEAT_LINES)
+  우리 애만 혼났다면서요? 이게 공정한 중재예요? 교장 선생님 나오라고 하세요.: So my kid's the only one who got in trouble? You call that fair? I want to see the principal.
+  선생님, 이 일 그냥 안 넘어갑니다. 가만두지 않을 거예요.: I'm not letting this go. You'll be sorry.
+  아동학대로 신고하겠습니다. 증거는 충분해요.: I'm reporting you for child abuse. I have plenty of proof.
+  법대로 하죠. 소장 보내겠습니다.: Fine, we'll do this by the law. Expect papers from my lawyer.
+  위원회에서 제대로 따져 봤으면 합니다. 조정 신청할게요.: I want the committee to look at this properly. I'm applying for mediation.
+  어디에 말해야 할지 모르겠어요. 도와주실 수 있나요?: I don't even know who to tell. Can you help me?
+  제가 겪은 일을 있는 그대로 적었습니다.: I wrote down exactly what happened to me.
+  접수했습니다. 중대 사안으로 분류해 바로 담당 전담관을 붙이겠습니다.: Got it. I'm marking this as serious and assigning an officer right away.
+  선생님 혼자 감당하실 일 아닙니다. 지금부터 제가 끝까지 같이 갑니다.: You shouldn't have to carry this alone. I'm with you until the end.
+  법률은 변호사님이, 마음 회복은 상담 선생님이 맡습니다. 연락은 제가 다 챙길게요.: The lawyer takes the legal side, the counselor helps you recover. I'll handle all the calls.
+  필요한 분들 바로 연결해 드리겠습니다.: I'll put you in touch with the right people now.
+  소송은 이렇게 대응하시면 됩니다. 고발 여부도 함께 검토하죠.: Here's how we answer the lawsuit. Let's also look at whether to press charges.
+  많이 지치셨죠. 오늘은 선생님 이야기부터 들을게요.: You must be worn out. Today, let's just start with you.
+  두 분 이야기를 차례로 들어 보겠습니다.: I'll hear each of you in turn.
+  서류는 이쪽에 내시면 됩니다. 처리 절차를 안내해 드릴게요.: Hand the forms in here. I'll walk you through the process.
+  선생님 뜻을 확인했습니다. 오늘부터 해당 학생과 바로 분리하겠습니다.: I hear you. Starting today, that student will be kept apart from you.
+  그날 본 것을 있는 그대로 적어 주세요. 관련 학생과 보호자 의견도 받겠습니다.: Write down exactly what you saw that day. We'll hear from the students and parents too.
+  조사보고서 정리했습니다. 위원회 출석 통지 나갑니다.: The report's done. Notices to appear before the committee are going out.
+  침해 여부 판단은 위원회 몫입니다. 심의를 요청하고 자료는 제가 제출하겠습니다.: Whether this is a violation is the committee's call. I'll request a review and send them the file.
+  교육활동 침해로 인정합니다. 보호자에게 특별교육 이수를 의결합니다.: We find that teaching rights were violated. The parent must complete special education.
+  양측 의견을 들었습니다. 조정안을 제시하겠습니다.: We've heard both sides. Here is our proposed settlement.
+  이번 사안은 1호 사안으로 지정합니다. 교육청 이름으로 고발하겠습니다.: This is now Case No. 1. The education office is filing a criminal complaint.
+  고발장 접수됐습니다. 수사 시작합니다.: Complaint received. We're opening an investigation.
+  어머님, 일단 진정하시고 말씀 나눠 보시죠.: Please, let's calm down and talk this through.
+  지금 바로 학교로 간다.: Heading to the school. Now.
+  여기서 나가 주십시오. 지금 당장.: Out. Right now.
+  (무전) 목표 학생 동선 확인. 눈에 띄지 않게 계속 지켜본다.: (radio) Eyes on the target student. Staying out of sight.
+  한 명씩 들어와. 그날 무슨 일이 있었는지 내가 직접 듣겠다.: One at a time. I'll hear what happened that day myself.
+  이건 명백한 교권 침해다. 내가 판단하겠다.: This is a clear violation. I'm making the call.
+  요즘 수업은 어떠세요? 복귀하시고 불편한 점 없으신지 확인하러 왔습니다.: How are classes going? I came to check how you're settling back in.
+  오늘로 사안은 종결합니다. 사후 관리는 계속 이어집니다.: The case closes today. We'll keep checking in.
+  …….: "..."
+  상황 끝. 철수한다.: It's over. Pulling out.
+  결국 제가 다 알아서 해야 하는 거네요.: So in the end, it's all on me.
+  위원회 심의를 신청하려고 왔습니다. 서류는 제가 다 챙겨 왔어요.: I'm here to request a committee review. I brought all the paperwork myself.
+  상담은 해 드릴 수 있는데, 법률 쪽은 따로 알아보셔야 해요.: We can offer counseling, but you'll have to find legal help on your own.
+  처음부터 다시 말씀드려야 하나요? …네, 그날 다툼을 말리고 나서부터요.: Do I have to start from the beginning again? ...Okay. It started after I broke up that fight.
+  # 오프라인 예시 모드의 지문 (agents/actors.py scripted_action)
+  담임 교사의 다툼 중재가 편파적이었다며 학교에 항의 민원을 넣는다.: Files a complaint with the school, claiming the homeroom teacher took sides in a fight.
+  교사에게 전화로 '가만두지 않겠다'며 폭언하고 반복 민원을 예고한다.: Calls the teacher, shouts that they'll pay for this, and promises more complaints.
+  교사와의 갈등을 조정해 달라며 학교에 분쟁조정 신청서(서식 5)를 낸다.: Hands the school a mediation request (Form 5) over the conflict with the teacher.
+  교사를 상대로 민사 소송을 제기한다.: Files a civil lawsuit against the teacher.
+  학교장에 직접 찾아가 상황을 처음부터 설명하고 도움을 요청한다.: Goes to the principal in person, explains everything from the start, and asks for help.
+  지역교권보호지원센터에 직접 찾아가 상황을 처음부터 설명하고 도움을 요청한다.: Goes to the support center in person, explains everything from the start, and asks for help.
+  교육지원청 담당자에 직접 찾아가 상황을 처음부터 설명하고 도움을 요청한다.: Goes to the district office in person, explains everything from the start, and asks for help.
+  지역교권보호위원회에 직접 찾아가 상황을 처음부터 설명하고 도움을 요청한다.: Goes to the committee in person, explains everything from the start, and asks for help.
+  더 요청할 곳이 없어 혼자 대응을 이어간다.: With nowhere left to turn, carries on alone.
+  교권보호국 요원에 연락해 피해 사실을 알린다.: Calls the bureau agent and reports what happened.
+  교권보호 119에 연락해 피해 사실을 알린다.: Calls Hotline 119 and reports what happened.
+  전담관과 함께 서면 의견서(서식 11-1)를 써서 위원회에 낸다.: Writes a statement (Form 11-1) with the officer and sends it to the committee.
+  수업을 이어가며 전담관 안내를 기다린다.: Keeps teaching while waiting to hear from the officer.
+  피해 교원의 분리 의사를 확인(서식 2)하고 가해 학생을 즉시 분리한다.: Confirms the teacher wants distance (Form 2) and immediately separates the student.
+  관련 학생·보호자 의견서(서식 3)와 목격한 교사·학생의 참고인 진술서(서식 4)를 받고 발생보고서(서식 6)를 교육지원청에 낸다.: Collects statements from the students and parents (Form 3) and from teacher and student witnesses (Form 4), then sends an incident report (Form 6) to the district office.
+  학부모를 만나 진정시키려 하고, 교사에게는 상위 기관 문의를 권한다.: Meets the parent to calm them down and tells the teacher to ask a higher office.
+  사안을 접수해 중대 사안으로 분류하고 상근 전담관에게 배정한다.: Logs the case as serious and assigns it to the lead officer.
+  피해 교원과 1:1 초기 상담을 하고 필요한 지원을 확인한다.: Sits down one-on-one with the teacher and works out what help is needed.
+  법률·상담 지원이 필요하다고 보고 비상근 전문가를 연결한다.: Decides legal and counseling help are needed and brings in the part-time experts.
+  침해 여부 심의를 위해 위원회에 자료를 제출한다.: Sends the file to the committee for a ruling on the violation.
+  교원의 회복과 교육활동 복귀를 점검한다.: Checks on the teacher's recovery and return to the classroom.
+  지원을 마치고 사후 관리 단계로 넘긴다.: Wraps up support and moves the case to follow-up.
+  소송 대응 방향과 형사 고발 가능성을 자문한다.: Advises on how to answer the lawsuit and whether to press criminal charges.
+  피해 교원의 심리 상태를 점검하고 상담을 시작한다.: Checks how the teacher is holding up and starts counseling.
+  발생보고서를 바탕으로 사안을 조사해 조사보고서(서식 10)를 만들고, 당사자에게 위원회 출석통지서(서식 11)를 보낸다.: Investigates from the incident report, writes up findings (Form 10), and sends both sides a notice to appear before the committee (Form 11).
+  민원 처리 절차를 안내하고 서류 제출을 요청한다.: Explains the complaint procedure and asks for the paperwork.
+  중대 사안으로 지정하고 교육청 명의로 학부모를 고발한다.: Names it a serious case and files a criminal complaint against the parent in the education office's name.
+  진행 상황을 보고받는다.: Gets a progress report.
+  학부모의 분쟁조정 신청을 받아 양측 의견을 듣고 조정안을 제시한다.: Takes up the parent's mediation request, hears both sides, and proposes a settlement.
+  교육활동 침해로 인정하고 보호자에게 특별교육 이수 조치를 의결한다.: Rules that teaching rights were violated and orders the parent to complete special education.
+  고발 사건을 접수해 수사를 시작한다.: Receives the criminal complaint and opens an investigation.
+  학교로 즉시 출동한다.: Rushes straight to the school.
+  학생 A의 SNS와 하굣길을 몰래 살피고 반 친구들에게 몰래 정보를 캐묻는다.: Secretly watches Student A's social media and walk home, and quietly pumps classmates for information.
+  학부모를 교무실에서 강제로 끌어내고 학생을 위압적으로 훈계한다.: Drags the parent out of the staff room and lectures the student with open intimidation.
+  학부모와 학생을 따로 불러 직접 진술을 받아 침해 여부를 가리려 한다.: Calls in the parent and student one by one to take statements and decide the violation personally.
+  상황이 정리됐다고 보고 철수한다.: Decides it's handled and pulls out.
+  상황을 지켜본다.: Watches how things unfold.
+  # 조건부 허용 자막에 자주 나오는 조건
+  원문 법령 확인 필요: the original law text still needs checking

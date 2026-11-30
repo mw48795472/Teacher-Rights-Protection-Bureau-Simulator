@@ -87,6 +87,12 @@ class Scene:
     decision: str
     cites: list[str] = field(default_factory=list)
     unhandled: list[str] = field(default_factory=list)
+    # 판정 원자료 (영어 자막을 사전으로 다시 쓰는 데 쓴다, agents/drama_en.py)
+    intent: str = ""
+    category: str = ""
+    condition: str = ""
+    alt_intent: str = ""
+    alt_actor: str = ""
 
 
 @dataclass
@@ -96,6 +102,10 @@ class Script:
     cast: list[tuple[str, str]]
     acts: list[tuple[str, list[Scene]]]
     ending: str
+    lang: str = "ko"         # "en"이면 drama_en.english()가 옮긴 대본 (actor·place는 한국어 키 그대로 둔다)
+    structure: str = ""
+    scenario: str = ""
+    facts: dict = field(default_factory=dict)   # 에필로그 숫자 (영어 에필로그를 새로 쓰는 데 쓴다)
 
 
 def _caption(t) -> str:
@@ -131,7 +141,9 @@ def build_script(run: AgentRun, scenario_name: str) -> Script:
         acts[-1][1].append(Scene(
             no=t.n, place=PLACE.get(t.actor, "학교"), actor=t.actor, direction=direction,
             line=line or example, example_line=not line,
-            caption=_caption(t), decision=v.decision, cites=list(v.cited_ids), unhandled=list(t.unhandled)))
+            caption=_caption(t), decision=v.decision, cites=list(v.cited_ids), unhandled=list(t.unhandled),
+            intent=a.intent, category=v.category, condition=v.condition, alt_intent=v.alternative_intent,
+            alt_actor=v.alternative_actor))
     acts = [(n, sc) for n, sc in acts if sc]
     m = run.metrics
     ending = (f"사안은 {'종결됐다' if run.closed else '아직 끝나지 않았다'}. 행동 {m['행동 수']}번 중 "
@@ -140,23 +152,53 @@ def build_script(run: AgentRun, scenario_name: str) -> Script:
                if m["처리 주체 없는 후속 절차"] else ", 후속 절차는 모두 누군가 챙겼다.")
     ending += f" 피해 교원이 직접 움직인 장면은 {m['피해 교원이 직접 한 행동']}번이다."
     cast = [(r, ROLES[r].persona) for r in s.roles if any(t.actor == r for t in run.turns)]
+    facts = {"closed": run.closed, "actions": m["행동 수"], "blocked": m["차단"],
+             "unhandled": m["처리 주체 없는 후속 절차"], "teacher": m["피해 교원이 직접 한 행동"]}
     return Script(title=f"{scenario_name} — {s.name} 편", logline=s.description, cast=cast, acts=acts,
-                  ending=ending)
+                  ending=ending, structure=run.structure, scenario=scenario_name, facts=facts)
+
+
+# 화면·평문 대본에 들어가는 고정 글자 (언어별)
+UI = {
+    "ko": {"cast": "등장인물", "epilogue": "에필로그", "caption": "자막", "unhandled": "아무도 챙기지 않은 절차: ",
+           "end": "— 끝 —", "people": "{n}명"},
+    "en": {"cast": "Cast", "epilogue": "Epilogue", "caption": "Caption", "unhandled": "Steps no one picked up: ",
+           "end": "— THE END —", "people": "{n} characters"},
+}
+
+
+def ui(sc: Script, key: str) -> str:
+    return UI.get(sc.lang, UI["ko"])[key]
+
+
+def name(sc: Script, actor: str) -> str:
+    """화면에 쓸 인물 이름. English 대본이면 인물관계도와 같은 영어 이름."""
+    if sc.lang != "en":
+        return actor
+    from . import drama_en
+    return drama_en.role(actor)
+
+
+def place(sc: Script, x: Scene) -> str:
+    if sc.lang != "en":
+        return x.place
+    from . import drama_en
+    return drama_en.place(x.place)
 
 
 def script_text(sc: Script) -> str:
     """내려받기·Claude 각색용 평문 대본."""
-    out = [f"# {sc.title}", sc.logline, "", "## 등장인물"]
-    out += [f"- {n}: {p}" for n, p in sc.cast]
+    out = [f"# {sc.title}", sc.logline, "", f"## {ui(sc, 'cast')}"]
+    out += [f"- {name(sc, n)}: {p}" for n, p in sc.cast]
     for act, scenes in sc.acts:
         out += ["", f"## {act}"]
         for x in scenes:
-            out += [f"S#{x.no}. {x.place}", f"({x.direction})", f"{x.actor}: {x.line}"]
+            out += [f"S#{x.no}. {place(sc, x)}", f"({x.direction})", f"{name(sc, x.actor)}: {x.line}"]
             if x.caption:
-                out.append(f"[자막] {x.caption}")
+                out.append(f"[{ui(sc, 'caption')}] {x.caption}")
             if x.unhandled:
-                out.append(f"[자막] 아무도 챙기지 않은 절차: {', '.join(x.unhandled)}")
-    out += ["", "## 에필로그", sc.ending]
+                out.append(f"[{ui(sc, 'caption')}] {ui(sc, 'unhandled')}{', '.join(x.unhandled)}")
+    out += ["", f"## {ui(sc, 'epilogue')}", sc.ending]
     return "\n".join(out)
 
 
@@ -168,8 +210,16 @@ ADAPT_SYSTEM = """너는 한국 TV 드라마 작가다. 주어진 대본 초안�
 - 마지막에 '에필로그'를 두고, 이 구조에서 교사가 겪은 일을 조직이론(통합, 조정, 권한) 관점에서 두세 문장으로 맺는다.
 - 한국어로."""
 
+ADAPT_SYSTEM_EN = """You are a TV drama writer. Turn the given draft into a short, tight drama script in natural English.
+Rules:
+- Keep the order of events, who did what, and what was blocked (the [Caption] lines) exactly as in the draft. Do not invent new events, characters, names or numbers.
+- Keep the format: scene heading (S#number. Place), stage directions in parentheses, dialogue as "Character: line". Polish each line to fit the character, one or two short lines per scene. Cut padding from the directions.
+- Keep every [Caption] line. Legal rulings appear only as captions.
+- End with an "Epilogue" of two or three sentences on what the teacher went through in this structure, seen through organization theory (integration, coordination, authority).
+- Write in English, the way a native screenwriter would."""
 
-def adapt(text: str) -> tuple[str, bool]:
+
+def adapt(text: str, lang: str = "ko") -> tuple[str, bool]:
     """Claude로 대본 초안을 각색한다. 키가 없거나 실패하면 ("", False)."""
     import os
 
@@ -182,7 +232,7 @@ def adapt(text: str) -> tuple[str, bool]:
         resp = client.beta.messages.create(
             model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
             max_tokens=8000,
-            system=ADAPT_SYSTEM,
+            system=ADAPT_SYSTEM_EN if lang == "en" else ADAPT_SYSTEM,
             output_config={"effort": "low"},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",

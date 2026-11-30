@@ -9,6 +9,7 @@ terms:
   '**구조별 판정 수치**': '**Verdict figures by structure**'
   '대본 내려받기 (.txt)': 'Download script (.txt)'
   Claude로 각색하기: Adapt with Claude
+  대본을 영어로 옮기는 중...: Translating the script into English...
   각색 중...: Adapting...
   각색에 실패했습니다. 잠시 뒤 다시 시도해 주세요.: Adaptation failed. Please try again shortly.
   ANTHROPIC_API_KEY가 있어야 합니다: Requires ANTHROPIC_API_KEY

@@ -10,7 +10,7 @@ from common import data_label, llm_badge, retriever, scenario_kind, scenarios
 from agents import llm as agent_llm
 from agents.llm import llm_enabled, minor_model_name, model_name, reset_stats, stats_summary
 from agents.roles import STRUCTURES
-from agents import digest, drama_styles, eta, relmap
+from agents import digest, drama_en, drama_styles, eta, relmap
 import i18n  # noqa: E402  인물관계도는 언어별 글자·폭으로 직접 그린다 (API 번역을 거치지 않음)
 from agents.drama import adapt, build_script, script_text
 from agents.runner import DEFAULT_TURNS, MAX_TURNS, run_agents
@@ -133,18 +133,24 @@ st.subheader("🎬 대본")
 dk = st.selectbox("구조", list(runs), format_func=lambda k: STRUCTURES[k].name) if len(runs) > 1 else next(iter(runs))
 run = runs[dk]
 sc_ = build_script(run, spec["name"])
+if i18n.lang() == "en":
+    # 줄마다 따로 기계 번역하지 않고, 대본 전체를 한 번에 영어로 옮긴다 (이름·자막은 사전, 지문·대사는 Claude 한 번).
+    # 고를 수 있는 구조를 모두 동시에 옮겨 두어 구조를 바꿔도 바로 나온다.
+    with st.spinner("대본을 영어로 옮기는 중..."):
+        sc_ = drama_en.english_many({k: build_script(r, spec["name"]) for k, r in runs.items()},
+                                    translate=i18n.translate_many if i18n.api_key() else None)[dk]
 text = script_text(sc_)
 data_label("agent", "대본 전체가 가상 장면입니다. 실존 인물·실제 사건 기록이 아닙니다.")
 st.html(drama_styles.html(sc_, "webtoon"))
 b1, b2 = st.columns(2)
-b1.download_button("대본 내려받기 (.txt)", text, file_name=f"drama_{dk}.txt", width="stretch")
+b1.download_button("대본 내려받기 (.txt)", text, file_name=f"drama_{dk}{'_en' if sc_.lang == 'en' else ''}.txt", width="stretch")
 if b2.button("Claude로 각색하기", disabled=not llm_enabled(), width="stretch",
              help=None if llm_enabled() else "ANTHROPIC_API_KEY가 있어야 합니다"):
     with st.spinner("각색 중..."):
-        out, ok = adapt(text)
-    st.session_state[f"adapted-{dk}"] = out if ok else "각색에 실패했습니다. 잠시 뒤 다시 시도해 주세요."
-if st.session_state.get(f"adapted-{dk}"):
-    st.markdown(st.session_state[f"adapted-{dk}"])
+        out, ok = adapt(text, i18n.lang())
+    st.session_state[f"adapted-{dk}-{sc_.lang}"] = out if ok else "각색에 실패했습니다. 잠시 뒤 다시 시도해 주세요."
+if st.session_state.get(f"adapted-{dk}-{sc_.lang}"):
+    st.markdown(st.session_state[f"adapted-{dk}-{sc_.lang}"])
 
 # ── 판정 로그: 행동별 판정과 구조별 수치를 한 화면에. 켰을 때만 그린다 (요소 수를 줄여 화면을 가볍게) ──
 st.divider()
