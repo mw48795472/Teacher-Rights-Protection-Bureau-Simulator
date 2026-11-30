@@ -155,7 +155,11 @@ tests/
 - **사인**(학부모, 피해 교원): 행동은 막지 않되 교육활동 침해에 해당하는지 판단해 보호 조치·위원회 절차를 띄움
 - 근거 자료에 없는 조항은 지어내지 않고 "근거 불충분"으로 표시
 - 조직 구조: 교권보호단 / 기존 분산 구조(후속 절차를 챙길 주체가 없으면 "처리 주체 없는 후속 절차"로 집계) / 드라마식 교권보호국(가상)
-- 코드: `agents/` (`compliance.py`, `actors.py`, `roles.py`, `runner.py`)
+- 코드: `agents/` (`compliance.py`, `actors.py`, `roles.py`, `runner.py`, 저장 결과 `saved.py`·`precompute.py`)
+
+**미리 저장한 결과 (발표용)**: `python -m agents.precompute`로 `config/scenarios.yaml`의 시나리오를 화면 기본값(교권보호단·드라마식, 최대 행동 20회)으로
+모두 돌려 English 대본과 함께 `data/agent_runs/`에 저장합니다. 화면은 시나리오를 고르면 이 결과를 바로 보여 주고, **새로 실행**을 눌러야 Claude를 다시 부릅니다.
+시나리오 설명이 바뀌면 그 시나리오의 저장 결과는 쓰지 않습니다. Docker로 만드는 방법은 [docs/DOCKER.md](docs/DOCKER.md) 7단계.
 
 `ANTHROPIC_API_KEY`가 없으면 **오프라인 예시 모드**로 돕니다. 행위자는 예시 스크립트를, 컴플라이언스는 몇 가지 규칙을 따르므로 흐름 확인용으로만 쓰세요.
 실제 판정 품질은 수집된 원문 법령에 달려 있습니다. 교권5법 원문이 없으면 "근거 불충분"이 많이 나옵니다.
