@@ -7,9 +7,10 @@ import fresh  # noqa: E402  새 배포 뒤 낡은 모듈을 먼저 다시 읽는
 
 fresh.ensure()
 from common import data_label, llm_badge, retriever, scenario_kind, scenarios
+from agents import llm as agent_llm
 from agents.llm import llm_enabled, model_name, reset_stats, stats_summary
 from agents.roles import STRUCTURES
-from agents import digest, relmap
+from agents import digest, eta, relmap
 from agents.drama import adapt, build_script, script_text
 from agents.runner import MAX_TURNS, run_agents
 from sim import insights
@@ -49,16 +50,36 @@ def cached_run(spec_: dict, k: str, turns: int, llm: bool):
     return run_agents(spec_, k, retriever(), turns)
 
 
+if llm_enabled() and keys:
+    est = eta.estimate(max_turns)
+    basis = (f"이 서버의 최근 실행 {est['runs']}번을 잰 값 기준" if est["measured"]
+             else f"아직 잰 기록이 없어 호출 1회 {eta.DEFAULT_CALL_SEC:.0f}초로 가정한 값")
+    st.info(f"⏳ 예상 대기 시간 **약 {eta.fmt(est['seconds'])}** · Claude 호출 최대 약 {est['calls']}회 "
+            f"({len(keys)}개 구조는 동시에 돌아서 구조 수만큼 늘지 않아요). {basis}이고, 사안이 일찍 종결되면 더 빨리 끝나요. "
+            "같은 조건으로 다시 실행하면 저장된 결과를 바로 보여 줘요.")
+
 if st.button("실행", type="primary", disabled=not keys):
     # 구조끼리는 서로 독립이라 동시에 돌린다 (Claude 모드에서 대기 시간이 구조 수만큼 늘지 않게)
-    from concurrent.futures import ThreadPoolExecutor
+    from concurrent.futures import ThreadPoolExecutor, wait
     import time
     reset_stats()
+    est = eta.estimate(max_turns)
     t0 = time.perf_counter()
-    with st.spinner(f"{len(keys)}개 구조를 동시에 실행 중..."), ThreadPoolExecutor(len(keys)) as ex:
+    bar = st.progress(0.0, text=f"{len(keys)}개 구조를 동시에 실행 중... 예상 약 {eta.fmt(est['seconds'])}")
+    with ThreadPoolExecutor(len(keys)) as ex:
         futs = {k: ex.submit(cached_run, spec, k, max_turns, llm_enabled()) for k in keys}
+        while wait(list(futs.values()), timeout=0.5).not_done:
+            el = time.perf_counter() - t0
+            done = len(agent_llm.STATS)
+            left = est["seconds"] - el
+            left_txt = f"남은 시간 약 {eta.fmt(left)}" if left > 1 else "거의 다 됐어요"
+            bar.progress(min(el / est["seconds"], 0.99) if est["seconds"] else 0.99,
+                         text=f"실행 중 · Claude 호출 {done}/{est['calls']}회 · {eta.fmt(el)} 지남 · {left_txt}")
         st.session_state["agent_runs"] = {k: f.result() for k, f in futs.items()}
-    st.session_state["agent_speed"] = {"전체(초)": round(time.perf_counter() - t0, 1), **stats_summary()}
+    bar.empty()
+    elapsed = time.perf_counter() - t0
+    st.session_state["agent_speed"] = {"전체(초)": round(elapsed, 1), **stats_summary()}
+    eta.record(max_turns, elapsed, st.session_state["agent_speed"].get("호출 수", 0))
 
 if (sp := st.session_state.get("agent_speed")) and sp.get("호출 수"):
     st.caption(f"⏱️ 이번 실행: 전체 {sp['전체(초)']}초 · Claude 호출 {sp['호출 수']}회 · 1회 평균 {sp['평균(초)']}초 "
