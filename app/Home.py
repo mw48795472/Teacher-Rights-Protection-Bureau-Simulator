@@ -61,6 +61,7 @@ a.h-link .go {margin-top: auto; padding-top: .6rem; font-size: .85rem; font-weig
 .h-th .nm {font-weight: 700; font-size: .98rem;} .h-th .who {font-size: .82rem; opacity: .6; margin-left: 6px;}
 .h-th .cl {font-size: .9rem; margin: .25rem 0 .2rem;}
 .h-th .ap {font-size: .88rem; opacity: .8;} .h-th .ap:before {content: "→ "; color: #2a6fdb; font-weight: 700;}
+.h-hyp.h-main {border-color: rgba(42,157,143,.5); color: #2a9d8f; background: rgba(42,157,143,.08);}
 .h-hyp {font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px;
         border: 1px solid rgba(42,111,219,.4); color: #2a6fdb; vertical-align: 1px;}
 .h-h .top {display: flex; align-items: center; gap: 8px; margin-bottom: .45rem;}
@@ -86,6 +87,9 @@ a.h-link .go {margin-top: auto; padding-top: .6rem; font-size: .85rem; font-weig
 """
 
 st.markdown(CSS, unsafe_allow_html=True)
+import reorg  # noqa: E402  1~3장 (발표 원고 1~3장: 배경·조직개편·이론 적용)
+
+st.markdown(reorg.CSS, unsafe_allow_html=True)
 T = yaml.safe_load((ROOT / "config" / "theory.yaml").read_text(encoding="utf-8"))
 S = structures()
 LINK = {"시뮬레이션": "시뮬레이션", "에이전트 시뮬레이션": "에이전트_시뮬레이션"}
@@ -104,25 +108,42 @@ def section(n: str, title: str, sub: str = "") -> str:
 html('<div class="h-hero"><div class="tag">조직이론 팀 프로젝트 · 경기도교육청 교권보호단 사례</div>'
      "<h1>교권보호국 시뮬레이터</h1>"
      f'<p class="h-q">{T["question"]}</p></div>')
+reorg.spine()
 
-# ── 01 이론 틀 ──
+# ── 1장 도입 배경 ──
+reorg.chapter1()
+
+# 기본 설정 시뮬레이션: 2장 프로세스·3장 모형의 수치와 4장 가설 판정에 같이 쓴다
+SURGE_DAY = 20
+try:
+    base = {k: simulate(k, 60, 3.0, 7, None, 1.0)[0] for k in S}
+    surge = {k: simulate(k, 60, 3.0, 7, SURGE_DAY, 2.0)[0] for k in ("A_distributed", "B_gyeonggi")}
+except Exception:
+    base, surge = None, None
+
+# ── 2장 조직개편 ──
+reorg.chapter2(base)
+
+# ── 3장 이론적 적용 ──
+reorg.chapter("3")
 panels = []
 for c in T["concepts"]:
     items = "".join(
         f'<div class="h-th"><span class="nm">{t["name"]}</span><span class="who">{t["who"]}</span>'
+        + ('<span class="h-hyp h-main">발표 3장</span>' if t.get("new") else "")
         + (f'<span class="h-hyp">{t["hyp"]}</span>' if t.get("hyp") else "")
         + f'<div class="cl">{t["claim"]}</div><div class="ap">{t["apply"]}</div></div>'
         for t in c["theories"])
     panels.append(f'<div class="h-card h-concept"><h3>개념 {c["num"]} {c["title"]}</h3>'
                   f'<div class="asks">{c["asks"]}</div>{items}</div>')
-html(section("01", "이론 틀: 수업 개념 두 가지", "→ 이론마다 검증할 가설 번호") +
+html(section("3-1", "이론 틀: 수업 개념 두 가지", "발표 3장 중심 이론 = 개방체계 · Chandler") +
      f'<div class="h-grid wide">{"".join(panels)}</div>')
 
-# ── 02 가설과 검증 (기본 설정 시뮬레이션으로 바로 판정) ──
-SURGE_DAY = 20
+reorg.chapter3_tail(base)
+
+# ── 4장: 가설과 검증 (기본 설정 시뮬레이션으로 바로 판정) ──
+reorg.chapter("4")
 try:
-    base = {k: simulate(k, 60, 3.0, 7, None, 1.0)[0] for k in S}
-    surge = {k: simulate(k, 60, 3.0, 7, SURGE_DAY, 2.0)[0] for k in ("A_distributed", "B_gyeonggi")}
     verdicts = {
         "H1": H.h1(base["A_distributed"], base["B_gyeonggi"]),
         "H2": H.h2(base["A_distributed"], base["B_gyeonggi"]),
@@ -157,7 +178,7 @@ for h in T["hypotheses"]:
         f'<p class="claim">{h["claim"]}</p><div class="meta">비교: {h["compare"]}</div>'
         f'<div class="ev">{SRC.get(h["id"], SRC["*"])}{ev}</div>' + (f'<div class="note">{note}</div>' if note else "")
         + f'<a class="go" href="{LINK.get(page, page)}" target="_self">{h["page"]}에서 보기 →</a></div>')
-html(section("02", "가설과 검증", "기본 설정 · 60일 · 하루 3건 · 시드 7") +
+html(section("4-1", "가설과 검증", "기본 설정 · 60일 · 하루 3건 · 시드 7") +
      f'<div class="h-grid wide">{"".join(cards)}</div>'
      '<div class="h-note">판정은 기본 설정 시뮬레이션 결과를 규칙으로 읽은 것입니다. 근거 수치는 모두 '
      "<b>가상 데이터</b>(시뮬레이션이 만든 합성 사안)이며 실제 운영 통계가 아닙니다. 가정값 위의 사고실험이므로 "
@@ -171,7 +192,7 @@ cards = "".join(
     f'<div class="h-card"><span class="badge">{s.get("short", k)}</span><h4>{s.get("tagline", s["name"])}</h4>'
     f'<ul>{"".join(f"<li>{x}</li>" for x in s.get("points", []))}</ul></div>'
     for k, s in S.items())
-html(section("03", "실험 조건: 비교하는 네 가지 구조", "같은 사안 흐름을 네 구조에 똑같이 넣음") +
+html(section("4-2", "실험 조건: 비교하는 네 가지 구조", "같은 사안 흐름을 네 구조에 똑같이 넣음") +
      f'<div class="h-grid">{cards}</div>')
 
 # ── 04 결론: 실효성 조건과 한계 ──
@@ -181,7 +202,7 @@ conds = "".join(
                     ("2", "안정적 전담 인력", "상근 수와 비상근 응답성 · H5"),
                     ("3", "제도화", "업무매뉴얼 (조례 제25조)과 성과평가 · H4")])
 limits = "".join(f"<li>{x}</li>" for x in T["limits"])
-html(section("04", "결론: 실효성 조건과 한계", "시뮬레이터에서 조건을 켜고 끌 수 있음") +
+html(section("4-3", "결론: 실효성 조건과 한계", "시뮬레이터에서 조건을 켜고 끌 수 있음") +
      f'<div class="h-grid">{conds}</div>'
      f'<div class="h-card" style="margin-top:12px"><h4>한계</h4><ul class="h-limits">{limits}</ul></div>')
 
@@ -193,9 +214,9 @@ pages = [("📊", "시뮬레이션", "시뮬레이션", "H1~H5: 구조·조건�
          ("📚", "근거 자료", "근거_자료", "법령·매뉴얼·서식, 데이터 출처와 API 상태")]
 links = "".join(f'<a class="h-card h-link" href="{p}" target="_self"><h4>{i} {t}</h4><p>{d}</p>'
                 f'<div class="go">열기 →</div></a>' for i, t, p, d in pages)
-html(section("05", "둘러보기") + f'<div class="h-grid sm">{links}</div>')
+html(section("→", "둘러보기") + f'<div class="h-grid sm">{links}</div>')
 
-html(section("06", "자세히"))
+html(section("+", "자세히"))
 tab_def, tab_cmp, tab_terms = st.tabs(["구조별 정의", "설정값 비교", "용어 정리"])
 with tab_def:
     for k, s in S.items():
