@@ -13,73 +13,73 @@ llm_badge()
 
 CSS = """
 <style>
-.block-container {max-width: 1100px;}
+.block-container {max-width: 1240px;}
 .h-wrap, .h-wrap * {word-break: keep-all;}
 .h-hero {padding: 28px 30px; border-radius: 16px; margin: 4px 0 28px;
          background: linear-gradient(135deg, rgba(42,111,219,.10), rgba(42,111,219,.02));
          border: 1px solid rgba(42,111,219,.18);}
-.h-hero .tag {font-size: .8rem; font-weight: 600; letter-spacing: .06em; opacity: .65;}
+.h-hero .tag {font-size: .86rem; font-weight: 600; letter-spacing: .06em; opacity: .82;}
 .h-hero h1 {font-size: 2.2rem; line-height: 1.25; margin: .35rem 0 .5rem; padding: 0;}
-.h-hero .lead {font-size: 1.05rem; opacity: .8; margin: 0 0 1.1rem;}
+.h-hero .lead {font-size: 1.05rem; opacity: .82; margin: 0 0 1.1rem;}
 .h-q {font-size: 1.15rem; font-weight: 700; line-height: 1.5; margin: 0 0 .6rem;}
 .h-hero ul {margin: 0; padding-left: 1.1rem;} .h-hero li {margin: .2rem 0; font-size: .98rem;}
 .h-sec {display: flex; align-items: baseline; gap: 10px; margin: 30px 0 12px;
         border-bottom: 1px solid rgba(128,128,128,.2); padding-bottom: 6px;}
-.h-sec .n {font-size: .85rem; font-weight: 700; color: #2a6fdb;}
+.h-sec .n {font-size: .86rem; font-weight: 700; color: #2a6fdb;}
 .h-sec .t {font-size: 1.2rem; font-weight: 700;}
-.h-sec .s {font-size: .85rem; opacity: .6; margin-left: auto;}
-.h-grid {display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));}
-.h-grid.sm {grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));}
+.h-sec .s {font-size: .86rem; opacity: .82; margin-left: auto;}
+.h-grid {display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));}
+.h-grid.sm {grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));}
 .h-card {border: 1px solid rgba(128,128,128,.22); border-radius: 12px; padding: 16px 18px;
          background: rgba(128,128,128,.03); display: flex; flex-direction: column;}
-.h-card .badge {align-self: flex-start; font-size: .75rem; font-weight: 700; padding: 2px 9px;
+.h-card .badge {align-self: flex-start; font-size: .86rem; font-weight: 700; padding: 2px 9px;
                 border-radius: 999px; background: rgba(42,111,219,.12); color: #2a6fdb;}
 .h-card h4 {font-size: 1.02rem; line-height: 1.4; margin: .55rem 0 .45rem; padding: 0;}
 .h-card ul {margin: 0; padding-left: 1rem;} .h-card li {font-size: .9rem; margin: .15rem 0; opacity: .9;}
 .h-card p {font-size: .9rem; margin: 0; opacity: .85;}
-.h-stat .label {font-size: .88rem; opacity: .7;}
+.h-stat .label {font-size: .88rem; opacity: .82;}
 .h-stat .val {font-size: 1.9rem; font-weight: 700; line-height: 1.2; margin: .3rem 0 .2rem;}
-.h-stat .from {font-size: .85rem; opacity: .7;}
-.h-stat .chg {display: inline-block; font-size: .8rem; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+.h-stat .from {font-size: .86rem; opacity: .82;}
+.h-stat .chg {display: inline-block; font-size: .86rem; font-weight: 700; padding: 1px 8px; border-radius: 999px;
               background: rgba(33,150,83,.13); color: #1f8a4c; margin-top: .4rem; align-self: flex-start;}
 .h-stat .chg.up {background: rgba(214,69,65,.13); color: #c0392b;}
 .h-cond {flex-direction: row; gap: 14px; align-items: flex-start;}
-.h-cond .num {font-size: 1.6rem; font-weight: 800; color: #2a6fdb; opacity: .6; line-height: 1;}
+.h-cond .num {font-size: 1.6rem; font-weight: 800; color: #2a6fdb; opacity: .82; line-height: 1;}
 .h-cond h4 {margin-top: 0;}
 a.h-link {text-decoration: none; color: inherit; transition: border-color .15s, transform .15s;}
 a.h-link:hover {border-color: #2a6fdb; transform: translateY(-2px);}
-a.h-link .go {margin-top: auto; padding-top: .6rem; font-size: .85rem; font-weight: 600; color: #2a6fdb;}
-.h-note {font-size: .85rem; opacity: .6; margin-top: 8px;}
+a.h-link .go {margin-top: auto; padding-top: .6rem; font-size: .86rem; font-weight: 600; color: #2a6fdb;}
+.h-note {font-size: .86rem; opacity: .82; margin-top: 8px;}
 .h-hero .ans {margin-top: 1rem; padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,.55);
               border-left: 4px solid #2a6fdb; font-size: .98rem; line-height: 1.6;}
 @media (prefers-color-scheme: dark) {.h-hero .ans {background: rgba(0,0,0,.2);}}
 .h-hero .ans b {color: #2a6fdb;}
-.h-grid.wide {grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));}
+.h-grid.wide {grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));}
 .h-concept h3 {font-size: 1.15rem; margin: 0 0 .15rem; padding: 0;}
-.h-concept .asks {font-size: .88rem; opacity: .65; margin-bottom: .7rem;}
+.h-concept .asks {font-size: .88rem; opacity: .82; margin-bottom: .7rem;}
 .h-th {padding: 10px 0; border-top: 1px dashed rgba(128,128,128,.25);}
-.h-th .nm {font-weight: 700; font-size: .98rem;} .h-th .who {font-size: .82rem; opacity: .6; margin-left: 6px;}
+.h-th .nm {font-weight: 700; font-size: .98rem;} .h-th .who {font-size: .86rem; opacity: .82; margin-left: 6px;}
 .h-th .cl {font-size: .9rem; margin: .25rem 0 .2rem;}
-.h-th .ap {font-size: .88rem; opacity: .8;} .h-th .ap:before {content: "→ "; color: #2a6fdb; font-weight: 700;}
+.h-th .ap {font-size: .88rem; opacity: .82;} .h-th .ap:before {content: "→ "; color: #2a6fdb; font-weight: 700;}
 .h-hyp.h-main {border-color: rgba(42,157,143,.5); color: #2a9d8f; background: rgba(42,157,143,.08);}
-.h-hyp {font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+.h-hyp {font-size: .86rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px;
         border: 1px solid rgba(42,111,219,.4); color: #2a6fdb; vertical-align: 1px;}
 .h-h .top {display: flex; align-items: center; gap: 8px; margin-bottom: .45rem;}
 .h-h .id {font-weight: 800; color: #2a6fdb; font-size: 1.05rem;}
-.h-h .th {font-size: .8rem; opacity: .65;}
-.h-h .v {margin-left: auto; font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;}
+.h-h .th {font-size: .86rem; opacity: .82;}
+.h-h .v {margin-left: auto; font-size: .86rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;}
 .v-ok {background: rgba(33,150,83,.14); color: #1f8a4c;} .v-part {background: rgba(230,145,20,.16); color: #b26a00;}
 .v-no {background: rgba(214,69,65,.14); color: #c0392b;} .v-na {background: rgba(128,128,128,.15);}
 .h-h .claim {font-size: .95rem; font-weight: 600; line-height: 1.5; margin: 0 0 .5rem;}
-.h-h .meta {font-size: .82rem; opacity: .65; margin-bottom: .35rem;}
+.h-h .meta {font-size: .86rem; opacity: .82; margin-bottom: .35rem;}
 .h-h .ev {font-size: .88rem; padding: 7px 10px; border-radius: 8px; background: rgba(128,128,128,.07);}
-.h-tag {display: inline-block; font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-right: 6px;}
+.h-tag {display: inline-block; font-size: .86rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-right: 6px;}
 .h-tag.sim {background: rgba(251,146,60,.14); color: #c2410c;}
 .h-tag.agent {background: rgba(139,92,246,.14); color: #6d28d9;}
 .h-tag.real {background: rgba(33,150,83,.14); color: #1f8a4c;}
-.h-h .note {font-size: .84rem; opacity: .8; margin-top: .45rem;}
-.h-h .go {margin-top: auto; padding-top: .55rem; font-size: .84rem; font-weight: 600; color: #2a6fdb; text-decoration: none;}
-.h-flow {display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 4px; font-size: .85rem;}
+.h-h .note {font-size: .86rem; opacity: .82; margin-top: .45rem;}
+.h-h .go {margin-top: auto; padding-top: .55rem; font-size: .86rem; font-weight: 600; color: #2a6fdb; text-decoration: none;}
+.h-flow {display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 4px; font-size: .86rem;}
 .h-flow span {padding: 3px 10px; border-radius: 999px; background: rgba(42,111,219,.10); color: #2a6fdb; font-weight: 600;}
 .h-flow i {opacity: .5; font-style: normal;}
 .h-limits li {font-size: .9rem; margin: .25rem 0; opacity: .85;}

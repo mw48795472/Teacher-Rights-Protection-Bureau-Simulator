@@ -35,32 +35,32 @@ CSS = """
 .h-tag.team {background: rgba(31,99,168,.12); color: #1f63a8;}
 .h-tag.diag {background: rgba(91,107,130,.15); color: #5b6b82;}
 .r-spine {position: sticky; top: 2.9rem; z-index: 50; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
-          padding: 8px 12px; margin: 0 0 18px; border-radius: 12px; font-size: .82rem;
+          padding: 8px 12px; margin: 0 0 18px; border-radius: 12px; font-size: .86rem;
           background: rgba(255,255,255,.92); backdrop-filter: blur(6px);
           border: 1px solid rgba(128,128,128,.22);}
 @media (prefers-color-scheme: dark) {.r-spine {background: rgba(14,17,23,.92);}}
 .r-spine a {text-decoration: none; color: inherit; padding: 3px 10px; border-radius: 999px; font-weight: 600;
             background: rgba(31,99,168,.08);}
 .r-spine a:hover {background: rgba(31,99,168,.18);}
-.r-spine a .c {font-size: .72rem; opacity: .6; margin-left: 4px;}
+.r-spine a .c {font-size: .86rem; opacity: .82; margin-left: 4px;}
 .r-spine i {opacity: .45; font-style: normal;}
 .r-ch {margin: 44px 0 6px; padding: 14px 18px; border-radius: 14px; display: flex; gap: 14px; align-items: baseline;
        background: linear-gradient(90deg, rgba(31,99,168,.12), rgba(31,99,168,0)); border-left: 5px solid #1f63a8;}
 .r-ch .n {font-size: 1.6rem; font-weight: 800; color: #1f63a8;}
 .r-ch .t {font-size: 1.35rem; font-weight: 800;}
-.r-ch .m {margin-left: auto; font-size: .8rem; opacity: .6;}
+.r-ch .m {margin-left: auto; font-size: .86rem; opacity: .82;}
 .r-key {margin: 14px 0 4px; padding: 12px 16px; border-radius: 10px; border-left: 4px solid #2a9d8f;
         background: rgba(42,157,143,.08); font-size: .95rem; line-height: 1.6;}
 .r-key b {color: #2a9d8f;}
-.r-flow {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); counter-reset: f;}
-.r-flow .st:before {counter-increment: f; content: counter(f); float: right; font-size: .72rem; font-weight: 700; opacity: .4;}
+.r-flow {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); counter-reset: f;}
+.r-flow .st:before {counter-increment: f; content: counter(f); float: right; font-size: .86rem; font-weight: 700; opacity: .4;}
 .r-flow .st { border: 1px solid rgba(128,128,128,.22); border-top: 4px solid var(--c);
              border-radius: 10px; padding: 10px 12px; background: rgba(128,128,128,.03);}
-.r-flow .st .w {font-size: .75rem; font-weight: 700; color: var(--c);}
+.r-flow .st .w {font-size: .86rem; font-weight: 700; color: var(--c);}
 .r-flow .st .h {font-weight: 700; font-size: .92rem; margin: .2rem 0;}
-.r-flow .st .d {font-size: .82rem; opacity: .75; line-height: 1.45;}
+.r-flow .st .d {font-size: .86rem; opacity: .82; line-height: 1.45;}
 .r-flow .ar {align-self: center; opacity: .45; font-weight: 700;}
-.r-leg {display: flex; flex-wrap: wrap; gap: 12px; font-size: .78rem; opacity: .8; margin: 8px 0 0;}
+.r-leg {display: flex; flex-wrap: wrap; gap: 12px; font-size: .86rem; opacity: .82; margin: 8px 0 0;}
 .r-leg span:before {content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px;
                     background: var(--c); margin-right: 5px; vertical-align: -1px;}
 .r-org {display: grid; gap: 10px; grid-template-columns: 1fr 1fr; align-items: start;}
@@ -69,35 +69,35 @@ CSS = """
 .r-box h5 {margin: 0 0 .5rem; padding: 0; font-size: .95rem;}
 .r-box.top {text-align: center; border-color: rgba(31,99,168,.45); background: rgba(31,99,168,.07);}
 .r-box.mid {text-align: center; border-color: rgba(42,157,143,.5); background: rgba(42,157,143,.08);}
-.r-box .s {font-size: .82rem; opacity: .75;}
-.r-row {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));}
+.r-box .s {font-size: .86rem; opacity: .82;}
+.r-row {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));}
 .r-row.two {grid-template-columns: 1fr 1fr;}
 .r-down {text-align: center; opacity: .5; font-weight: 700; margin: 4px 0; font-size: .9rem;}
 .r-warn {color: #c0392b; font-weight: 700; font-size: .88rem; text-align: center; margin-top: 8px;}
-.r-steps {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));}
+.r-steps {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));}
 .r-steps .sp { border: 1px solid rgba(128,128,128,.25); border-radius: 12px; padding: 10px 12px;
               display: flex; flex-direction: column; gap: 4px; background: rgba(128,128,128,.03);}
 .r-steps .sp.hl {border-color: rgba(42,157,143,.6); background: rgba(42,157,143,.07);}
-.r-steps .no {width: 24px; height: 24px; border-radius: 50%; background: #1f63a8; color: #fff; font-size: .72rem;
+.r-steps .no {width: 24px; height: 24px; border-radius: 50%; background: #1f63a8; color: #fff; font-size: .86rem;
               font-weight: 700; display: flex; align-items: center; justify-content: center;}
 .r-steps .sp.hl .no {background: #2a9d8f;}
-.r-steps .h {font-weight: 700;} .r-steps .d {font-size: .82rem; opacity: .75;}
-.r-steps .mt {margin-top: auto; padding-top: 6px; border-top: 1px dashed rgba(128,128,128,.3); font-size: .78rem;}
+.r-steps .h {font-weight: 700;} .r-steps .d {font-size: .86rem; opacity: .82;}
+.r-steps .mt {margin-top: auto; padding-top: 6px; border-top: 1px dashed rgba(128,128,128,.3); font-size: .86rem;}
 .r-steps .mt div {margin-top: 3px;} .r-steps .mt div b {display: block;}
 .r-steps .mt b {font-variant-numeric: tabular-nums;}
 .r-steps .ar {align-self: center; opacity: .45; font-weight: 700;}
-.r-ord {display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));}
-.r-ord .g h5 {margin: 0 0 .4rem; padding: 0; font-size: .85rem; opacity: .7;}
+.r-ord {display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));}
+.r-ord .g h5 {margin: 0 0 .4rem; padding: 0; font-size: .86rem; opacity: .82;}
 .r-ord .a {border: 1px solid rgba(128,128,128,.22); border-radius: 9px; padding: 7px 10px; margin-bottom: 6px;
-           font-size: .84rem; line-height: 1.4;}
+           font-size: .86rem; line-height: 1.4;}
 .r-ord .a b {color: #1f63a8; margin-right: 4px;}
 .r-ord .a.on {border-color: rgba(208,138,30,.7); background: rgba(208,138,30,.08);}
-.r-ord .tg {display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 7px; border-radius: 999px;
+.r-ord .tg {display: inline-block; font-size: .86rem; font-weight: 700; padding: 0 7px; border-radius: 999px;
             background: rgba(208,138,30,.18); color: #9a6410; margin-left: 4px;}
 .r-tbl {width: 100%; border-collapse: collapse; font-size: .86rem;}
 .r-tbl th, .r-tbl td {border-bottom: 1px solid rgba(128,128,128,.2); padding: 8px 6px; text-align: center;}
 .r-tbl th:first-child, .r-tbl td:first-child {text-align: left; font-weight: 700;}
-.r-tbl th {font-size: .78rem; opacity: .75; font-weight: 600;}
+.r-tbl th {font-size: .86rem; opacity: .82; font-weight: 600;}
 .r-tbl .x {color: #c0392b; font-weight: 800;} .r-tbl .p {color: #1f63a8; font-size: 1.05rem;}
 .r-tbl .o {color: #2a9d8f;}
 .r-env {display: grid; gap: 10px; grid-template-columns: 1fr auto 1fr auto 1.1fr; align-items: stretch;}
@@ -105,40 +105,40 @@ CSS = """
 .r-env .ar {align-self: center; text-align: center; opacity: .45; font-weight: 800; font-size: 1.2rem;}
 .r-env .r-box li {font-size: .86rem; margin: .15rem 0;}
 .r-env .r-box ul {margin: .2rem 0 .5rem; padding-left: 1rem;}
-.r-env .ef {font-size: .82rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: rgba(128,128,128,.08);}
+.r-env .ef {font-size: .86rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: rgba(128,128,128,.08);}
 .r-ipo {display: grid; gap: 8px; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch;}
 @media (max-width: 760px) {.r-ipo {grid-template-columns: 1fr;} .r-ipo .ar {transform: rotate(90deg);}}
 .r-ipo .ar {align-self: center; opacity: .45; font-weight: 800; text-align: center;}
 .r-ipo .r-box {border-top: 4px solid var(--c);}
-.r-ipo .en {font-size: .72rem; opacity: .6; margin-left: 4px; font-weight: 600;}
-.r-ipo ul {margin: .3rem 0 .5rem; padding-left: 1rem;} .r-ipo li {font-size: .84rem; margin: .1rem 0;}
-.r-ipo .sim {font-size: .78rem; padding: 6px 8px; border-radius: 8px; background: rgba(251,146,60,.09);}
+.r-ipo .en {font-size: .86rem; opacity: .82; margin-left: 4px; font-weight: 600;}
+.r-ipo ul {margin: .3rem 0 .5rem; padding-left: 1rem;} .r-ipo li {font-size: .86rem; margin: .1rem 0;}
+.r-ipo .sim {font-size: .86rem; padding: 6px 8px; border-radius: 8px; background: rgba(251,146,60,.09);}
 .r-back {margin-top: 6px; padding: 8px 12px; border: 2px dashed rgba(91,107,130,.5); border-radius: 12px;
          font-size: .86rem; text-align: center;}
 .r-back b {color: #5b6b82;}
 .r-ch3 {display: grid; gap: 8px; grid-template-columns: 1fr auto 1fr auto 1fr 1.1fr; align-items: stretch;}
 @media (max-width: 760px) {.r-ch3 {grid-template-columns: 1fr;} .r-ch3 .ar {transform: rotate(90deg);}}
-.r-ch3 .hd {font-size: .78rem; font-weight: 700; opacity: .65; padding: 0 2px;}
+.r-ch3 .hd {font-size: .86rem; font-weight: 700; opacity: .82; padding: 0 2px;}
 .r-ch3 .c {border: 1px solid rgba(128,128,128,.25); border-radius: 10px; padding: 9px 11px; font-size: .88rem;
            font-weight: 600; display: flex; align-items: center;}
 .r-ch3 .c.s {border-left: 4px solid #1f63a8;} .r-ch3 .c.p {border-left: 4px solid #c0392b;}
 .r-ch3 .c.t {border-left: 4px solid #2a9d8f;}
 .r-ch3 .ar {align-self: center; opacity: .45; font-weight: 800;}
-.r-ch3 .m {font-size: .8rem; border-radius: 10px; padding: 7px 10px; background: rgba(251,146,60,.09);
+.r-ch3 .m {font-size: .86rem; border-radius: 10px; padding: 7px 10px; background: rgba(251,146,60,.09);
            display: flex; flex-direction: column; justify-content: center;}
 .r-ch3 .m b {font-size: .95rem; font-variant-numeric: tabular-nums;}
 .r-ch3 .m .dn {color: #1f8a4c; font-weight: 700;} .r-ch3 .m .up {color: #c0392b; font-weight: 700;}
 .r-region {display: grid; gap: 8px; grid-template-areas: ". n ." "w c e" ". s ."; grid-template-columns: 1fr 1fr 1fr;}
 .r-region .q {border: 1px solid rgba(128,128,128,.25); border-radius: 10px; padding: 8px; text-align: center;}
-.r-region .q .l {font-size: .8rem; font-weight: 700; opacity: .75;}
+.r-region .q .l {font-size: .86rem; font-weight: 700; opacity: .82;}
 .r-region .q .v {font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums;}
 .r-region .q .bar {height: 6px; border-radius: 4px; background: rgba(128,128,128,.18); margin-top: 4px; overflow: hidden;}
 .r-region .q .bar i {display: block; height: 100%; background: #2a9d8f; border-radius: 4px;}
 .r-region .c {grid-area: c; display: flex; flex-direction: column; justify-content: center; align-items: center;
-              font-size: .78rem; opacity: .75;}
+              font-size: .86rem; opacity: .82;}
 .r-region .c b {font-size: 1.1rem; opacity: 1;}
 .r-sub {font-size: 1rem; font-weight: 700; margin: 26px 0 8px;}
-.r-sub .k {font-size: .78rem; font-weight: 700; color: #1f63a8; margin-right: 6px;}
+.r-sub .k {font-size: .86rem; font-weight: 700; color: #1f63a8; margin-right: 6px;}
 </style>
 """
 
