@@ -93,12 +93,14 @@ class ComplianceAgent:
             f"{tag_suffix(h.doc)})\n{h.doc.text}"
             for h in hits
         )
+        # 심사관 지침과 사안은 두 구조·모든 행동에서 같아 캐시하고, 진행 기록·심사할 행동·근거 자료만 매번 보낸다
+        context = f"## 사안\n{case_text}"
         user = (
-            f"## 사안\n{case_text}\n\n## 지금까지 실행된 행동\n" + ("\n".join(history[-10:]) or "(없음)") +
+            "## 지금까지 실행된 행동\n" + ("\n".join(history[-10:]) or "(없음)") +
             f"\n\n## 심사할 행동\n주체: {actor} ({kind})\n행동 유형: {action.intent}\n내용: {action.description}\n"
             f"상대방: {action.target or '-'}\n\n## 근거 자료\n{evidence}"
         )
-        return call_structured(SYSTEM, user, Verdict, effort="low", max_tokens=3000)  # 행동마다 부르므로 속도 우선
+        return call_structured(SYSTEM, user, Verdict, effort="low", max_tokens=3000, context=context)  # 행동마다 부르므로 속도 우선
 
 
 def decisive(actor: str, v: Verdict) -> bool:

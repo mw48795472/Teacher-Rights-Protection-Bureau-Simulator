@@ -7,7 +7,7 @@ import fresh  # noqa: E402  새 배포 뒤 낡은 모듈을 먼저 다시 읽는
 
 fresh.ensure()
 from common import data_label, llm_badge, retriever, scenario_kind, scenarios
-from agents.llm import llm_enabled, model_name
+from agents.llm import llm_enabled, model_name, reset_stats, stats_summary
 from agents.roles import STRUCTURES
 from agents import digest, relmap
 from agents.drama import adapt, build_script, script_text
@@ -22,7 +22,8 @@ st.markdown("같은 사건을 두 조직(교권보호단과 드라마식 교권�
 st.caption("궁금한 건 하나예요. 드라마처럼 요원이 밀어붙이면 통할까, 아니면 전담관이 조정하는 쪽이 통할까? (H6)")
 
 if llm_enabled():
-    st.success(f"Claude 에이전트 모드 ({model_name()}). 한 번 실행에 행동 수 × 2회 API 호출이 듭니다.")
+    st.success(f"Claude 에이전트 모드 ({model_name()}). 행위자는 차례마다, 컴플라이언스는 규칙으로 판정이 안 되는 행동만 Claude를 부릅니다. "
+               "두 구조는 동시에 돌고, 고정된 지침·사안은 프롬프트 캐시로 다시 읽습니다.")
 else:
     st.warning("ANTHROPIC_API_KEY가 없어 **오프라인 예시 모드**로 돕니다. 행위자는 정해진 예시 스크립트를 따르고, "
                "컴플라이언스는 몇 가지 규칙으로만 판정합니다. 실제 에이전트 판단을 보려면 키를 넣어 주세요.")
@@ -51,9 +52,17 @@ def cached_run(spec_: dict, k: str, turns: int, llm: bool):
 if st.button("실행", type="primary", disabled=not keys):
     # 구조끼리는 서로 독립이라 동시에 돌린다 (Claude 모드에서 대기 시간이 구조 수만큼 늘지 않게)
     from concurrent.futures import ThreadPoolExecutor
+    import time
+    reset_stats()
+    t0 = time.perf_counter()
     with st.spinner(f"{len(keys)}개 구조를 동시에 실행 중..."), ThreadPoolExecutor(len(keys)) as ex:
         futs = {k: ex.submit(cached_run, spec, k, max_turns, llm_enabled()) for k in keys}
         st.session_state["agent_runs"] = {k: f.result() for k, f in futs.items()}
+    st.session_state["agent_speed"] = {"전체(초)": round(time.perf_counter() - t0, 1), **stats_summary()}
+
+if (sp := st.session_state.get("agent_speed")) and sp.get("호출 수"):
+    st.caption(f"⏱️ 이번 실행: 전체 {sp['전체(초)']}초 · Claude 호출 {sp['호출 수']}회 · 1회 평균 {sp['평균(초)']}초 "
+               f"(중앙값 {sp['중앙값(초)']}초, 최대 {sp['최대(초)']}초) · 프롬프트 캐시 적중 {sp['캐시 적중률']:.0%}")
 
 runs = st.session_state.get("agent_runs", {})
 
