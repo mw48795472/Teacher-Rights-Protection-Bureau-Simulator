@@ -84,6 +84,57 @@ LEGEND = [("help", "도움·연결"), ("conflict", "갈등"), ("lead", "지휘·
           ("blocked", "법에 막힘"), ("family", "가족"), ("none", "직접 닿지 않음"), ("covert", "비밀 업무 (막힘)")]
 R = 28
 
+# English 모드 글자 (한국어보다 길어 겹치지 않도록 짧게 쓰고, 폭은 글자 종류별로 잰다)
+EN = {
+    # 인물 이름표
+    "선생님": "Teacher", "학부모": "Parent", "교장": "Principal", "교권보호 119": "Hotline 119",
+    "상근 전담관": "Lead officer", "변호사 전담관": "Lawyer", "상담 전담관": "Counselor",
+    "교육감(단장)": "Superintendent", "교권보호위원회": "Committee", "경찰·수사기관": "Police",
+    "지원센터": "Support center", "교육지원청": "District office", "교권보호국 요원": "Bureau agent",
+    "학생 A": "Student A", "학생 B": "Student B", "반 친구들": "Classmates",
+    "학부모 자녀": "parent's child", "상대 학생": "other student", "목격자": "witnesses",
+    # 관계 이름표
+    "민원·폭언": "Complaints", "한 번만 신고": "One report", "배정": "Assigns", "1:1 끝까지": "1:1 to the end",
+    "단장": "Heads", "연결": "Links", "심의 요청": "Asks review", "고발": "Files charges", "조사": "Investigates",
+    "학생은 안 만남": "No student contact", "다툼 중재": "Mediates", "분리조치": "Separates",
+    "① 찾아감": "① Visits", "② 처음부터 설명": "② Explains", "③ 또 설명": "③ Explains again",
+    "④ 직접 신청": "④ Applies alone", "신고·소송": "Reports, sues", "출동 요청": "Calls agent",
+    "강제 제지 ✕": "Force ✕", "직접 판정 ✕": "Own ruling ✕", "고발 (대신 가능)": "Files charges (OK)",
+    "지휘": "Commands", "🕵 몰래 정보 캐기 ✕": "🕵 Covert digging ✕", "위압 훈계 ✕": "Intimidation ✕",
+    "🕵 몰래 SNS·동선 추적 ✕": "🕵 SNS tracking ✕", "🕵 잠복·미행 ✕": "🕵 Stakeout ✕",
+    "내 아이": "My child", "다툼": "Fight", "목격 진술": "Witness", "의견서 받기": "Statements",
+    # 범례
+    "도움·연결": "Help / link", "갈등": "Conflict", "지휘·공식 권한": "Command / formal power",
+    "법에 막힘": "Blocked by law", "가족": "Family", "직접 닿지 않음": "No direct contact",
+    "비밀 업무 (막힘)": "Covert work (blocked)",
+    # 한 줄 설명
+    "전담관 한 명이 가운데서 전문가와 기관을 묶어 줘요.": "One officer in the middle ties experts and agencies together.",
+    "기관끼리는 서로 연결이 없어서, 선생님이 혼자 여기저기 찾아다녀요.":
+        "The agencies are not linked, so the teacher goes from one to another alone.",
+    "요원이 대놓고 밀어붙이든 몰래 뒤를 캐든(점점이 이어진 선) 모두 법에 막히고(✕), 교육감 고발 같은 공식 경로만 남아요.":
+        "Whether the agent pushes openly or digs covertly (dotted line), the law blocks it (✕); only formal routes "
+        "such as the superintendent's complaint remain.",
+}
+
+
+def _t(s: str, lang: str) -> str:
+    return EN.get(s, s) if lang == "en" else s
+
+
+def _text_w(s: str, size: float) -> float:
+    """글자 폭 어림 (px). 한글·이모지는 글자 크기만큼, 영문은 그보다 좁게."""
+    w = 0.0
+    for ch in s:
+        if "가" <= ch <= "힣" or ord(ch) > 0x2000:
+            w += size
+        elif ch == " ":
+            w += size * .3
+        elif ch.isupper() or ch in "mwMW@%":
+            w += size * .68
+        else:
+            w += size * .54
+    return w
+
 
 def _shorten(p, q):
     """두 동그라미 가장자리까지 줄인다. 아래쪽으로 나가는 끝은 이름표를 피해 더 띄운다."""
@@ -96,7 +147,7 @@ def _shorten(p, q):
     return (x1 + ux * r1, y1 + uy * r1), (x2 - ux * r2, y2 - uy * r2)
 
 
-def svg(structure: str, run: AgentRun | None = None, style: str = "illust") -> str:
+def svg(structure: str, run: AgentRun | None = None, style: str = "illust", lang: str = "ko") -> str:
     L = LAYOUT[structure]
     pos = L["pos"]
     counts = {}
@@ -126,18 +177,21 @@ def svg(structure: str, run: AgentRun | None = None, style: str = "illust") -> s
                    f'stroke-width="{w}"{dash_attr} marker-end="url(#ar-{structure}-{kind})" opacity=".9"/>')
         lx = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t * t * x2
         ly = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t * t * y2
+        label = _t(label, lang)
         spy = style != "emoji" and label.startswith("🕵 ")
         if spy:   # 이모지 대신 작은 요원 아이콘
             label = label[2:]
-        tw = len(label) * 11 + 12 + (12 if spy else 0)
+        fs = 11.5 if lang == "ko" else 10.5
+        tw = round(_text_w(label, fs) + 12 + (12 if spy else 0))
         tx = lx + (6 if spy else 0)
         labels.append(f'<rect x="{lx - tw / 2:.0f}" y="{ly - 10:.0f}" width="{tw}" height="20" rx="10" '
                       f'fill="#ffffff" fill-opacity=".92" stroke="{c}" stroke-width="1"/>'
                       + (relmap_styles.icon("agent", lx - tw / 2 + 15, ly, 14, c, 2.2) if spy else "")
-                      + f'<text x="{tx:.0f}" y="{ly + 4:.0f}" text-anchor="middle" font-size="11.5" font-weight="600" '
+                      + f'<text x="{tx:.0f}" y="{ly + 4:.0f}" text-anchor="middle" font-size="{fs}" font-weight="600" '
                       f'fill="{c}">{escape(label)}</text>')
     for role, (x, y) in pos.items():
         g, emoji, name = NODE[role]
+        name = _t(name, lang)
         c = GROUP[g]
         kid = role in STUDENTS
         kdash = ' stroke-dasharray="5 4"' if kid else ""
@@ -151,12 +205,13 @@ def svg(structure: str, run: AgentRun | None = None, style: str = "illust") -> s
                    f'<text x="{x}" y="{y + 8}" text-anchor="middle" font-size="{24 if big else 21}">{emoji}</text>')
         else:
             pic = relmap_styles.node(style, role, x, y, r, c, kid, big, f"{structure}-{len(out)}")
+        nfs = 12.5 if lang == "ko" else 11.5
         out.append(f'<g opacity="{op}">{pic}'
-                   f'<text x="{x}" y="{y + r + 15}" text-anchor="middle" font-size="12.5" font-weight="700" '
+                   f'<text x="{x}" y="{y + r + 15}" text-anchor="middle" font-size="{nfs}" font-weight="700" '
                    f'fill="currentColor">{escape(name)}</text>')
         if role in SUB:
             out.append(f'<text x="{x}" y="{y + r + 29}" text-anchor="middle" font-size="10.5" fill="{c}">'
-                       f'{SUB[role]}</text>')
+                       f'{_t(SUB[role], lang)}</text>')
         if run is not None and counts.get(role):
             out.append(f'<circle cx="{x + r - 4}" cy="{y - r + 4}" r="10" fill="{c}"/>'
                        f'<text x="{x + r - 4}" y="{y - r + 8}" text-anchor="middle" font-size="11" font-weight="700" '
@@ -167,9 +222,10 @@ def svg(structure: str, run: AgentRun | None = None, style: str = "illust") -> s
     return "".join(out)
 
 
-def legend_html() -> str:
+def legend_html(lang: str = "ko") -> str:
     items = []
     for k, name in LEGEND:
+        name = _t(name, lang)
         c, dash, _ = EDGE[k]
         style = f"border-top: 2.5px {'dotted' if k == 'covert' else 'dashed' if dash else 'solid'} {c};"
         items.append(f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;">'
@@ -177,5 +233,5 @@ def legend_html() -> str:
     return f'<div style="font-size:.82rem;opacity:.8;margin:4px 0 2px;">{"".join(items)}</div>'
 
 
-def note(structure: str) -> str:
-    return LAYOUT[structure]["note"]
+def note(structure: str, lang: str = "ko") -> str:
+    return _t(LAYOUT[structure]["note"], lang)
