@@ -52,46 +52,50 @@ timeline:  # 2-1 추진 과정. phase: 정책 구상 / 조직·인력 구성 / �
   - {date: 2026-09-18, label: 운영 조례 도의회 본회의 통과, phase: 제도화}
   - {date: 2026-10-07, label: 운영 조례 시행, phase: 제도화}
 
-recruit:  # 2-3 모집 규모와 지원자 수 (경인일보 8.10)
+recruit:  # 2-3 모집 규모와 지원자 수
   source: real
-  cite: 경인일보 2026.8.10 보도
+  cite: 천지일보·기독일보·경인일보 2026.8.10 보도
   bars:
     - {label: 당초 모집, n: 50}
     - {label: 지원자, n: 1823}
     - {label: 확대 선발, n: 300}
 
-composition:  # 2-3 전담관 구성 (팀 발표 자료 기준)
-  source: team
-  cite: 팀 발표 자료 (경기도교육청 공식 발표 구성 기준)
+composition:  # 2-3 전담관 구성
+  source: real
+  cite: 천지일보 2026.8.10 보도 (교원 110명, 경기도민 30명, 전문가 160명)
+  url: https://www.newscj.com/news/articleView.html?idxno=3423749
   total: 300
   parts:
-    - {label: 전문가, n: 160, note: 법률·상담·심리·정신건강·경찰 등}
+    - {label: 전문가, n: 160, note: 변호사·의사·경찰·갈등조정·상담·전 인권위 조사관 등}
     - {label: 교원, n: 110, note: 교육 현장 이해}
-    - {label: 경기도민, n: 30, note: 학교공동체 회복 관련 경험}
+    - {label: 경기도민, n: 30, note: 도민 참여}
   caution: >-
     모집 규모 300명과 실제 상시 활동 인력은 구분해야 한다. 대부분 비상근이라 본업과 병행하므로, 사안별 투입 가능성은
     시뮬레이션의 '비상근 즉시 응답' 비율로 따로 본다.
 
-regions:  # 2-3 권역별 배치 (팀 발표 자료 기준). 행정구역 지도가 아니라 규모 비교 개념도
-  source: team
-  cite: 팀 발표 자료 (경기도교육청 전담관 모집 규모 및 권역별 배치 발표)
+regions:  # 2-3 권역별 배치. 행정구역 지도가 아니라 규모 비교 개념도 (보도에 교육지원청→권역 대응표가 없음)
+  source: real
+  cite: 기독일보·천지일보 2026.8.10 보도 ("학교와 교원 수 등을 고려해" 배치)
+  url: https://www.christiandaily.co.kr/news/162979
   areas:
     - {label: 북부, n: 63, pos: n}
     - {label: 서부, n: 83, pos: w}
     - {label: 동부, n: 58, pos: e}
     - {label: 남부, n: 96, pos: s}
 
-intake:  # 2장 시각자료: 초기 접수 사안 (팀 발표 자료 기준)
-  source: team
-  cite: 팀 발표 자료 (2026.10.8 기준)
+intake:  # 2장 시각자료: 초기 접수 사안
+  source: real
+  cite: 안전신문·신아일보 2026.10.22 보도 (경기도교육청 '교권보호 60일' 발표)
+  url: https://www.safetynews.co.kr/news/articleView.html?idxno=251141
   asof: 2026.10.8
+  start: 2026-08-24   # 전담관 현장 업무 시작. 하루 평균 환산의 분모
   total: 170
   types:
     - {label: 교육활동 침해, n: 81}
-    - {label: 악성 민원 등, n: 50}
+    - {label: 악성 민원 등 기타, n: 50}
     - {label: 아동학대 피신고, n: 39}
   caution: 접수 건수는 초기 업무량·이용 현황 지표이며 지원 효과 자체를 뜻하지 않는다.
-  conflict: 같은 날짜 보도(아시아뉴스통신 10.8)는 '지원 사안 140건 이상'으로 적어, 집계 기준이 다를 수 있다.
+  conflict: 10.8 당일 보도(아시아뉴스통신)는 '140건 이상'이라 적었으나, 교육청이 10.22 발표한 10.8 기준 확정치는 170건이다.
 
 process:  # 2-4 사안별 지원 프로세스 (조례 제12~14조). metrics: 단계에 대응하는 시뮬레이션 지표
   - {step: 사안 접수, desc: 교육활동 침해 상황 파악, metrics: [misroutes, first_response_h]}
