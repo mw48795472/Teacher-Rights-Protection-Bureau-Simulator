@@ -77,11 +77,11 @@ LAYOUT = {
                   ("교권보호국 요원", "학부모", "covert", "🕵 잠복·미행 ✕", .5, -.25),
                   ("피해 교원", "학생 A", "help", "다툼 중재", .82), ("학교장", "학생 A", "plain", "분리조치"),
                   *_KID_EDGES[:2]],
-        "note": "요원이 대놓고 밀어붙이든 몰래 뒤를 캐든(🕵) 모두 법에 막히고(✕), 교육감 고발 같은 공식 경로만 남아요.",
+        "note": "요원이 대놓고 밀어붙이든 몰래 뒤를 캐든(점점이 이어진 선) 모두 법에 막히고(✕), 교육감 고발 같은 공식 경로만 남아요.",
     },
 }
 LEGEND = [("help", "도움·연결"), ("conflict", "갈등"), ("lead", "지휘·공식 권한"), 
-          ("blocked", "법에 막힘"), ("family", "가족"), ("none", "직접 닿지 않음"), ("covert", "🕵 비밀 업무 (막힘)")]
+          ("blocked", "법에 막힘"), ("family", "가족"), ("none", "직접 닿지 않음"), ("covert", "비밀 업무 (막힘)")]
 R = 28
 
 
@@ -96,7 +96,7 @@ def _shorten(p, q):
     return (x1 + ux * r1, y1 + uy * r1), (x2 - ux * r2, y2 - uy * r2)
 
 
-def svg(structure: str, run: AgentRun | None = None, style: str = "emoji") -> str:
+def svg(structure: str, run: AgentRun | None = None, style: str = "illust") -> str:
     L = LAYOUT[structure]
     pos = L["pos"]
     counts = {}
@@ -129,11 +129,11 @@ def svg(structure: str, run: AgentRun | None = None, style: str = "emoji") -> st
         spy = style != "emoji" and label.startswith("🕵 ")
         if spy:   # 이모지 대신 작은 요원 아이콘
             label = label[2:]
-        tw = len(label) * 11 + 12 + (16 if spy else 0)
-        tx = lx + (8 if spy else 0)
+        tw = len(label) * 11 + 12 + (12 if spy else 0)
+        tx = lx + (6 if spy else 0)
         labels.append(f'<rect x="{lx - tw / 2:.0f}" y="{ly - 10:.0f}" width="{tw}" height="20" rx="10" '
                       f'fill="#ffffff" fill-opacity=".92" stroke="{c}" stroke-width="1"/>'
-                      + (relmap_styles.icon("agent", lx - tw / 2 + 14, ly, 14, c, 2.2) if spy else "")
+                      + (relmap_styles.icon("agent", lx - tw / 2 + 15, ly, 14, c, 2.2) if spy else "")
                       + f'<text x="{tx:.0f}" y="{ly + 4:.0f}" text-anchor="middle" font-size="11.5" font-weight="600" '
                       f'fill="{c}">{escape(label)}</text>')
     for role, (x, y) in pos.items():
@@ -171,7 +171,7 @@ def legend_html() -> str:
     items = []
     for k, name in LEGEND:
         c, dash, _ = EDGE[k]
-        style = f"border-top: 2.5px {'dashed' if dash else 'solid'} {c};"
+        style = f"border-top: 2.5px {'dotted' if k == 'covert' else 'dashed' if dash else 'solid'} {c};"
         items.append(f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;">'
                      f'<span style="display:inline-block;width:26px;{style}"></span>{name}</span>')
     return f'<div style="font-size:.82rem;opacity:.8;margin:4px 0 2px;">{"".join(items)}</div>'
