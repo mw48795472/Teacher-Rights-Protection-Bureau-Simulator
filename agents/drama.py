@@ -180,7 +180,7 @@ def adapt(text: str) -> tuple[str, bool]:
     client = anthropic.Anthropic()
     try:
         resp = client.beta.messages.create(
-            model=os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5"),
+            model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
             max_tokens=8000,
             system=ADAPT_SYSTEM,
             output_config={"effort": "low"},

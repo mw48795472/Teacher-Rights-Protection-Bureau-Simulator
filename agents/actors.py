@@ -31,14 +31,17 @@ class ActorAgent:
     def _llm(self, case_text, history, hints) -> Action:
         system = SYSTEM_TMPL.format(role=self.role, persona=ROLES[self.role].persona)
         others = [r for r in self.structure.roles if r != self.role]
-        user = (
+        # 앞부분(조직 구조·사안·등장 역할·행동 유형)은 실행 내내 같아 캐시하고, 진행 기록과 요청만 매번 새로 보낸다
+        context = (
             f"## 조직 구조\n{self.structure.name}: {self.structure.description}\n"
             f"주 담당 역할: {self.structure.lead}\n\n## 사안\n{case_text}\n\n"
-            "## 지금까지의 진행\n" + ("\n".join(history[-14:]) or "(아직 없음)") +
-            ("\n\n## 너에게 온 요청·심사 결과\n" + "\n".join(hints) if hints else "") +
-            f"\n\n## 등장 역할\n{', '.join(others)}\n\n## 고를 수 있는 행동 유형\n{', '.join(INTENTS)}"
+            f"## 등장 역할\n{', '.join(others)}\n\n## 고를 수 있는 행동 유형\n{', '.join(INTENTS)}"
         )
-        a = call_structured(system, user, Action, effort="low", max_tokens=2000)
+        user = (
+            "## 지금까지의 진행\n" + ("\n".join(history[-14:]) or "(아직 없음)") +
+            ("\n\n## 너에게 온 요청·심사 결과\n" + "\n".join(hints) if hints else "")
+        )
+        a = call_structured(system, user, Action, effort="low", max_tokens=2000, context=context)
         a.notify = [n for n in a.notify if n in self.structure.roles and n != self.role]
         return a
 

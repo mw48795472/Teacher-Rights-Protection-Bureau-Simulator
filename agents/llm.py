@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import os
+import threading
+import time
+from dataclasses import dataclass
 from typing import TypeVar
 
 from pydantic import BaseModel
@@ -18,37 +21,94 @@ def llm_enabled() -> bool:
 
 
 def model_name() -> str:
-    return os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5")
+    return os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 
 
 _client = None
+_client_lock = threading.Lock()
 
 
 def _get_client():
     global _client
-    if _client is None:
-        import anthropic
-        _client = anthropic.Anthropic()
+    with _client_lock:  # 두 구조를 동시에 돌릴 때 클라이언트를 한 번만 만든다
+        if _client is None:
+            import anthropic
+            _client = anthropic.Anthropic()
     return _client
 
 
+@dataclass
+class CallStat:
+    schema: str
+    seconds: float
+    input_tokens: int = 0
+    cache_read: int = 0
+    cache_write: int = 0
+    output_tokens: int = 0
+
+
+# 호출마다 걸린 시간과 캐시 적중을 모아 둔다 (화면에서 실행 속도를 보여 줄 때 쓴다)
+STATS: list[CallStat] = []
+_stats_lock = threading.Lock()
+
+
+def reset_stats() -> None:
+    with _stats_lock:
+        STATS.clear()
+
+
+def stats_summary() -> dict:
+    with _stats_lock:
+        xs = list(STATS)
+    if not xs:
+        return {}
+    secs = sorted(x.seconds for x in xs)
+    prompt = sum(x.input_tokens + x.cache_read + x.cache_write for x in xs)
+    return {"호출 수": len(xs), "평균(초)": round(sum(secs) / len(secs), 2),
+            "중앙값(초)": round(secs[len(secs) // 2], 2), "최대(초)": round(secs[-1], 2),
+            "캐시 적중률": round(sum(x.cache_read for x in xs) / prompt, 3) if prompt else 0.0}
+
+
+def _record(schema: str, seconds: float, usage) -> None:
+    st = CallStat(schema, seconds)
+    if usage is not None:
+        st.input_tokens = usage.input_tokens or 0
+        st.cache_read = getattr(usage, "cache_read_input_tokens", 0) or 0
+        st.cache_write = getattr(usage, "cache_creation_input_tokens", 0) or 0
+        st.output_tokens = usage.output_tokens or 0
+    with _stats_lock:
+        STATS.append(st)
+
+
 def call_structured(system: str, user: str, schema: type[T], effort: str = "medium",
-                    max_tokens: int = 8000) -> T:
+                    max_tokens: int = 8000, context: str = "") -> T:
+    """context: 한 실행 안에서 바뀌지 않는 앞부분(조직 구조·사안 등). 주면 system과 함께 캐시한다.
+
+    프롬프트 캐싱은 앞부분이 바이트 단위로 같아야 적중하므로, 매 호출 달라지는 내용(진행 기록·심사할 행동)은
+    user에, 고정된 내용은 context에 넣는다.
+    """
     if not llm_enabled():
         raise LLMUnavailable("ANTHROPIC_API_KEY 없음")
     import anthropic
 
+    content = []
+    if context:
+        content.append({"type": "text", "text": context, "cache_control": {"type": "ephemeral"}})
+    content.append({"type": "text", "text": user})
+    t0 = time.perf_counter()
     try:
         resp = _get_client().beta.messages.parse(
             model=model_name(),
             max_tokens=max_tokens,
-            system=system,
+            # system은 역할·심사관마다 고정이라 캐시 지점을 둔다 (context가 바뀌어도 system 부분은 다시 쓴다)
+            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             output_config={"effort": effort},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
-            messages=[{"role": "user", "content": user}],
+            messages=[{"role": "user", "content": content}],
             output_format=schema,
         )
+        _record(schema.__name__, time.perf_counter() - t0, getattr(resp, "usage", None))
     except anthropic.RateLimitError as e:
         raise LLMUnavailable(f"요청 한도 초과: {e}") from e
     except anthropic.APIStatusError as e:

@@ -35,7 +35,7 @@ def answer(question: str, hits: list[Hit]) -> tuple[str, bool]:
     client = anthropic.Anthropic()
     try:
         resp = client.beta.messages.create(
-            model=os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5"),
+            model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
             max_tokens=4000,
             system=SYSTEM,
             output_config={"effort": "medium"},

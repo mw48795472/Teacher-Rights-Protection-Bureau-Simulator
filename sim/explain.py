@@ -89,7 +89,7 @@ def explain(summary: pd.DataFrame, base: str, target: str, retriever, context: s
     client = anthropic.Anthropic()
     try:
         resp = client.beta.messages.create(
-            model=os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5"),
+            model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
             max_tokens=6000,
             system=SYSTEM,
             output_config={"effort": "medium"},
@@ -119,7 +119,7 @@ def narrate_case(trace: list[dict], case_label: str, structure: str, retriever) 
     client = anthropic.Anthropic()
     try:
         resp = client.beta.messages.create(
-            model=os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5"),
+            model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
             max_tokens=3000,
             system="로그에 있는 사실만으로, 피해 교사의 시점에서 사안이 어떻게 처리됐는지 한국어 5~7문장으로 풀어 써라. 조직이론 개념(통합, 조정, 상호의존)을 한두 번 자연스럽게 연결하라. 숫자를 지어내지 마라.",
             output_config={"effort": "low"},

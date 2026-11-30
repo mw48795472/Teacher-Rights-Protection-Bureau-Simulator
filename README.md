@@ -62,7 +62,7 @@ streamlit run app/Home.py
 | `LAW_OC` | 국가법령정보센터 Open API 인증키 ([open.law.go.kr](https://open.law.go.kr) 무료 신청). 조례·교권5법 원문을 조문 단위로 수집 | 팀 문서의 조문 요약(“팀 요약” 표시)으로 동작 |
 | `ANTHROPIC_API_KEY` | Claude가 시뮬레이션 결과를 이론·조문 근거로 설명, 사안 로그를 이야기로 풀기, 근거 Q&A 답변 | 규칙 기반 요약과 검색 발췌로 동작 |
 | `GOOGLE_TRANSLATE_API_KEY` | Google Cloud Translation API 키. 사이드바 '언어 / Language'에서 English를 고르면 화면 문장을 영어로 번역 | 한국어로만 표시 |
-| `ANTHROPIC_MODEL` | 사용할 모델 (기본 `claude-opus-5-5`) | |
+| `ANTHROPIC_MODEL` | 사용할 모델 (기본 `claude-sonnet-5-5`) | |
 | `ASSEMBLY_KEY` | 열린국회정보 Open API 인증키 ([open.assembly.go.kr](https://open.assembly.go.kr/portal/openapi/main.do) 회원가입 → 인증키 발급). 교권 관련 국회 법률안과 제안이유를 근거 자료에 추가 (앱은 하루 한 번 갱신, `python -m collector.pipeline --only bills`) | 법률안 없이 동작 |
 | `GG_DATA_KEY` | 경기데이터드림 Open API 인증키 ([data.gg.go.kr](https://data.gg.go.kr) 무료 신청). 지구대·파출소 현황, 초중고 현황. `python -m collector.gg_data --check`로 확인, `python -m collector.gg_data`로 `data/measured/gg/`에 저장 | 해당 데이터 없이 동작 |
 

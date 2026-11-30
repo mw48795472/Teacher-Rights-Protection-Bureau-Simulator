@@ -43,7 +43,7 @@ def test_llm_mode_block_reroutes_to_alternative_actor(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     calls = []
 
-    def fake(system, user, schema, effort="medium", max_tokens=8000):
+    def fake(system, user, schema, effort="medium", max_tokens=8000, context=""):
         calls.append(schema.__name__)
         if schema is Verdict:
             if "상근 전담관" in user.split("## 심사할 행동")[1][:40]:
@@ -70,3 +70,29 @@ def test_llm_mode_block_reroutes_to_alternative_actor(monkeypatch):
     i = run.turns.index(lead_turns[0])
     assert run.turns[i + 1].actor == "상근 전담관"
     assert {"Action", "Verdict"} <= set(calls)
+
+
+def test_call_structured_caches_fixed_prefix(monkeypatch):
+    """고정된 지침(system)과 사안(context)에 캐시 지점을 두고, 매번 바뀌는 내용은 그 뒤에 보낸다."""
+    from types import SimpleNamespace
+    from agents import llm
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    monkeypatch.delenv("ANTHROPIC_MODEL", raising=False)
+    seen = {}
+
+    def parse(**kw):
+        seen.update(kw)
+        usage = SimpleNamespace(input_tokens=10, cache_read_input_tokens=90, cache_creation_input_tokens=0, output_tokens=5)
+        return SimpleNamespace(stop_reason="end_turn", parsed_output="ok", usage=usage)
+
+    monkeypatch.setattr(llm, "_client", SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(parse=parse))))
+    llm.reset_stats()
+    assert llm.call_structured("지침", "진행", Verdict, context="사안") == "ok"
+    assert seen["model"] == "claude-sonnet-5-5"
+    assert seen["system"][0]["cache_control"] == {"type": "ephemeral"}
+    first, last = seen["messages"][0]["content"]
+    assert first == {"type": "text", "text": "사안", "cache_control": {"type": "ephemeral"}}
+    assert last == {"type": "text", "text": "진행"}
+    s = llm.stats_summary()
+    assert s["호출 수"] == 1 and s["캐시 적중률"] == 0.9
