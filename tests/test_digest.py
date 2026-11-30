@@ -43,7 +43,7 @@ def test_relmap_svg_has_every_role_and_run_counts(monkeypatch):
         for role in relmap.LAYOUT[k]["pos"]:
             assert (role in STRUCTURES[k].roles or role in relmap.STUDENTS) and relmap.NODE[role][2] in static
         assert ">5<" in relmap.svg("distributed", runs["distributed"])  # 선생님이 5번 움직임
-    assert "✕" in relmap.svg("drama") and "7 5" not in relmap.svg("integrated")
+    assert "✕" in relmap.svg("drama") and 'stroke-dasharray="7 5"' not in relmap.svg("integrated")
 
 
 def test_relmap_shows_students():
@@ -70,3 +70,13 @@ def test_max_turns_capped_at_25():
     assert MAX_TURNS == 25
     run = run_agents(SPEC, "integrated", _r(), max_turns=99)
     assert len(run.turns) <= 25
+
+
+def test_relmap_styles_render_every_role():
+    from agents import relmap, relmap_styles
+    for style in relmap_styles.STYLES:
+        for k in relmap.LAYOUT:
+            out = relmap.svg(k, style=style)
+            assert out.startswith("<svg") and out.endswith("</svg>")
+            if style != "emoji":
+                assert "🕵" not in out and "👩" not in out

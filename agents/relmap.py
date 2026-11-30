@@ -9,6 +9,7 @@ from __future__ import annotations
 from html import escape
 
 from .runner import AgentRun
+from . import relmap_styles
 
 # 무리별 색과 이모지
 GROUP = {"me": "#2a6fdb", "opp": "#d64541", "school": "#7f8c8d", "bureau": "#8b5cf6", "org": "#16a085",
@@ -76,11 +77,11 @@ LAYOUT = {
                   ("교권보호국 요원", "학부모", "covert", "🕵 잠복·미행 ✕", .5, -.25),
                   ("피해 교원", "학생 A", "help", "다툼 중재", .82), ("학교장", "학생 A", "plain", "분리조치"),
                   *_KID_EDGES[:2]],
-        "note": "요원이 대놓고 밀어붙이든 몰래 뒤를 캐든(🕵) 모두 법에 막히고(✕), 교육감 고발 같은 공식 경로만 남아요.",
+        "note": "요원이 대놓고 밀어붙이든 몰래 뒤를 캐든(점점이 이어진 선) 모두 법에 막히고(✕), 교육감 고발 같은 공식 경로만 남아요.",
     },
 }
 LEGEND = [("help", "도움·연결"), ("conflict", "갈등"), ("lead", "지휘·공식 권한"), 
-          ("blocked", "법에 막힘"), ("family", "가족"), ("none", "직접 닿지 않음"), ("covert", "🕵 비밀 업무 (막힘)")]
+          ("blocked", "법에 막힘"), ("family", "가족"), ("none", "직접 닿지 않음"), ("covert", "비밀 업무 (막힘)")]
 R = 28
 
 
@@ -95,7 +96,7 @@ def _shorten(p, q):
     return (x1 + ux * r1, y1 + uy * r1), (x2 - ux * r2, y2 - uy * r2)
 
 
-def svg(structure: str, run: AgentRun | None = None) -> str:
+def svg(structure: str, run: AgentRun | None = None, style: str = "illust") -> str:
     L = LAYOUT[structure]
     pos = L["pos"]
     counts = {}
@@ -125,10 +126,15 @@ def svg(structure: str, run: AgentRun | None = None) -> str:
                    f'stroke-width="{w}"{dash_attr} marker-end="url(#ar-{structure}-{kind})" opacity=".9"/>')
         lx = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t * t * x2
         ly = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t * t * y2
-        tw = len(label) * 11 + 12
+        spy = style != "emoji" and label.startswith("🕵 ")
+        if spy:   # 이모지 대신 작은 요원 아이콘
+            label = label[2:]
+        tw = len(label) * 11 + 12 + (12 if spy else 0)
+        tx = lx + (6 if spy else 0)
         labels.append(f'<rect x="{lx - tw / 2:.0f}" y="{ly - 10:.0f}" width="{tw}" height="20" rx="10" '
                       f'fill="#ffffff" fill-opacity=".92" stroke="{c}" stroke-width="1"/>'
-                      f'<text x="{lx:.0f}" y="{ly + 4:.0f}" text-anchor="middle" font-size="11.5" font-weight="600" '
+                      + (relmap_styles.icon("agent", lx - tw / 2 + 15, ly, 14, c, 2.2) if spy else "")
+                      + f'<text x="{tx:.0f}" y="{ly + 4:.0f}" text-anchor="middle" font-size="11.5" font-weight="600" '
                       f'fill="{c}">{escape(label)}</text>')
     for role, (x, y) in pos.items():
         g, emoji, name = NODE[role]
@@ -139,9 +145,13 @@ def svg(structure: str, run: AgentRun | None = None) -> str:
         op = ".35" if faded else "1"
         big = role == "피해 교원"
         r = R + 6 if big else R
-        out.append(f'<g opacity="{op}"><circle cx="{x}" cy="{y}" r="{r}" fill="{c}" fill-opacity=".14" stroke="{c}" '
+        if style == "emoji":
+            pic = (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" fill-opacity=".14" stroke="{c}" '
                    f'stroke-width="{3 if big else 2}"{kdash}/>'
-                   f'<text x="{x}" y="{y + 8}" text-anchor="middle" font-size="{24 if big else 21}">{emoji}</text>'
+                   f'<text x="{x}" y="{y + 8}" text-anchor="middle" font-size="{24 if big else 21}">{emoji}</text>')
+        else:
+            pic = relmap_styles.node(style, role, x, y, r, c, kid, big, f"{structure}-{len(out)}")
+        out.append(f'<g opacity="{op}">{pic}'
                    f'<text x="{x}" y="{y + r + 15}" text-anchor="middle" font-size="12.5" font-weight="700" '
                    f'fill="currentColor">{escape(name)}</text>')
         if role in SUB:
@@ -161,7 +171,7 @@ def legend_html() -> str:
     items = []
     for k, name in LEGEND:
         c, dash, _ = EDGE[k]
-        style = f"border-top: 2.5px {'dashed' if dash else 'solid'} {c};"
+        style = f"border-top: 2.5px {'dotted' if k == 'covert' else 'dashed' if dash else 'solid'} {c};"
         items.append(f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;">'
                      f'<span style="display:inline-block;width:26px;{style}"></span>{name}</span>')
     return f'<div style="font-size:.82rem;opacity:.8;margin:4px 0 2px;">{"".join(items)}</div>'
