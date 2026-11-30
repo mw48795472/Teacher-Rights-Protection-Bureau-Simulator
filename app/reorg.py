@@ -12,6 +12,8 @@ import yaml
 
 from datetime import date
 
+import i18n
+import viz_i18n
 from common import ROOT
 from sim.metrics import METRICS
 
@@ -235,6 +237,8 @@ def _timeline():
     아래 띠가 단계(정책 구상 → 조직·인력 구성 → 현장 운영 → 제도화)를 묶는다."""
     rows = R["timeline"]
     n = len(rows)
+    en = i18n.lang() == "en"   # 영어는 사건 이름을 먼저 옮기고 더 넓게 줄바꿈 (줄바꿈 뒤에는 사전에서 찾을 수 없다)
+    label = (lambda x: viz_i18n.t(x)) if en else (lambda x: x)
     fig = go.Figure()
     fig.add_shape(type="line", x0=-.4, x1=n - .6, y0=0, y1=0, line=dict(color="rgba(128,128,128,.45)", width=2))
     for i, r in enumerate(rows):
@@ -242,8 +246,9 @@ def _timeline():
         c = PHASE[r["phase"]]
         fig.add_shape(type="line", x0=i, x1=i, y0=0, y1=y * .45, line=dict(color=c, width=1.5))
         when = f'{r["date"].month}.{r["date"].day}' + (f'~{r["end"].day}' if r.get("end") else "")
-        fig.add_annotation(x=i, y=y * .5, text=f"<b>{when}</b><br>{_wrap(r['label'], 9)}", showarrow=False,
-                           yanchor="bottom" if y > 0 else "top", font=dict(size=11), align="center")
+        fig.add_annotation(x=i, y=y * .5, text=f"<b>{when}</b><br>{_wrap(label(r['label']), 16 if en else 9)}",
+                           showarrow=False, yanchor="bottom" if y > 0 else "top", font=dict(size=10 if en else 11),
+                           align="center")
     # 단계 띠
     phases: dict[str, list[int]] = {}
     for i, r in enumerate(rows):

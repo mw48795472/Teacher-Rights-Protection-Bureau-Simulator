@@ -11,6 +11,7 @@ from agents import llm as agent_llm
 from agents.llm import llm_enabled, model_name, reset_stats, stats_summary
 from agents.roles import STRUCTURES
 from agents import digest, drama_styles, eta, relmap
+import i18n  # noqa: E402  인물관계도는 언어별 글자·폭으로 직접 그린다 (API 번역을 거치지 않음)
 from agents.drama import adapt, build_script, script_text
 from agents.runner import MAX_TURNS, run_agents
 from sim import insights
@@ -94,12 +95,13 @@ if runs:
     st.caption("동그라미 위 숫자는 이번 실행에서 그 인물이 움직인 횟수예요. 흐린 인물은 한 번도 나서지 않았어요. 점선 동그라미의 학생들은 사건 속 인물로, 에이전트로 움직이지는 않아요.")
 else:
     st.caption("실행하면 인물마다 몇 번 움직였는지 함께 표시돼요.")
-st.markdown(relmap.legend_html(), unsafe_allow_html=True)
+_lang = i18n.lang()
+st.markdown(relmap.legend_html(_lang), unsafe_allow_html=True)
 if map_keys:
     for tab, k in zip(st.tabs([STRUCTURES[k].name for k in map_keys]), map_keys):
         with tab:
-            st.markdown(f"**{relmap.note(k)}**")
-            st.markdown(relmap.svg(k, runs.get(k)), unsafe_allow_html=True)
+            st.markdown(f"**{relmap.note(k, _lang)}**")
+            st.markdown(relmap.svg(k, runs.get(k), lang=_lang), unsafe_allow_html=True)
             if k in runs:
                 st.caption(digest.bottom_line(runs[k]))
 

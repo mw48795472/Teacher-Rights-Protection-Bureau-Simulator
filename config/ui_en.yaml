@@ -1,0 +1,716 @@
+# 화면 문장(제목·라벨·탭·짧은 설명)의 영어 번역. 하드코딩한 사전이라 English로 바꿀 때 API를 부르지 않는다.
+# app/i18n.py가 먼저 이 사전과 config/viz_en.yaml의 terms를 보고, 없는 문장만 Google 번역 API로 보낸다.
+# API로 번역한 문장은 .cache/i18n_en.json에 쌓여 다음 실행부터 바로 나온다.
+# 쌓인 캐시를 이 파일로 옮기려면: python -m app.i18n_warm --promote
+terms:
+  '#### ⚖️ 법령 정보': '#### ⚖️ Laws and regulations'
+  '#### 📘 매뉴얼·안내': '#### 📘 Manuals and guides'
+  '#### 📝 공식 서식': '#### 📝 Official forms'
+  '**Perrow 2×2: 과업다양성 × 분석가능성별 평균 격차**': '**Perrow 2×2: mean gap by task variety × analyzability**'
+  '**교권 침해 심의와 학교폭력·비행 지표 (2024, 17개 시도)**': '**Teacher-rights cases vs school violence and delinquency (2024, 17 provinces)**'
+  '**다중 회귀분석과 VIF (다중공선성)**': '**Multiple regression and VIF (multicollinearity)**'
+  '**민원·현장 대응**': '**Complaints and field response**'
+  '**시도별 표** (건수와 교원 1천 명당 값)': '**Table by province** (cases and per 1,000 teachers)'
+  '**전담관 한 명이 가운데서 전문가와 기관을 묶어 줘요.**': '**One officer in the middle ties experts and agencies together.**'
+  '**전담관·교권보호단**': '**Officers and the Protection Unit**'
+  '**절차·조치**': '**Procedures and measures**'
+  '**처분 구성 비교: 전체 아동학대 사건 대 교원 대상 신고**': '**Outcome mix: all child-abuse cases vs reports against teachers**'
+  '**📊 핵심 결과**': '**📊 Key results**'
+  '**📊 유형별 분석 (H2)**': '**📊 Analysis by type (H2)**'
+  1장: Ch. 1
+  2장: Ch. 2
+  3장: Ch. 3
+  4장: Ch. 4
+  4장으로: On to Ch. 4
+  1호 사안 (부천, 기사 사실 기반): Case No. 1 (Bucheon, based on reported facts)
+  1호 사안이 위원회 절차(서식 1~15)를 거치는 과정 (시뮬레이션 안 보기): How Case No. 1 moves through the committee procedure (Forms 1–15) (a view inside Simulation)
+  2023.7 · 일반환경: 2023.7 · General environment
+  2026 · 일반환경: 2026 · General environment
+  2026.1.22 · 정책환경: 2026.1.22 · Policy environment
+  2024 경기 지역교권보호위원회 심의: 2024 Gyeonggi local committee cases
+  API 키 연결 상태: API key status
+  API 키 확인 중…: Checking API keys…
+  Claude로 이야기 풀기: Tell the story with Claude
+  'H1~H5: 구조·조건별 수백 건 비교, 관할 지도, 분석': 'H1–H5: hundreds of cases by structure and condition, jurisdiction map, analysis'
+  'H6: 행동마다 법령·조례로 허용·차단 판정': 'H6: each action judged allowed or blocked by law and ordinance'
+  Van de Ven 외 (2013): Van de Ven et al. (2013)
+  · 행정구역 지도가 아닌 권역 규모 비교: · compares area sizes, not an administrative map
+  ※ 기존 기관의 법적 권한과 독립성은 유지: ※ Existing agencies keep their legal powers and independence
+  → 300명 확대: → expanded to 300
+  → 교권에 대한 사회적 관심 증가: → more public attention to teachers' rights
+  → 구체적인 제도 개선 요구: → calls for concrete institutional reform
+  ↓ 사안별 연계: ↓ linked case by case
+  ↙ ↓ ↓ ↘ &nbsp;각각 따로 찾아감: ↙ ↓ ↓ ↘ &nbsp;visited one by one
+  ① 유형별 평균: ① Mean by type
+  ① 추세·교권5법 전후: ① Trend, before/after the five teacher-rights laws
+  ① 환경 압력: ① Environmental pressure
+  ② 관할 위원회: ② Jurisdiction committee
+  ② 사안별 산점도: ② Case scatter plot
+  ② 시도 비교·교원 1천 명당 (2024): ② Provinces compared, per 1,000 teachers (2024)
+  ③ 분포: ③ Distribution
+  ③ 아동학대 신고 흐름: ③ Child-abuse report flow
+  ④ 구조 격차 (짝 비교): ④ Structure gap (paired)
+  ④ 학교폭력·청소년 비행: ④ School violence and delinquency
+  ⑤ 시도교육청 재정: ⑤ Provincial education budgets
+  ⑤ 통제 회귀: ⑤ Controlled regression
+  ⑥ 교권보호단 출범 효과: ⑥ Effect of the Unit's launch
+  ○ 연계·보조: ○ Linked / supporting
+  ● 주 역할: ● Main role
+  ✕ 권한 없음 (제15조): ✕ No authority (Art. 15)
+  ⚖️ **경기도교육청 교권보호전담관 운영 조례**: ⚖️ **Gyeonggi OE Ordinance on Teacher-Rights Protection Officers**
+  ⚖️ **교원의 지위 향상 및 교육활동 보호를 위한 특별법 (교원지위법)**: ⚖️ **Special Act on Teachers' Status and Protection of Educational Activities (Teachers' Status Act)**
+  ⚖️ **교원의 학생생활지도에 관한 고시**: ⚖️ **Notice on Teachers' Student Guidance**
+  ⚖️ **교육활동 침해 행위 및 조치 기준에 관한 고시**: ⚖️ **Notice on Infringing Acts and Measures**
+  ⚖️ **아동학대범죄의 처벌 등에 관한 특례법**: ⚖️ **Act on Special Cases Concerning Child Abuse Crimes**
+  ⚖️ **초·중등교육법**: ⚖️ **Elementary and Secondary Education Act**
+  가상 데이터: simulated data
+  가상 사례 분석과 결론: Fictional case analysis and conclusion
+  가설과 검증: Hypotheses and tests
+  가정 (학부모 민원 중심): Assumed (parent complaints)
+  가져올 자료 수: Number of documents to fetch
+  가족: Family
+  갈등: Conflict
+  같은 사안 흐름을 네 구조에 똑같이 넣음: The same case stream goes into all four structures
+  같은 이야기를 기관마다 반복: Same story repeated at every agency
+  개념 ① · Burns & Stalker: Concept ① · Burns & Stalker
+  개념 ① · Van de Ven 적합성 · Woodward: Concept ① · Van de Ven fit · Woodward
+  개념 ① · 공식화·제도화 (조례): Concept ① · Formalization (ordinance)
+  '개념 ① 조직환경: 개방체계와 상황이론': 'Concept ① Environment: open systems and contingency theory'
+  개념 ② · Lawrence & Lorsch · Gulick: Concept ② · Lawrence & Lorsch · Gulick
+  개념 ② · Thompson · Perrow: Concept ② · Thompson · Perrow
+  개념 ② · 법적 권한과 공식 구조: Concept ② · Legal authority and formal structure
+  개념 ② 분업과 조정: Concept ② Division of labor and coordination
+  개방체계: Open systems
+  '개방체계이론 (1): 일반환경과 과업환경': 'Open systems theory (1): general and task environment'
+  '개방체계이론 (2): 투입 → 전환 → 산출 → 환류': 'Open systems theory (2): input → transformation → output → feedback'
+  '개편 이전: 기능별 분산': 'Before: split by function'
+  '개편 이후: 총괄·조정 기능 추가': 'After: central coordination added'
+  결과 설명 (Claude): Explaining the results (Claude)
+  '결론: 실효성 조건과 한계': 'Conclusion: conditions for effectiveness and limits'
+  결측이 있는 시도는 빠집니다: Provinces with missing values are left out
+  경기 교원 (유·초·중·고·특수, 2025.4.1.): Gyeonggi teachers (K–12 + special, 2025.4.1.)
+  경기교권보호지원센터: Gyeonggi Teacher Protection Support Center
+  경기도: Gyeonggi
+  경기도교육청 길라잡이 (2026.3): Gyeonggi OE guide (2026.3)
+  경상남도교육청 (2025.4): Gyeongnam OE (2025.4)
+  고교생의 교사 딥페이크 합성·유포 (인천, 2024.7, 사실 기반): High-schoolers' deepfake of a teacher (Incheon, 2024.7, fact-based)
+  공공 원자료로 본 침해 추세, 시도 비교, 교권보호단 출범 효과: Infringement trends, provinces compared and the Unit's launch effect from public data
+  공공데이터·법령 원문·보도 통계: public data, statutes, press statistics
+  과업환경: Task environment
+  관리 문제: Management problem
+  관측치 n: Observations n
+  관할 교육지원청별 결과: Results by district office
+  교권 지표 (y): Teacher-rights metric (y)
+  교권 침해 관련 정보: Information on infringement
+  교권 침해 사건 처리: Handling infringement cases
+  교권 침해 상담·접수 창구 안내.: Guide to counseling and intake desks.
+  교권보호 119 한 창구로 접수: 'One intake desk: Hotline 119'
+  교권보호 업무의 통합적 조정: Integrated coordination of protection work
+  교권보호 정책 수립, 행정적 대응: Policy making and administrative response
+  교권보호국 시뮬레이터: Teacher Rights Protection Bureau Simulator
+  교권보호단 구성과 단장: Unit composition and head
+  교권보호단 운영계획: Unit operating plan
+  교권보호단 운영계획 결재: Unit operating plan approved
+  교권보호단 접수: Unit intake
+  교권보호단·전담관: Protection Unit and officers
+  교권보호단은 기존 교육활동보호센터와 어떻게 연계하나요?: How does the Unit work with the existing protection centers?
+  교권보호단은 생겼지만 규칙은 아직: The Unit exists, but no rules yet
+  교권보호전담관은 어떤 업무를 하나요?: What do protection officers do?
+  교권침해 사안은 유형·심각성이 다양하고 조사·법률·상담이 얽힌 비일상적 과업이다.: 'Infringement cases vary in type and severity and mix investigation, legal and counseling work: a non-routine task.'
+  교권침해가 사회적 의제로 부상: Teacher-rights infringement becomes a public issue
+  교사 개인의 대응 부담 완화: Less burden on individual teachers
+  교사 만족도: Teacher satisfaction
+  교사 보호 서비스: Teacher protection services
+  교사가 창구를 직접 찾아다니는 구조: Teachers must find each desk themselves
+  교사노조: Teachers' union
+  교원 132,375 ÷ 전담관 300: 132,375 teachers ÷ 300 officers
+  교원이 아동학대로 신고되면 교육감 의견은 어떻게 제출하나요?: If a teacher is reported for child abuse, how does the superintendent submit an opinion?
+  교육감 직속 + 전담관 배정: Under superintendent + officer assigned
+  교육감 직속 교권보호단: Protection Unit under the superintendent
+  교육감 직속 교권보호단 설치·주요 기능: 'Unit under the superintendent: setup and main functions'
+  교육감 직속 교권보호단 신설: New Protection Unit under the superintendent
+  교육감 직속 교권보호단으로 교육청 차원의 총괄·조정 기능 강화: Stronger office-wide coordination via the Unit under the superintendent
+  교육감 직속 교육활동보호국 구상: Plan for a Protection Bureau under the superintendent
+  교육감 직속 위계(기계적 요소)와 사안 단위 팀(유기적 요소)이 섞인 구조다.: A mix of hierarchy under the superintendent (mechanistic) and case teams (organic).
+  교육부 「학교민원 대응 및 교육활동 보호 강화 방안」: MOE plan to handle school complaints and protect teaching
+  교육부 교육활동 보호 강화 방안: MOE plan to strengthen protection of teaching
+  교육지원청 지역교권보호위원회의 기능과 심의 절차.: Role and procedure of district protection committees.
+  교육지원청마다 위원회가 따로 열리고, 정원을 넘는 사안은 다음 회의로 밀립니다.: Each district office holds its own committee; cases over capacity wait for the next meeting.
+  교육청 관련 부서: Related office departments
+  교육청 주도의 통합적 교권보호: Integrated protection led by the education office
+  교육활동 보호 상담·지원: Counseling and support for teachers
+  교육활동 침해 상황 파악: Assess the infringement
+  교육활동 침해 심의·조치, 분쟁 조정: Rules on infringement, orders measures, mediates
+  교육활동보호국 설치: Protection Bureau set up
+  구상 발표: plan announced
+  구성 방안 발표: setup plan announced
+  구조 변화: Structural change
+  구조가 어떻게 바뀌었나: How the structure changed
+  구조는 전략을 따른다: Structure follows strategy
+  구조별 정의: Structure definitions
+  국 설치 전 추진단 형태로 먼저 출범: Launched first as a task force before the Bureau
+  국 설치에 앞서: Before the Bureau
+  권역별 배치: Deployment by area
+  근거 자료: Evidence
+  근거 자료 검색: Search the evidence
+  기간 (근무일): Period (workdays)
+  기관마다 직접 요청·재진술: Asks and re-explains at each agency
+  기본 설정 · 60일 · 하루 3건 · 시드 7: Defaults · 60 days · 3 cases/day · seed 7
+  기술과 구조의 적합: Fit of technology and structure
+  기울기 b: Slope b
+  기존 교권보호 체계 재검토 → 새로운 조직적 대응 필요성 증가: Existing system reviewed → need for a new organizational response
+  '기존 교권보호 체계: 기능은 있었지만 흩어져 있었다': 'The old system: the functions existed but were scattered'
+  기존 기관과의 역할 구분: Roles vs existing agencies
+  기존 센터와의 연계절차 (조례 제17조) · H4: Linkage with existing centers (Ord. Art. 17) · H4
+  기존 전문기관 (그대로 유지): Existing specialist agencies (unchanged)
+  기존 지원체계와 업무 중복 방지·연계 절차: Avoid overlap with existing support; linkage procedure
+  기존 체계는 상담·법률·행정으로 분화는 있었지만 이를 묶는 통합 장치가 없었다.: The old system was differentiated into counseling, legal and admin, but nothing integrated them.
+  기존 체계의 한계 지적, 실질적 보호 방안 요구: Points out limits; asks for real protection
+  기존의 분산된 업무 구조: The old scattered work structure
+  기준 구조: Base structure
+  긴급성·특성 확인 및 상담: Check urgency and nature; counsel
+  나누는 기준: Group by
+  난수 시드: Random seed
+  남부: South
+  넓고 간접적으로 영향을 주는 사회·문화·정치·법적 조건: Broad, indirect social, cultural, political and legal conditions
+  다양한 분야 전문인력을 전담관으로, 피해 교원 중심 사안별 지원체계: Experts from many fields as officers; case-by-case, victim-centered support
+  다툼 사과 지도 후 아동학대 신고 (전북 군산 중학교, 2024, 사실 기반): Child-abuse report after guiding an apology (Gunsan middle school, 2024, fact-based)
+  대전 용산초 교사 사망 (대전, 2023.9, 사실 기반): Death of a Yongsan Elementary teacher (Daejeon, 2023.9, fact-based)
+  대중적 관심을 보여 주는 보조 사례 (직접 원인으로 단정하지 않음): Side example of public attention (not claimed as a direct cause)
+  도움·연결: Help / link
+  동부: East
+  두 이론의 종합: Bringing the two theories together
+  둘러보기: Explore
+  드라마 「참교육」 흥행: Success of the drama "True Education"
+  드라마 「참교육」 흥행 (보조 사례): Success of the drama "True Education" (side example)
+  모양: Shape
+  모집: recruitment
+  모집 규모 50명: 50 posts
+  모형 F검정 p값: Model F-test p-value
+  목록은 `config/data_sources.yaml`에 있습니다.: The list is in `config/data_sources.yaml`.
+  무고성 아동학대 신고 (가상): False child-abuse report (fictional)
+  민원 대응 책임을 기관이 분담, 지역 지원체계 강화: Agencies share complaint handling; stronger local support
+  반복 신고·소송 학부모 교육감 대리고발 (전주 초등, 2024.4, 사실 기반): Superintendent files complaint against a parent with repeated reports and suits (Jeonju elementary, 2024.4, fact-based)
+  발표 2분: 2-min talk
+  발표 3분: 3-min talk
+  발표 3장: Talk Ch. 3
+  발표 3장 중심 이론 = 개방체계 · Chandler: Core theory of Ch. 3 = open systems · Chandler
+  범죄 수사: Criminal investigation
+  법령·매뉴얼·서식, 데이터 출처와 API 상태: Laws, manuals, forms, data sources and API status
+  법률 자문, 심리상담·치유: Legal advice, counseling and recovery
+  법률·상담 전문기관: Legal and counseling agencies
+  법률·상담 지원: Legal and counseling support
+  법률·상담·조사 판단이 서로 영향을 주는 사안은 교호적 상호의존이다.: Cases where legal, counseling and investigative judgments affect each other are reciprocally interdependent.
+  법률·상담·치유 서비스: Legal, counseling and recovery services
+  법률·행정·상담·심리·치유 지원: Legal, admin, counseling, psychological and recovery support
+  법에 막힘: Blocked by law
+  변수 수를 감안한 R²: R² adjusted for number of variables
+  복잡한 대응 절차와 책임 문제: Complex procedures and unclear responsibility
+  본회의 통과: passes plenary
+  부서 간 업무 조정 강화: Better coordination across departments
+  부서 간 조정의 어려움: Hard to coordinate across departments
+  부서 간 협력·업무 조정: Cross-department cooperation and coordination
+  북부: North
+  분야별 전문가 참여: Experts by field join
+  분업과 조정: Division of labor and coordination
+  분화와 통합: Differentiation and integration
+  비교 구조: Comparison structure
+  '비교: A 분산 구조 → B 교권보호단': 'Compare: A Distributed → B Protection Unit'
+  '비교: B 교권보호단(비상근 중심) → C 인천형(상주 중심)': 'Compare: B Protection Unit (part-time) → C Incheon model (resident)'
+  '비교: B0 출범 초기 → B 조례 시행 후': 'Compare: B0 Early launch → B after ordinance'
+  '비교: 드라마식 교권보호국 vs 교권보호단, 행동마다 법령·조례 판정': 'Compare: drama-style Bureau vs Protection Unit, each action judged by law'
+  '비교: 20일차부터 7일간 사안 2배, 급증 구간 종결 기간 ÷ 평소 종결 기간': 'Compare: cases double for 7 days from day 20; closure time in surge ÷ normal'
+  비교할 구조: Structures to compare
+  비밀 업무 (막힘): Covert work (blocked)
+  사건 처리 결과 평가: Evaluate case outcomes
+  사례 개요: Case overview
+  사안 생성: Case generation
+  사안 전체를 맡는 담당자 없음: No one owns the whole case
+  사안 접수: Case intake
+  사안별 전담관 배치: Officer per case
+  사회적 요구: Social demand
+  사회적 요구 증가: Rising social demand
+  '사회적·정책적 배경: 환경 압력에서 조직개편까지': 'Social and policy background: from environmental pressure to reorganization'
+  사후 회복: Recovery
+  산출: Output
+  상근 담당자 중심 배정: Assigned mainly to full-time staff
+  상근 수와 비상근 응답성 · H5: Full-time headcount and part-time responsiveness · H5
+  상근 주 담당 + 비상근 전문가 팀: Full-time lead + part-time expert team
+  상담·법률·행정이 부서별로 분리: Counseling, legal and admin split by department
+  상주 20명 + 위촉 지원단 43명: 20 resident staff + 43 appointed advisers
+  상주 인력 중심의 통합 모델 (비교군): Integrated model with resident staff (comparison)
+  상호의존성: Interdependence
+  상황이론: Contingency theory
+  새로운 전략: New strategy
+  서부: West
+  서이초 교사 사망 (서울, 2023.7, 사실 기반): Death of a Seoi Elementary teacher (Seoul, 2023.7, fact-based)
+  서이초 사건: Seoi Elementary incident
+  서이초 사건 이후 사회적 인식 변화: Public perception shifts after the Seoi incident
+  설명 변수 (여러 개): Explanatory variables (several)
+  설명 변수 (x): Explanatory variable (x)
+  설명 생성: Generate explanation
+  설정값 비교: Settings compared
+  성과 및 환류: Performance and feedback
+  성과는 환경과 구조의 적합성에 달려 있다.: Performance depends on the fit between environment and structure.
+  수업을 방해하는 학생을 분리할 수 있나요?: Can a disruptive student be separated from class?
+  수정 R²: Adjusted R²
+  순위상관 (스피어만): Rank correlation (Spearman)
+  시나리오: Scenario
+  시도×연도 패널 표 (92행): Province × year panel (92 rows)
+  시뮬레이션 (이론별 분석)에서 보기 →: See in Simulation (theory analysis) →
+  시뮬레이션 (환경 압력)에서 보기 →: See in Simulation (environmental pressure) →
+  시뮬레이션 실행 중...: Running simulation...
+  시뮬레이션 합성 사안·가정값: synthetic cases and assumed values
+  시뮬레이션에서 보기 →: See in Simulation →
+  시뮬레이터 조건: Simulator condition
+  시뮬레이터에서 조건을 켜고 끌 수 있음: Conditions can be toggled in the simulator
+  시뮬레이터의 각 행동이 인용하는 조례·정책·기사·이론 자료입니다.: Ordinances, policies, articles and theory that each simulator action cites.
+  신속하고 일관된 교권 침해 대응: Fast, consistent response to infringement
+  실측 (교보위 통계): Measured (committee statistics)
+  실측 분석: Measured analysis
+  실행: Run
+  실행하면 인물마다 몇 번 움직였는지 함께 표시돼요.: After a run, each character shows how many times it acted.
+  실험 설정: Experiment settings
+  '실험 조건: 비교하는 네 가지 구조': 'Experimental conditions: four structures compared'
+  싸움 지도 후 아동학대 신고·맞소송 (광주, 2022~2023, 사실 기반): Child-abuse report and counter-suit after breaking up a fight (Gwangju, 2022–2023, fact-based)
+  악성 민원에 교육청은 어떻게 대응하나요?: How does the office respond to abusive complaints?
+  악성민원 학부모 상대 교감 손해배상 승소 (전주 초등, 2026.5, 사실 기반): Vice-principal wins damages against an abusive parent (Jeonju elementary, 2026.5, fact-based)
+  안정적 전담 인력: Stable dedicated staff
+  어떤 행위가 교육활동 침해에 해당하는지 유형별로 정리한 경기교권보호지원센터 안내.: Gyeonggi support center guide to what counts as infringement, by type.
+  언론 보도 등으로 사안 급증: Case surge (e.g. after press coverage)
+  업무 기술과 조직구조가 잘 맞아야 효과적이다.: Work technology and structure must fit to be effective.
+  업무 수행과 성과에 직접 영향을 주는 이해관계자: Stakeholders that directly affect work and performance
+  업무 중복·분류 착오가 남음: Duplication and misrouting remain
+  업무매뉴얼 (조례 제25조)과 성과평가 · H4: Work manual (Ord. Art. 25) and evaluation · H4
+  업무처리: Work process
+  '업무처리 변화: 피해 교원 중심의 사안별 지원 프로세스': 'Process change: case-by-case support centered on the victim teacher'
+  에이전트 시뮬레이션: Agent simulation
+  에이전트 시뮬레이션에서 보기 →: See in Agent simulation →
+  에이전트 장면·드라마 설정: agent scenes, drama settings
+  역할 구분: Role separation
+  연결 상태 (KOSIS 교원 수): Connection (KOSIS teacher counts)
+  연결 상태 (지방교육재정알리미): Connection (local education finance portal)
+  연결·조정 장치 없음 → 교사가 직접 오감: No link or coordination → teacher goes in person
+  연계절차·업무매뉴얼 없음: No linkage procedure or manual
+  예시 질문을 누르면 바로 검색합니다.: Click a sample question to search.
+  예외가 많고 해결법이 불명확한 비일상적 과업일수록 전문가 판단과 협의가 중요하다.: The more exceptions and unclear solutions (non-routine), the more expert judgment and consultation matter.
+  오른쪽 구조: Right structure
+  왜 바뀌었고, 어떤 구조가 맞는가: Why it changed and which structure fits
+  외부 환경 변화: External change
+  왼쪽 구조: Left structure
+  용어 정리: Glossary
+  운영 조례 도의회: Ordinance at council
+  원문 보기: View source
+  위원회 1회 심의 정원 (가정): Cases per committee meeting (assumed)
+  위원회를 거친 사안과 안 거친 사안을 나눠 보기: Split cases with and without committee
+  '이 분석은 맞는가: 검증 결과와 한계': Is this analysis right? Checks and limits
+  '이론 틀: 수업 개념 두 가지': 'Theory frame: two course concepts'
+  '이론별 분석: 사안 특성에 따라 구조 효과가 달라지는가': 'Theory analysis: does the structure effect depend on case traits?'
+  이론적 적용: Applying the theory
+  인력: Staffing
+  인력·업무처리: Staffing and process
+  '인력구조 변화: 교권보호전담관 300명': 'Staffing change: 300 protection officers'
+  인수위 공개토론회: Transition committee public forum
+  인천 교육활동보호담당관 (2024.1., 교육감 직속): Incheon Protection Office (2024.1., under superintendent)
+  일반환경: General environment
+  자세히: Details
+  적합성(fit): Fit
+  전담 인력이 상주할수록(인천형) 비상근 일정 공백에 따른 인수인계가 줄어든다.: The more staff are resident (Incheon model), the fewer handoffs from part-time scheduling gaps.
+  전담관 1명당 교원: Teachers per officer
+  전담관 1명당 학교·유치원: Schools per officer
+  전담관 1명이 사안을 끝까지 책임: One officer owns the case to the end
+  전담관 배정: Officer assigned
+  전담관 배정, 사안별 공동 지원: Officer assigned, joint support per case
+  전담관 업무와 지원 범위: Officer duties and scope of support
+  전담관 지정·위촉 (분야별 전문가): Officers designated / appointed (experts by field)
+  전담관 현장 업무: Officers' field work
+  전담관의 사안 관리: Officer's case management
+  전담관이 교육활동 침해 여부를 직접 판단할 수 있나요?: Can an officer decide whether infringement occurred?
+  전략적 변화: Strategic change
+  전문 지원 연계: Link to specialist support
+  전문가 연계·사안 조정: Link experts, coordinate the case
+  전문성 향상 교육·연수: Training
+  전문인력·예산·법적 권한: Experts, budget, legal authority
+  전체 데이터 출처 표: Full data source table
+  전체 지식베이스: Full knowledge base
+  전환: Transformation
+  정책환경: Policy environment
+  제12조: Art. 12
+  제13~14조: Art. 13–14
+  제15조: Art. 15
+  제17조: Art. 17
+  제18조: Art. 18
+  제23조: Art. 23
+  제25조: Art. 25
+  제6조: Art. 6
+  제7조: Art. 7
+  제9조: Art. 9
+  제도: Institution
+  조건을 직접 조정: Adjust conditions
+  조례로 권한·책임, 업무 범위, 관계기관 협력, 교육·성과평가 공식화: Ordinance formalizes powers, scope, cooperation, training and evaluation
+  조례로 연계절차·매뉴얼 갖춤: Ordinance adds linkage procedure and manual
+  조사 및 대응: Investigation and response
+  조사·수사권, 심의·의결권 없음: No power to investigate or rule
+  조직 구조: Organization structure
+  조직 구조 변화: Structural change
+  조직구조: Structure
+  '조직구조 변화: 분산된 지원에서 총괄·조정 체계로': 'Structural change: from scattered support to central coordination'
+  조직기술: Technology
+  조직에 생긴 변화: What changed in the organization
+  조직이론 팀 프로젝트 · 경기도교육청 교권보호단 사례: Organization theory team project · Gyeonggi Protection Unit case
+  종결까지: Closure
+  종결까지 (가상): Time to closure (simulated)
+  종합: Synthesis
+  '종합: 세 가지 변화': 'Summary: three changes'
+  주 담당 · 사안 관리: Lead · case management
+  주요 정책 자료 및 매뉴얼: Key policy documents and manuals
+  주제 설명 및 도입 배경: Topic and background
+  중대 사안 총괄 · 전담관 배정 · 지원체계 조정 (제6조): Oversees serious cases · assigns officers · coordinates support (Art. 6)
+  중대 사안이 생기면 누가 현장에 출동하나요?: Who goes on site when a serious case occurs?
+  지방교육재정알리미에서 받는 중…: Fetching from the local education finance portal…
+  지역교권보호위원회(심의·조치) · 지원센터 · 법률·상담기관: Local committee (rulings) · support center · legal and counseling agencies
+  지역교권보호위원회는 어떤 절차로 심의하나요?: How does the local committee review cases?
+  지지: Supported
+  지표와 이론의 연결: Metrics and theory
+  지휘·공식 권한: Command / formal authority
+  직속 추진단 우선: task force first
+  직접 닿지 않음: No direct contact
+  진행 관리 및 복귀 지원: Follow-up and return to work
+  질문: Question
+  '짝 비교: 기준 구조': 'Paired: base structure'
+  '짝 비교: 비교 구조': 'Paired: comparison structure'
+  참교육 5화 현중초 (드라마 설정 기반 가상): '"True Education" ep. 5, Hyeonjung Elementary (fictional, drama-based)'
+  책임 소재의 명확화: Clear responsibility
+  첫 응답까지: First response
+  체계적인 교권 침해 대응: Systematic response to infringement
+  초기 대응: Initial response
+  초등 6학년의 담임교사 폭행 (서울 양천구, 2023.6, 사실 기반): 6th-grader assaults homeroom teacher (Yangcheon, Seoul, 2023.6, fact-based)
+  총: Total
+  최대 행동 수: Max actions
+  추가 개선 요구: Calls for more reform
+  '추진 타임라인: 정책 구상 → 조직·인력 구성 → 현장 운영 → 제도화': 'Timeline: policy design → organizing and staffing → field operation → institutionalization'
+  침해 심의·조치: Rulings and measures
+  침해 행위의 구체적 유형과 위원회가 내릴 수 있는 조치 기준 (교육부 고시).: Types of infringing acts and measures the committee can order (MOE notice).
+  침해를 당한 교원이 받을 수 있는 보호조치(상담, 치유, 법률 지원 등)와 절차.: Protection measures for harmed teachers (counseling, recovery, legal aid) and procedure.
+  통일적 업무매뉴얼: Unified work manual
+  통합 구조(B·C) 공통 조건 덮어쓰기: Override shared conditions of integrated structures (B·C)
+  투입: Input
+  투입 시점 (근무일): Injection day (workdays)
+  판정은 기본 설정 시뮬레이션 결과를 규칙으로 읽은 것입니다. 근거 수치는 모두: Verdicts read the default simulation results by rule. All figures are
+  페이지에서 실행: Run on its page
+  프랑스는 교사 보호를 어떻게 조직하나요?: How does France organize teacher protection?
+  피해 교원 지원·초기 대응: Support and initial response for the victim teacher
+  피해응답률 출처 표: Victimization rate sources
+  필요한 실증·학습 데이터: Empirical and training data needed
+  필요한 지원이 여럿 얽힌(교호적·비일상적) 사안일수록 통합 구조의 효과가 커진다.: The more support needs are entangled (reciprocal, non-routine), the bigger the integrated structure's effect.
+  하루 평균 사안 수: Cases per day
+  학교 4,724 ÷ 전담관 300: 4,724 schools ÷ 300 officers
+  학교 표시: Show schools
+  학교·유치원 4,724곳 · 교육지원청 25곳: 4,724 schools · 25 district offices
+  학부모·보호자 대상 교육활동 침해 예방교육 자료.: Prevention material for parents and guardians.
+  학부모·학생: Parents and students
+  학생 수 출처 (KESS 파일 / 학교알리미 Open API): Student count sources (KESS file / School Info Open API)
+  학생생활지도 권한 등 학교 운영의 기본 법률.: Basic school law, incl. student guidance powers.
+  한 구조에서 행동은 최대 25회예요.: Up to 25 actions per structure.
+  한계: Limits
+  핵심 정리: Key point
+  현장 · 과업환경: Field · task environment
+  현장 교사: Classroom teachers
+  현장 교사·교사노조 요구: Demands from teachers and unions
+  확정: finalized
+  환류: Feedback
+  환류 → 투입: Feedback → input
+  활동실적 관리·성과평가: Performance records and evaluation
+  효과적인 조직은 분화(전문화)와 통합(연결·조정)을 함께 갖춘다.: Effective organizations combine differentiation (specialization) and integration (linking, coordination).
+  🎭 가상 시나리오: 🎭 Fictional scenario
+  🎭 가상 시뮬레이션: 🎭 Fictional simulation
+  📈 실측 분석: 📈 Measured analysis
+  📐 분석 도식: 📐 Analytical diagram
+  📘 **2026 경기형 교육활동 보호 길라잡이**: 📘 **2026 Gyeonggi Guide to Protecting Teaching**
+  📘 **경기도교육청 법무행정서비스 (온라인 법률자문)**: 📘 **Gyeonggi OE legal service (online legal advice)**
+  📘 **교권보호 119 콜센터**: 📘 **Teacher Protection Hotline 119**
+  📘 **교원에 대한 지원 제도**: 📘 **Support programs for teachers**
+  📘 **교육활동 침해 가해자 분리조치**: 📘 **Separating the infringer**
+  📘 **교육활동 침해 피해교원 보호조치**: 📘 **Protection measures for harmed teachers**
+  📘 **교육활동 침해행위 예방교육 자료 (보호자용)**: 📘 **Prevention material (for parents)**
+  📘 **교육활동 침해행위의 이해**: 📘 **Understanding infringement**
+  📘 **지역교권보호위원회 심의 공정성·전문성 확보 (보도자료)**: 📘 **Fair and expert local committee reviews (press release)**
+  📘 **지역교권보호위원회 안내**: 📘 **Guide to local protection committees**
+  📚 근거 자료: 📚 Evidence
+  📝 **교육활동 침해 사안 신고서 (서식 1)**: 📝 **Infringement report (Form 1)**
+  📝 **교육활동 침해 사안 처리 체크리스트 및 관련 서식 (경남, HWPX)**: 📝 **Case checklist and forms (Gyeongnam, HWPX)**
+  📝 **서면 의견서 (서식 11-1, 출석통지서 별지)**: 📝 **Written statement (Form 11-1, attached to notice)**
+  📝 **즉시 분리 의사 확인서 (서식 2)**: 📝 **Request for immediate separation (Form 2)**
+  🗺️ 한눈에 보는 인물관계도: 🗺️ Relationship map at a glance
+  🤖 에이전트 시뮬레이션: 🤖 Agent simulation
+  🧪 가상 데이터: 🧪 Simulated data
+  🧪 관리 문제 지표 (A → B): 🧪 Management-problem metric (A → B)
+  '🧪 시뮬레이션: 교사 부담(접촉 기관·반복 진술) → 다음 구조 선택': '🧪 Simulation: teacher burden (contacts, repeats) → next structure choice'
+  '🧪 시뮬레이션: 사안 유입량(하루 평균), 상근·비상근 인원': '🧪 Simulation: case inflow (per day), full- and part-time staff'
+  '🧪 시뮬레이션: 조정 메시지, 인수인계, 창구 착오': '🧪 Simulation: coordination messages, handoffs, misroutes'
+  '🧪 시뮬레이션: 종결까지 기간, 첫 응답 시간': '🧪 Simulation: time to closure, first response'
+  🧭 사안 추적: 🧭 Case trace
+  📊 시뮬레이션: 📊 Simulation
+  보기: View
+  분석: Analysis
+  ? '| 용어 | 뜻 |
+
+    |---|---|
+
+    | 교권보호단 | 경기도교육청이 2026년 교육감 직속으로 만든 교권보호 조직. 교육감이 단장 |
+
+    | 교권보호 119 | 교권보호단의 접수 창구. 사안을 받아 긴급성·전문성에 따라 분류하고 전담관에게 배정 |
+
+    | 상근 전담관 | 교육전문직. 사안의 주 담당으로 피해 교원과 1:1로 연결되어 상담부터 사후 관리까지 맡음 |
+
+    | 비상근 전담관 | 변호사·상담 전문가 등 외부 전문가. 본업이 있어 필요할 때 사안에 합류 |
+
+    | 지역교권보호지원센터 | 기존부터 있던 상담·법률 안내 기관 |
+
+    | 지역교권보호위원회 | 교육활동 침해 여부를 심의하고 침해 학생·보호자 조치를 의결. 전담관에게는 이 권한이 없음 (조례 제15조) |
+
+    | 교육지원청 | 시·군 단위 교육행정 기관. 경기도에는 25곳이 있고 관할 학교를 지도·감독 |
+
+    | 1호 사안 | 교육감이 1호 사안으로 지정하고 학부모를 형사 고발한 부천 사안 (경인일보 8.10 보도) |
+
+    | 연계절차 (조례 제17조) | 교권보호단과 기존 센터·기관 사이의 업무 연계 절차. 없으면 같은 사안을 두 기관이 따로 접수 |
+
+    | 업무매뉴얼 (조례 제25조) | 접수·배정 기준을 통일한 매뉴얼. 없으면 분류 착오가 늘어남 |
+
+    | 드라마식 교권보호국 | 에이전트 시뮬레이션에만 나오는 가상 모델. 요원이 현장을 직접 제압하는 방식이 현실 법 체계에서 어디서 막히는지 보기 위한 비교군 |'
+  : '
+
+    | Term | Meaning |
+
+    |---|---|
+
+    | Protection Unit | Teacher-rights unit set up by the Gyeonggi Office of Education in 2026 directly under the superintendent, who heads it |
+
+    | Hotline 119 | The Unit''s intake desk. Receives cases, triages them by urgency and expertise, and assigns an officer |
+
+    | Full-time officer | Education specialist. Lead on a case, paired 1:1 with the victim teacher from counseling to follow-up |
+
+    | Part-time officer | Outside expert such as a lawyer or counselor. Has a main job and joins cases when needed |
+
+    | Local support center | Existing counseling and legal-guidance agency |
+
+    | Local protection committee | Rules on whether teaching was infringed and orders measures for the student or parent. Officers do not have this power (Ord. Art. 15) |
+
+    | District office | City/county education administration. Gyeonggi has 25; they supervise their schools |
+
+    | Case No. 1 | The Bucheon case the superintendent designated as Case No. 1, filing a criminal complaint against the parent (Kyeongin Ilbo, 8.10) |
+
+    | Linkage procedure (Ord. Art. 17) | Procedure linking the Unit with existing centers and agencies. Without it, two agencies take the same case separately |
+
+    | Work manual (Ord. Art. 25) | Manual unifying intake and assignment rules. Without it, misrouting increases |
+
+    | Drama-style Protection Bureau | Fictional model used only in the agent simulation. A comparison case to see where agents forcibly taking over a scene get blocked by real law |
+
+    '
+  '''원문 링크''는 팀이 요약했지만 원문 링크가 있는 자료입니다. ''팀 요약''은 링크도 없어 원문 확인이 필요합니다.': '''Source link'' means the team summarized it but a link to the original exists. ''Team summary'' has no link, so the original needs checking.'
+  (시뮬레이션이 만든 합성 사안)이며 실제 운영 통계가 아닙니다. 가정값 위의 사고실험이므로 구조 간 차이의 방향으로 읽어 주세요.: (synthetic cases made by the simulation), not real operating statistics. It is a thought experiment on assumed values, so read it as the direction of differences between structures.
+  '**2022 대 2023학년도 유형별 변화** (교권5법·교육활동 침해 고시가 2023.9.에 시행된 해)': '**Change by type, SY2022 vs SY2023** (the year the five teacher-rights laws and the infringement notice took effect, 2023.9.)'
+  ? "**A. 기존 분산 구조**  \n교권보호단이 생기기 전 경기도의 방식. 상담은 지역교권보호지원센터, 법률은 법률지원 부서, 행정은 교육지원청이 따로 맡고, 사안 전체를 책임지는 담당자가 없다. 피해 교원이 어디로 가야 할지 스스로 찾아 같은 이야기를 기관마다 다시 한다."
+  : "**A. Legacy distributed structure**  \nGyeonggi's setup before the Unit. Counseling sits with the local support center, legal work with the legal support team and administration with the district office, and no one is responsible for the whole case. The victim teacher has to work out where to go and tells the same story at every agency."
+  ? "**B. 경기 교권보호단 (조례 시행 후)**  \n조례 시행 후 경기도교육청 교권보호단. 교권보호 119로 접수하면 상근 전담관 1명이 주 담당이 되고, 비상근 전담관(변호사·상담 전문가 등)과 센터 담당이 사안 단위로 붙는다. 전담관 약 300명 중 대부분이 비상근이다."
+  : "**B. Gyeonggi Protection Unit (after ordinance)**  \nThe Gyeonggi Office of Education's Unit after the ordinance. A report to Hotline 119 gets one full-time officer as lead, and part-time officers (lawyers, counselors, etc.) and center staff join case by case. Most of the roughly 300 officers are part-time."
+  ? "**B0. 교권보호단 출범 초기 (조례 시행 전)**  \n경기도교육청 교권보호단이 2026년 8월 24일 실무에 투입된 뒤 10월 7일 조례가 시행되기 전까지의 모습. 교육감 직속 조직과 전담관 배정은 있지만, 기존 센터와의 연계절차(조례 제17조)와 업무매뉴얼(조례 제25조)이 아직 없어 업무 중복과 분류 착오가 남아 있다."
+  : "**B0. Unit at launch (before ordinance)**  \nThe Gyeonggi Unit from its start of field work on 24 August 2026 until the ordinance took effect on 7 October. It has the organization under the superintendent and officer assignment, but not yet the linkage procedure with existing centers (Ord. Art. 17) or the work manual (Ord. Art. 25), so duplicated work and misrouting remain."
+  ? "**C. 인천형 상주 통합**  \n인천광역시교육청이 2024년 1월 교육감 직속으로 설치한 교육활동보호담당관 모델. 교원치유지원센터·교육활동보호대응팀·법률지원팀을 한 조직으로 합쳤다. 담당관실에 20명(대응팀 6, 교육활동보호센터 8, 법률지원팀 5, 담당관 1)이 상주하고, 교육지원청 5곳에 담당 장학사가 1명씩 있으며, 위촉 지원단(법률 33·의료 5·교육전문가 5)이 비상근으로 붙는다. 경기와 같은 통합 구조이지만 사안 규모가 경기의 약 4분의 1이고 상주 변호사가 있다는 점이 다르다."
+  : "**C. Incheon resident integrated model**  \nThe Educational Activity Protection Office set up by the Incheon Office of Education under the superintendent in January 2024. It merged the teacher recovery center, the response team and the legal support team into one unit. 20 staff are resident (response team 6, protection center 8, legal team 5, head 1), each of the 5 district offices has a supervisor, and an appointed advisory group (legal 33, medical 5, education 5) supports part-time. It is integrated like Gyeonggi, but its caseload is about a quarter of Gyeonggi's and it has resident lawyers."
+  '**경기 교육지원청별 위원회 대기 (근무일)** :orange-badge[🧪 가상]': '**Committee wait by Gyeonggi district office (workdays)** :orange-badge[🧪 Simulated]'
+  '**단순 회귀분석: 교보위 심의 / 교원 1천 명 = a + b × 학폭 심의 / 학생 1천 명**': '**Simple regression: committee cases per 1,000 teachers = a + b × school-violence cases per 1,000 students**'
+  '**실증 데이터 (시뮬레이터 가정값 교체·검증)** · 10개': '**Empirical data (replace or check simulator assumptions)** · 10'
+  '**학습·지식 데이터 (에이전트·근거 검색)** · 5개': '**Learning and knowledge data (agents, evidence search)** · 5'
+  '**📊 관할 분석 (A 분산 구조)**': '**📊 Jurisdiction analysis (A Distributed)**'
+  ? '**🧪 이 페이지의 사안·지표·차트는 모두 가상 데이터입니다.** 시뮬레이션이 만든 합성 사안이며 실제 교권보호단 운영 통계가 아닙니다. 실측에 맞춘 것은 하루 사안 수(약 3건), 사안 유형 비율, 교육지원청별 비중, 학교 위치, 인천형의 조직 인원뿐이고 처리시간·확률 대부분은 팀 가정값입니다. 구조 간 차이의 방향을 보는 사고실험으로 읽어 주세요.'
+  : '**🧪 All cases, metrics and charts on this page are simulated data.** They are synthetic cases made by the simulation, not real operating statistics of the Unit. Only the daily caseload (about 3), case-type shares, shares by district office, school locations and Incheon''s staffing are fitted to measurements; most processing times and probabilities are team assumptions. Read it as a thought experiment on the direction of differences between structures.'
+  ? '- **교육지원청 위치**: 25개 교육지원청을 시청 부근 대략 좌표로 표시 (청사 주소 아님).
+
+    - **법령·조례**: 국가법령정보센터 Open API (`LAW_OC`가 있을 때 원문 수집, 없으면 팀 요약).'
+  : '- **District office locations**: the 25 offices are shown at rough coordinates near city hall (not their actual addresses).
+
+    - **Laws and ordinances**: National Law Information Center Open API (original text collected when `LAW_OC` is set, otherwise team summaries).'
+  '- **학교 기본정보**: NEIS 미연결 (NEIS_KEY 없음).': '- **School basic info**: NEIS not connected (no NEIS_KEY).'
+  ? '- **학교 위치**: 공공데이터포털 [전국초중등학교위치표준데이터](https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword=전국초중등학교위치표준데이터), 제공 한국교육시설안전원, 기준일 2026-10-01. 경기도 운영 중인 학교 2,576곳 (초 1,380 · 중 692 · 고 504). 사안 발생 비중에 씁니다.'
+  : '- **School locations**: data.go.kr [national school location standard data](https://www.data.go.kr/tcs/dss/selectDataSetList.do?keyword=전국초중등학교위치표준데이터), provided by the Korea Educational Facilities Safety Agency, as of 2026-10-01. 2,576 schools operating in Gyeonggi (elementary 1,380 · middle 692 · high 504). Used to weight where cases occur.'
+  ? '2019~2023: 교육부 「교권보호위원회 개최 현황」·「교육활동 침해 현황」. 2024~2025: 한국교육개발원 교육정책포럼 수치(연합뉴스 2026.9.4. 보도). 2024.3.부터 교육지원청 지역교권보호위원회로 이관되어 2023 이전과 바로 비교하기 어렵습니다. 2020년 급감은 원격수업 영향으로 해석됩니다.'
+  : '2019–2023: MOE ''Protection committee meetings'' and ''Infringement'' statistics. 2024–2025: KEDI Education Policy Forum figures (Yonhap, 2026.9.4.). From 2024.3. cases moved to district-level committees, so direct comparison with 2023 and earlier is hard. The 2020 drop is read as an effect of remote classes.'
+  25개 교육지원청 지역교권보호위원회 심의위원 684명·소위원회 97개 운영 현황과 길라잡이 보급 안내.: Status of the 25 district committees (684 members, 97 subcommittees) and distribution of the guide.
+  ? :green-badge[📏 실측 데이터] 아래 목록은 공공데이터·공식 통계·법령·보도에서 가져온 실제 자료입니다. 시뮬레이터의 처리시간·확률·인원은 여기에 없는 가정값이며, 그 목록은 맨 아래 '필요한 실증·학습 데이터'에 있습니다.
+  : :green-badge[📏 Measured data] The list below is real material from public data, official statistics, statutes and press. The simulator's processing times, probabilities and staffing are assumptions not listed here; see 'Empirical and training data needed' at the bottom.
+  :green-badge[📏 실측 데이터] 이 화면의 모든 값은 공공 원자료 또는 보도된 공식 집계입니다. 보도 값은 신뢰도 C로 따로 표시합니다.: :green-badge[📏 Measured data] Every value on this screen is public raw data or an officially reported total. Press figures are marked separately with reliability C.
+  :green-badge[📏 실측 데이터] 학교 수는 실측(학교 위치 데이터)이고, 감독 관계는 법령·조직도를 바탕으로 정리했습니다.: :green-badge[📏 Measured data] School counts are measured (school location data); the supervision chain is compiled from statutes and org charts.
+  :green-badge[📏 실측 데이터] 학교폭력 심의는 학교알리미 공시, 피해응답률은 교육부·시도교육청 실태조사, 소년범죄는 공식 범죄통계입니다. 교보위 심의 건수는 보도 값(신뢰도 C)입니다.: :green-badge[📏 Measured data] School-violence cases are from School Info disclosures, victimization rates from MOE and provincial surveys, juvenile crime from official crime statistics. Committee case counts are press figures (reliability C).
+  :orange-badge[🧪 가상 데이터] Claude가 풀어 쓰는 숫자도 위 가상 데이터입니다. 인용하는 근거 자료만 실제 문서입니다.: :orange-badge[🧪 Simulated data] The numbers Claude explains are the same simulated data. Only the cited evidence is real documents.
+  :orange-badge[🧪 가상 데이터] 시뮬레이션이 만든 합성 사안입니다. 사안 유입량·유형 비율·관할 비중만 실측에 맞췄고, 처리시간·확률·인원 대부분은 팀 가정값입니다. 실제 교권보호단의 운영 통계가 아닙니다.: :orange-badge[🧪 Simulated data] Synthetic cases made by the simulation. Only case inflow, type shares and jurisdiction shares are fitted to measurements; most processing times, probabilities and staffing are team assumptions. These are not real operating statistics of the Unit.
+  :orange-badge[🧪 가상 데이터] 시뮬레이터에서 아직 가정값인 부분과, 이를 실측으로 바꾸려면 필요한 자료입니다. 우선순위 '상'은 결론을 좌우하는 값입니다.: :orange-badge[🧪 Simulated data] Parts of the simulator that are still assumptions, and the data needed to replace them with measurements. Priority 'high' marks values that drive the conclusions.
+  :orange-badge[🧪 가상 데이터] 아래 점·막대·회귀는 모두 시뮬레이션의 합성 사안입니다. 지원 개수·분석가능성 효과의 크기는 팀 가정값에서 나옵니다.: :orange-badge[🧪 Simulated data] All points, bars and regressions below are synthetic cases from the simulation. The size of the support-count and analyzability effects comes from team assumptions.
+  :orange-badge[🧪 가상 데이터] 원 크기(사안 수)와 색(위원회 대기)은 가상 데이터입니다. 학교 위치는 :green-badge[📏 실측] 전국초중등학교위치표준데이터, 교육지원청 위치는 대략 위치입니다.: :orange-badge[🧪 Simulated data] Circle size (cases) and color (committee wait) are simulated data. School locations are :green-badge[📏 Measured] national school location data; district office locations are approximate.
+  :orange-badge[🧪 가정값 포함] 인원·응답 비율·개최 간격 중 출처가 없는 값은 가정값이며 시뮬레이션 사이드바에서 바꿀 수 있습니다.: :orange-badge[🧪 Includes assumptions] Staffing, response rates and meeting intervals without a source are assumptions and can be changed in the Simulation sidebar.
+  :violet-badge[🎭 가상 시나리오] 사안 설정은 보도된 사실에서 가져왔고, 처리 과정과 시간은 시뮬레이션이 만든 가상 결과입니다. 경과일·주체·행동 기록은 가상 데이터입니다.: :violet-badge[🎭 Fictional scenario] The case setup comes from reported facts; the handling and timing are simulated. Elapsed days, actors and actions are simulated data.
+  ? :violet-badge[🎭 가상 시뮬레이션] 사안 설정은 보도된 사실에서 가져왔고, 처리 과정과 시간은 시뮬레이션이 만든 가상 결과입니다. 인물의 대사·행동은 에이전트가 지어낸 가상 장면이고, 허용·차단 판정만 실제 법령·조례를 인용합니다.
+  : :violet-badge[🎭 Fictional simulation] The case setup comes from reported facts; the handling and timing are simulated. Characters' lines and actions are scenes invented by the agents; only the allow/block verdicts cite real laws and ordinances.
+  ANTHROPIC_API_KEY가 없어 **오프라인 예시 모드**로 돕니다. 행위자는 정해진 예시 스크립트를 따르고, 컴플라이언스는 몇 가지 규칙으로만 판정합니다. 실제 에이전트 판단을 보려면 키를 넣어 주세요.: No ANTHROPIC_API_KEY, so this runs in **offline example mode**. Actors follow a fixed example script and compliance is judged by a few rules only. Add a key to see real agent judgment.
+  'Chandler: 구조는 전략을 따른다 (Strategy and Structure, 1962)': 'Chandler: structure follows strategy (Strategy and Structure, 1962)'
+  'Claude 설명: 꺼짐 (.env에 ANTHROPIC_API_KEY를 넣으면 켜짐)': 'Claude explanations: off (add ANTHROPIC_API_KEY to .env to turn on)'
+  ? 'H2 (Thompson·Perrow): 필요한 지원이 여럿 얽히고 해결 절차가 불명확한 사안일수록 통합 구조의 효과가 커지는가. 모든 구조에 같은 사안이 똑같이 들어가므로, 사안 하나하나를 짝지어 ''구조를 바꾸면 이 사안이 며칠 줄어드는가''를 봅니다.'
+  : 'H2 (Thompson · Perrow): does the integrated structure help more when support needs are entangled and the procedure is unclear? Every structure gets exactly the same cases, so we pair each case and ask ''how many days does switching structure save on this case?'''
+  ? 'KESS(kess.kedi.re.kr)에서 시도별 교원 수를 받아 `data/measured/sido_teachers.csv`(열: 시도, 연도, 교원수)로 넣거나, Streamlit Secrets에 `KOSIS_KEY`를 넣으면 `config/kosis.yaml`의 표로 앱이 직접 받아 채웁니다.'
+  : 'Download teacher counts by province from KESS (kess.kedi.re.kr) into `data/measured/sido_teachers.csv` (columns: 시도, 연도, 교원수), or put `KOSIS_KEY` in Streamlit Secrets and the app fills it from the tables in `config/kosis.yaml`.'
+  'Perrow 네 칸: 낮음·높음 = 일상적, 낮음·낮음 = 장인, 높음·높음 = 공학적, 높음·낮음 = 비일상적. 오른쪽 주황 막대(비일상적)가 가장 높으면 Perrow의 예측과 맞습니다.': 'Perrow''s four cells: low variety · high analyzability = routine, low · low = craft, high · high = engineering, high · low = non-routine. If the orange bar on the right (non-routine) is highest, it matches Perrow''s prediction.'
+  ? 'VIF = 1 / (1 − R²ⱼ), R²ⱼ는 그 변수를 나머지 설명 변수로 회귀한 결정계수입니다. 보통 10을 넘으면 심각, 5를 넘으면 주의로 봅니다. 표준화 계수는 변수 단위를 맞춰 상대적 크기를 비교한 값입니다. 한계: n=16개 시도에 변수 3개라 자유도가 12뿐이어서 계수가 불안정하고, 변수를 하나 넣고 뺄 때마다 결과가 크게 바뀔 수 있습니다. 탐색용으로만 보세요.'
+  : 'VIF = 1 / (1 − R²ⱼ), where R²ⱼ is the R² from regressing that variable on the other explanatory variables. Above 10 is usually serious, above 5 a warning. Standardized coefficients put variables on the same scale to compare relative size. Limits: with n=16 provinces and 3 variables there are only 12 degrees of freedom, so coefficients are unstable and can change a lot when a variable is added or dropped. Use for exploration only.'
+  ? · 개방체계이론은 조직개편의 외부 동인을, Chandler는 전략적 선택이 구체적 구조 변화로 이어지는 과정을 설명한다. 교권보호단 신설은 외부 환경에 대한 조직적 적응인 동시에 새 전략을 실행하기 위한 구조적 재설계다.
+  : · Open systems theory explains the external drivers of the reorganization; Chandler explains how a strategic choice leads to concrete structural change. Creating the Unit is both an organizational adaptation to the environment and a structural redesign to carry out a new strategy.
+  · 교권보호단은 제도의 '부재'를 메우려고 만든 조직이 아니라, 분산되어 있던 지원 기능을 유기적으로 연결하고 피해 교원 중심의 통합 지원체계를 만들기 위해 도입된 조직이다.: · The Unit was not created to fill an 'absence' of institutions, but to connect scattered support functions organically and build an integrated, victim-centered support system.
+  · 그러나 구조는 전략을 실현하는 수단이지 목적이 아니다. 새 구조가 실제로 교권보호라는 목표를 달성하는지, 4장에서 가상 사례로 확인한다.: · But structure is a means to realize strategy, not an end. Chapter 4 checks with fictional cases whether the new structure actually achieves the goal of protecting teachers.
+  '· 성장 지향적 환류: 기존 체계의 한계에 대한 사회적 반응이 단순한 오류 수정을 넘어 전략과 구조의 변화를 요구했다. 교권보호단 신설은 이 환류에 대응한 조직적 적응이다.': '· Growth-oriented feedback: the public reaction to the old system''s limits went beyond fixing errors and demanded changes in strategy and structure. Creating the Unit is an organizational adaptation to that feedback.'
+  ✅ 저장소의 시도별 학생 수 파일 사용 중 (data/measured/schoolinfo/students_by_sido.csv). 학교알리미 API는 부르지 않습니다.: ✅ Using the repository's student-count file by province (data/measured/schoolinfo/students_by_sido.csv). The School Info API is not called.
+  '가정: 팀이 정한 사안 유형 5개. 실측: 2023 교보위 침해 유형·학교급, 2024 침해 주체 비율, 교원 대상 아동학대 신고 건수에서 사안을 뽑습니다. 학생 침해가 약 89%입니다.': 'Assumed: five case types set by the team. Measured: cases are drawn from 2023 committee infringement types and school levels, 2024 infringer shares and counts of child-abuse reports against teachers. About 89% are infringements by students.'
+  가해자 즉시 분리조치 전에 피해교원의 분리 의사를 확인하는 양식. 경기형 길라잡이 서식 2.: Form to confirm the victim teacher wants separation before the infringer is separated immediately. Gyeonggi guide Form 2.
+  각 단계 아래 수치는 기본 설정 시뮬레이션의 사안당 평균입니다 (A 분산 구조 → B 교권보호단). 실제 운영 통계가 아닙니다.: Figures under each step are per-case means from the default simulation (A Distributed → B Protection Unit). They are not real operating statistics.
+  각 단계 아래 주황 칸은 시뮬레이터에서 그 단계를 보여 주는 값입니다 (기본 설정, A 분산 구조 → B 교권보호단, 가상 데이터).: The orange boxes under each step show the simulator value for that step (defaults, A Distributed → B Protection Unit, simulated data).
+  '감독 구조: 교육부 → 경기 교육청 → 교육지원청 → 위원회·학교': 'Supervision: MOE → Gyeonggi Office of Education → district offices → committees and schools'
+  같은 사건을 두 조직(교권보호단과 드라마식 교권보호국)에 넣고, 인물들이 **각자 성격대로** 움직이게 해 봤어요. 그때마다 컴플라이언스 에이전트가 법령·조례를 펼쳐 보고 *이게 실제로 가능한 일인지* 판정합니다.: We put the same incident into two organizations (the Protection Unit and a drama-style Protection Bureau) and let the characters act **in character**. Each time, a compliance agent checks the laws and ordinances to judge *whether this could really happen*.
+  ? '검증하는 가설: H1 통합 장치(Lawrence & Lorsch·Gulick) · H2 사안 유형(Thompson·Perrow) · H3 환경 압력(Burns & Stalker) · H4 제도화(조례) · H5 인력 안정성(Van de Ven·Woodward). Home의 ''가설과 검증'' 참고.'
+  : 'Hypotheses tested: H1 integrating device (Lawrence & Lorsch · Gulick) · H2 case type (Thompson · Perrow) · H3 environmental pressure (Burns & Stalker) · H4 institutionalization (ordinance) · H5 staffing stability (Van de Ven · Woodward). See ''Hypotheses and tests'' on Home.'
+  경기 초·중·고 2,576곳의 교원 수 비중대로 사안이 생기고, 그 학교 관할 교육지원청의 지역교권보호위원회로 넘어갑니다. 원 크기는 사안 수, 색은 위원회 심의까지 평균 대기입니다.: Cases arise in proportion to teacher counts across Gyeonggi's 2,576 schools and go to the local committee of each school's district office. Circle size is the number of cases; color is the mean wait until committee review.
+  ? '경기도교육청 정보공개청구 답변(사안별 접수일·종결일)이 아직 없습니다. 받은 파일을 `data/measured/claims/gyeonggi_cases.csv`(열: 접수일, 종결일, 유형, 침해 주체, 교육지원청 …)로 넣으면 교권보호단 출범(2026.8.) 전후 처리 기간을 비교합니다. 인천 자료가 오면 비교군으로 붙입니다.'
+  : 'No answer yet to the Gyeonggi information request (intake and closure dates per case). Put the file at `data/measured/claims/gyeonggi_cases.csv` (columns: 접수일, 종결일, 유형, 침해 주체, 교육지원청 …) to compare processing times before and after the Unit''s launch (2026.8.). Incheon data will be added as a comparison group.'
+  ? 경기도교육청은 2026년 7월 교육감 직속 교권보호단을 꾸리고, 교권보호전담관을 모집·배치해 8월부터 현장 지원을 시작했다. 9월 「경기도교육청 교권보호전담관 운영 조례」가 도의회를 통과해 10월 7일 시행됐다. 핵심은 업무를 한 부서로 합친 것이 아니라, 교육감 직속 조직에 총괄·조정 기능을 주고 전담관이 기존 기관과 전문인력을 사안별로 연결하게 했다는 점이다.
+  : In July 2026 the Gyeonggi Office of Education formed a Protection Unit under the superintendent, recruited and deployed protection officers, and began field support in August. In September the provincial council passed the Ordinance on Teacher-Rights Protection Officers, effective 7 October. The key is not merging work into one department, but giving an organization under the superintendent the power to oversee and coordinate, with officers linking existing agencies and experts case by case.
+  경기도교육청이 학교에 배포한 교육활동 보호 종합 안내서(235쪽). 침해 행위 이해, 예방과 단계별 대응, 지역교권보호위원회 구성·운영을 담고 있습니다.: Comprehensive guide to protecting teaching distributed to Gyeonggi schools (235 pages). Covers understanding infringement, prevention and step-by-step response, and how local committees are formed and run.
+  경상남도교육청이 '2025 교육활동보호 매뉴얼 및 관련 서식' 게시글에 올린 서식 모음 한글 파일. 다른 시도의 양식이라 참고용입니다.: Hangul file of forms posted by the Gyeongnam Office of Education with its '2025 protection manual and forms'. Another province's forms, for reference only.
+  ? 경찰청 자료를 인용한 보도(의원실 국감 자료·정보공개)에서 옮긴 값이라 7개 시도만 있습니다(신뢰도 C). 17개 시도가 다 모이지 않아 회귀분석에는 아직 쓰지 않습니다. 경찰청 시도별 소년범 검거 표는 정보공개청구로 받을 수 있습니다.
+  : Values come from press reports citing police data (lawmakers' audit material, information requests), so only 7 provinces are covered (reliability C). Not all 17 provinces are available, so they are not yet used in the regression. Police juvenile-arrest tables by province can be requested via an information request.
+  고문 변호사 온라인 법률자문. 교권침해 관련 자문은 3일 이내 회신 (교원에 대한 지원 제도 안내 기준).: Online legal advice from retained lawyers. Advice on infringement answered within 3 days (per the teacher support guide).
+  교권보호단과 전담관의 설치·업무·권한 한계, 연계절차, 업무매뉴얼을 정한 경기도 조례.: 'Gyeonggi ordinance setting up the Unit and officers: duties, limits of authority, linkage procedure and work manual.'
+  교권보호단은 기존 기관의 법적 권한을 대체하지 않고, 사안별로 연결·조정한다 (조례 제15조·제17조).: The Unit does not replace the legal powers of existing agencies; it links and coordinates them case by case (Ord. Art. 15, 17).
+  ? 교보위 건수는 실측 자료(config/measured.yaml, 17개 시·도교육청 제출 2024년 현황)에서 가져왔습니다. 교보위는 심의 건수, 교권보호단은 지원 접수 건수라 범위가 다릅니다. 같은 기간 위원회 심의 규모보다 많은 사안이 전담관에게 들어왔다는 정도로만 읽어 주세요.
+  : 'Committee counts come from measured data (config/measured.yaml, 2024 figures submitted by the 17 provincial offices). The committee counts reviews while the Unit counts support requests, so the scope differs. Read it only as: officers received more cases than committees reviewed over the same period.'
+  교보위 사안의 약 89%는 학생이 침해 주체입니다(2024 인천 보도). 학교폭력·청소년 비행이 많은 시도일수록 교권 침해 심의도 많은지 시도×연도 패널로 봅니다.: About 89% of committee cases have a student as infringer (2024 Incheon report). We use a province × year panel to see whether provinces with more school violence and delinquency also have more teacher-rights cases.
+  교원·변호사·상담가·경찰 출신을 전담관으로 모집해 업무에 필요한 전문성과 구조를 맞추려 했다.: Recruited former teachers, lawyers, counselors and police as officers to match expertise and structure to the work.
+  교원의 정당한 생활지도 범위와 방법 (교육부 고시). 생활지도와 아동학대 신고 판단의 기준이 됩니다.: Scope and methods of legitimate student guidance by teachers (MOE notice). The standard for judging guidance vs child abuse.
+  교육지원청 위치는 시청 부근 대략 위치입니다. 지역교권보호위원회를 교육지원청에 두는 부분은 교원지위법 원문 확인이 필요합니다.: District office locations are approximate, near city hall. Placing local committees in district offices needs checking against the Teachers' Status Act.
+  교육청 주도의 통합적 교권보호라는 전략을 실행하려고, 분산 구조를 교육감 직속 교권보호단과 사안별 전담관으로 재설계했다.: To carry out a strategy of office-led integrated protection, the scattered structure was redesigned into a Unit under the superintendent with case officers.
+  교육활동 침해행위의 정의, 교권보호위원회, 피해교원 보호조치, 침해학생·보호자 조치를 정한 법률.: Act defining infringement of teaching, protection committees, protection measures for teachers and measures for students and parents.
+  궁금한 건 하나예요. 드라마처럼 요원이 밀어붙이면 통할까, 아니면 전담관이 조정하는 쪽이 통할까? (H6): 'One question: does an agent pushing through like in the drama work, or does officer-led coordination? (H6)'
+  기관·제도는 있었지만, 한 사안 안에서 이 기능들을 연결·조정하는 장치가 없어 피해 교원이 직접 찾아다녀야 했다.: Agencies and programs existed, but nothing linked and coordinated these functions within a case, so the victim teacher had to go around in person.
+  ? 기관의 법적 권한을 옮긴 것이 아니라, 기존 전문기관을 사안별로 연결하는 조정 기능을 더한 구조입니다. 공식 조직도나 부서 통폐합을 뜻하지 않습니다. 총괄기구가 모든 사안을 직접 처리하면 병목이 생길 수 있어 중앙의 조정과 지역의 현장 대응이 나뉘어야 합니다.
+  : It adds a coordinating function that links existing specialist agencies case by case, not a transfer of legal powers. It is not an official org chart or a department merger. If the central body handled every case itself it would become a bottleneck, so central coordination and local field response have to be split.
+  기독일보·천지일보 2026.8.10 보도 ("학교와 교원 수 등을 고려해" 배치): Christian Daily · Cheonji Ilbo, 2026.8.10 (deployed "considering schools and teacher numbers")
+  기본값은 위원회 대기를 뺀 처리 기간입니다. '종결까지'를 고르면 위원회 개최 간격 차이가 위원회를 거치는 사안(지원 3개 이상)에만 얹혀 효과가 부풀려집니다.: Default is processing time excluding committee wait. Choosing 'Time to closure' adds the committee-interval difference only to cases that go to committee (3+ needs) and inflates the effect.
+  단순 회귀는 설명 변수가 하나라 VIF가 항상 1입니다. 여러 변수를 함께 넣어 서로의 영향을 통제한 계수와, 변수끼리 얼마나 겹치는지(VIF)를 봅니다.: A simple regression has one explanatory variable, so VIF is always 1. Here several variables go in together, giving coefficients that control for each other and how much they overlap (VIF).
+  단순 회귀라 VIF = 1 (다중공선성 없음). 변수를 여러 개 넣은 VIF는 아래 다중 회귀에 있습니다.: Simple regression, so VIF = 1 (no multicollinearity). VIF with several variables is in the multiple regression below.
+  드라마 「참교육」과 서이초 사건 이후 커진 사회적 요구 속에서, 경기도교육청은 왜 교권보호 업무를 교육감 직속·전담관 중심 체계로 재조직했으며, 이 체계는 어떤 조건에서 실제 교권 침해에 효과적으로 대응할 수 있는가?: Amid rising public demand after the drama "True Education" and the Seoi Elementary incident, why did the Gyeonggi Office of Education reorganize teacher-rights protection into a system under the superintendent centered on dedicated officers, and under what conditions can it respond effectively to real infringements?
+  드라마식 강제 개입(현장 제압, 직접 조사)은 현실 법체계에서 권한 초과로 막히고, 조정 중심 구조만 제도 안에서 작동한다.: Drama-style forced intervention (subduing the scene, investigating directly) is blocked as exceeding authority under real law; only a coordination-centered structure works within the system.
+  드라마의 흥행은 직접 원인으로 단정하지 않고, 교권 문제가 주목받는 환경을 보여 주는 보조 사례로 둡니다. 일반환경·과업환경 구분은 3장 개방체계이론에서 다시 봅니다.: We do not claim the drama's success as a direct cause; it is a side example showing an environment where teacher-rights issues get attention. The general vs task environment distinction returns in Ch. 3 (open systems theory).
+  링크는 국가법령정보센터와 경기교권보호지원센터 공식 페이지입니다. 서식·매뉴얼 파일은 `data/resources/`에 넣으면 내려받기 버튼이 생깁니다.: Links go to the official pages of the National Law Information Center and the Gyeonggi support center. Put form and manual files in `data/resources/` to get download buttons.
+  '막대는 평균, 오차 막대는 95% 신뢰구간입니다. 막대 위에 마우스를 올리면 사안 수(n)가 나옵니다. 사안이 몇 건 안 되는 유형(예: 장인, 지원 5개)은 오차가 커서 순위를 읽으면 안 됩니다.': Bars are means, error bars 95% confidence intervals. Hover a bar to see the number of cases (n). Types with only a few cases (e.g. craft, 5 needs) have large errors, so do not read their ranking.
+  모집 규모 300명과 실제 상시 활동 인력은 구분해야 한다. 대부분 비상근이라 본업과 병행하므로, 사안별 투입 가능성은 시뮬레이션의 '비상근 즉시 응답' 비율로 따로 본다.: The 300 recruited should be distinguished from staff actually active at any time. Most are part-time with other jobs, so availability per case is modeled separately by the simulation's 'part-time immediate response' rate.
+  목록은 `config/data_needs.yaml`에 있습니다. 자료를 받으면 `config/measured.yaml`과 구조 설정(`sim/structures/`)에 반영합니다.: The list is in `config/data_needs.yaml`. Data received goes into `config/measured.yaml` and the structure settings (`sim/structures/`).
+  분업은 전문화의 이점을 주지만 나눈 만큼 조정이 필요하다. 조정은 위계와 구조적 통합으로 이뤄진다.: Division of labor brings the benefits of specialization but needs as much coordination as it divides. Coordination comes from hierarchy and structural integration.
+  '비교: 사안 유형별 A와 B의 처리 기간(위원회 대기 제외) 차이, 사안별 짝 비교': 'Compare: difference in processing time (excl. committee wait) between A and B by case type, paired case by case'
+  사건 경위를 적어 학교에 신고하는 양식. 경기형 길라잡이 서식 1. 학교는 이를 바탕으로 교육활동 침해 사안 발생보고서(서식 6)를 교육지원청에 냅니다.: Form for reporting the incident to the school. Gyeonggi guide Form 1. Based on it, the school files an incident report (Form 6) with the district office.
+  사안이 몰리는 환경 변화(급증)에 사안 단위로 인력을 묶는 유기적 구조가 더 잘 버틴다.: An organic structure that binds staff per case copes better with environmental change that piles up cases (surges).
+  상호의존은 집합적·순차적·교호적으로 나뉜다. 교호적일수록 지속적 의사소통과 상호조정이 필요하다.: Interdependence is pooled, sequential or reciprocal. The more reciprocal, the more ongoing communication and mutual adjustment is needed.
+  새 구조는 위계(교육감이 단장)와 사안팀(상근 전담관이 주 담당)이라는 두 조정 장치를 둔다.: 'The new structure has two coordinating devices: hierarchy (the superintendent as head) and case teams (a full-time officer as lead).'
+  새 전략은 그에 맞는 구조를 요구한다. 기존 구조와 새 전략이 어긋나면 관리·조정 문제가 생긴다.: A new strategy requires a matching structure. If the old structure and new strategy clash, management and coordination problems arise.
+  서이초 사건 이후 인식 변화·드라마 흥행(일반환경)과 교사·교사노조의 요구(과업환경)라는 압력 속에서, 성장 지향적 환류에 대응해 교권보호단이 출범했다.: Under pressure from the shift in perception after the Seoi incident and the drama's success (general environment) and demands from teachers and unions (task environment), the Unit launched in response to growth-oriented feedback.
+  시도교육청 결산 공시(지방교육재정알리미)입니다. 교권 관련 사업명이 있으면 그 행을, 없으면 시도별 재정 규모를 시도×연도 패널 분석의 통제변수로 씁니다.: Provincial office settlement disclosures (local education finance portal). Rows with teacher-rights program names are used if present; otherwise provincial budget size is a control variable in the province × year panel.
+  ? 시도교육청 보도자료와 지역 언론 보도에서 옮긴 시도별 값입니다(교육부 발표에는 전국값만 있음). 빈 칸은 해당 연도 보도에서 값을 찾지 못한 경우이고, 전년 대비 증감만 보도된 값은 계산값입니다(출처 표의 비고). 2차 표본조사 값은 섞지 않았습니다. 전북 2023은 전국 1차에 불참하고 자체 조사한 값이라 비교에 주의하세요.
+  : Province values taken from provincial press releases and local press (the MOE release only has national figures). Blanks mean no value was found in that year's reports; values reported only as year-on-year change are calculated (see notes in the source table). Second-round sample survey values are not mixed in. Jeonbuk 2023 skipped the national first survey and ran its own, so compare with care.
+  ? 시도별 교보위 심의 건수가 연도별로 들어오면(정보공개청구 또는 교육부 발표) 같은 패널에서 시도 고정효과 회귀로 '같은 시도 안에서 학폭이 늘어난 해에 교권 침해도 늘었는가'를 볼 수 있습니다. 지금은 2024 한 시점만 있습니다.
+  : When committee counts by province arrive by year (information request or MOE release), a province fixed-effects regression on the same panel can ask 'within the same province, did teacher-rights cases rise in years when school violence rose?'. For now there is only 2024.
+  시도별 교원 수 자료가 아직 없어 교원 1천 명당 값은 계산하지 못했습니다. 아래 연결 상태를 확인해 주세요.: No teacher counts by province yet, so per-1,000-teacher values could not be computed. Check the connection status below.
+  아동학대 신고와 수사 절차. 교원 대상 아동학대 신고 사안에서 함께 봐야 하는 법률.: Child-abuse reporting and investigation procedure. The law to read alongside child-abuse reports against teachers.
+  안정적 환경엔 기계적 조직(명확한 분업·위계), 불확실한 환경엔 유기적 조직(유연한 협력)이 맞다.: Stable environments suit mechanistic organizations (clear division of labor, hierarchy); uncertain ones suit organic organizations (flexible cooperation).
+  연 1,054건 ÷ 365일 → 같은 45일이면 약 130건: 1,054 a year ÷ 365 days → about 130 in the same 45 days
+  오른쪽 칸은 각 관리 문제가 구조 변화 뒤 줄었는지 시뮬레이션으로 본 값입니다 (가상 데이터). 줄었다면 전략과 구조의 적합성(Strategic Fit)이 높아졌다고 읽습니다.: The right column shows, from the simulation, whether each management problem shrank after the structural change (simulated data). If it did, we read it as improved strategic fit.
+  '원자료 전처리: 경기도교육청 「행정구역별 학제별 학급·학생·교원」(2025.4.1., 공공데이터포털)을 교육지원청 25곳으로 집계해 합산했습니다. 보도에 교육지원청별 권역 대응표가 없어 권역별로는 나누지 않았습니다.': 'Preprocessing: Gyeonggi OE ''Classes, students and teachers by district and school level'' (2025.4.1., data.go.kr) aggregated to the 25 district offices and summed. Press reports give no mapping of district offices to areas, so it is not split by area.'
+  위 분석은 숫자를 규칙으로 읽은 것입니다. 아래 버튼은 Claude가 근거 자료를 인용해 두 구조의 차이를 풀어 씁니다.: The analysis above reads the numbers by rule. The button below has Claude explain the difference between two structures, citing the evidence.
+  의정부 호원초 학부모 민원 (경기, 2021 사망 / 2023 재조명, 사실 기반): Parent complaints at Hoewon Elementary, Uijeongbu (Gyeonggi, death 2021 / revisited 2023, fact-based)
+  '이론: 분화는 있으나 통합이 부족 (Lawrence & Lorsch), 분업은 있는데 조정자가 없음 (Gulick)': 'Theory: differentiation without integration (Lawrence & Lorsch); division of labor without a coordinator (Gulick)'
+  '이론: 안정적 전담 인력(상근) 조건 비교 [인천광역시교육청 구성현황, 연합뉴스 2026-07-09, 내외일보 2025-12-04]': 'Theory: comparing stable dedicated (resident) staffing [Incheon OE staffing table, Yonhap 2026-07-09, Naewoe Ilbo 2025-12-04]'
+  '이론: 위계(기계적) + 사안팀(유기적) 혼합 (Burns & Stalker), 공식화 이전 단계': 'Theory: mix of hierarchy (mechanistic) and case teams (organic) (Burns & Stalker), before formalization'
+  '이론: 위계에 의한 조정 + 사안 단위 팀에 의한 조정 (Gulick, Thompson), 공식화 (조례)': 'Theory: coordination by hierarchy + by case teams (Gulick, Thompson), formalization (ordinance)'
+  재정 규모 변수는 ⑤ 시도교육청 재정 탭이 지방교육재정알리미 자료를 받아 둔 경우에만 나타납니다.: The budget variable appears only when the ⑤ Provincial education budgets tab has fetched data from the finance portal.
+  저장소에 있는 공공 원자료만으로 계산합니다. 가정값이나 합성 데이터는 쓰지 않습니다. 자료가 아직 없는 분석은 자리만 두고, 파일이 들어오면 자동으로 채워집니다.: Computed only from public raw data in the repository. No assumptions or synthetic data. Analyses without data yet keep a placeholder and fill in automatically when a file arrives.
+  전담관은 지원·연계·조정 역할을 하며, 조사·수사권이나 심의·의결권을 대신하지 않는다 (조례 제15조).: Officers support, link and coordinate; they do not replace powers to investigate or rule (Ord. Art. 15).
+  ? 점 하나가 사안 하나입니다 (구조별로 옆으로 조금 비켜 찍음). ○는 해결 절차가 명확한 사안, ×는 불명확한 사안. 기울기가 가파른 구조일수록 사안이 얽힐 때 크게 늦어집니다. 두 구조의 기울기 차이가 H2의 핵심입니다.
+  : One point is one case (structures slightly offset sideways). ○ = clear procedure, × = unclear. The steeper a structure's slope, the more it slows as needs pile up. The slope difference between two structures is the core of H2.
+  조례의 연계절차(제17조)와 업무매뉴얼(제25조)이 있으면 같은 인력으로도 업무 중복과 창구 착오가 줄어든다.: With the ordinance's linkage procedure (Art. 17) and work manual (Art. 25), the same staff produce less duplication and misrouting.
+  조직 개편이 이론적으로 적절한 방향이라는 것과 실제 운영 효과가 높다는 것은 구분해야 한다. 출범 초기라 운영성과 자료로 추가 확인이 필요하다.: A reorganization being theoretically sound is different from it working well in practice. It is early days, so operating data is needed.
+  조직은 환경과 상호작용하는 열린 체계다. 투입–전환–산출–환류를 거치며, 환경이 바뀌면 구조도 바뀐다.: An organization is an open system interacting with its environment. It goes through input–transformation–output–feedback, and when the environment changes, so does the structure.
+  조직을 새로 만드는 것만으로 적합성이 생기지 않는다. 역할 구분·전문인력·협력체계가 함께 필요하다.: Building a new organization does not create fit on its own. Role separation, expert staff and cooperation are needed too.
+  주황 테두리 조항(제6·17·25조)은 시뮬레이션 사이드바에서 켜고 끌 수 있는 조건입니다. 4장 결론의 실효성 조건과 이어집니다.: Articles with an orange border (Art. 6, 17, 25) are conditions you can toggle in the Simulation sidebar. They tie into the conditions for effectiveness in the Ch. 4 conclusion.
+  지방교육재정알리미 인증키가 없습니다. Streamlit Secrets에 `EDUFIN_KEY`를 넣으면 이 칸이 채워집니다.: No key for the local education finance portal. Put `EDUFIN_KEY` in Streamlit Secrets to fill this in.
+  지역교권보호위원회 출석통지서(서식 11)에 붙는 서면 의견서. 위원회에 출석하지 않고 의견을 글로 낼 때 씁니다. 침해 관련자(학생·보호자) 의견서는 서식 3.: Written statement attached to the committee's notice to appear (Form 11). Used to submit views in writing instead of attending. Statements from the parties (student, parent) use Form 3.
+  참고인 3명 진술서 받음 (서식 4): Statements from 3 witnesses (Form 4)
+  처리시간·확률 대부분은 가정값이므로 결과는 이론의 논리를 보여주는 사고실험으로 다뤄 주세요.: Most processing times and probabilities are assumptions, so treat the results as a thought experiment showing the logic of the theories.
+  처리시간과 확률 대부분은 가정값이다. 결과는 이론의 논리를 보여주는 사고실험이며, 절대 수치보다 구조 간 차이의 방향으로 읽는다.: Most processing times and probabilities are assumptions. The results are a thought experiment showing the logic of the theories; read the direction of differences between structures rather than absolute values.
+  천지일보 2026.8.10 보도 (교원 110명, 경기도민 30명, 전문가 160명): Cheonji Ilbo, 2026.8.10 (110 teachers, 30 residents, 160 experts)
+  천지일보·기독일보·경인일보 2026.8.10 보도 · 경쟁률 약 36 대 1 (1,823 ÷ 50 = 36.5): Cheonji Ilbo · Christian Daily · Kyeongin Ilbo, 2026.8.10 · about 36 to 1 (1,823 ÷ 50 = 36.5)
+  '최대 VIF 1.2: 5 미만이라 변수끼리 겹침은 크지 않습니다.': 'Max VIF 1.2: under 5, so the variables do not overlap much.'
+  ? '출처: 2024.3.28~6.30은 교육부 제출 자료(정성국 의원실·한국교총 발표), 2024년 전체와 인천 주체는 17개 시·도교육청 제출 자료(백승아 의원실 발표)를 보도한 기사. 원자료가 공개되지 않아 신뢰도 C입니다. 건수만으로는 시도 규모 차이를 반영하지 못하므로 교원 1천 명당 값과 함께 보세요.'
+  : 'Source: 2024.3.28–6.30 from MOE-submitted data (released by Rep. Jeong Seong-guk''s office and KFTA); full-year 2024 and Incheon infringers from data submitted by the 17 provincial offices (released by Rep. Baek Seung-a''s office), as reported in the press. Raw data is not public, so reliability C. Counts alone do not reflect province size; read them with the per-1,000-teacher values.'
+  치료비 선지급(1인 200만 원 한도), SOS 경기교육법률지원단, 에듀-키퍼 법률 지원, 교원보호공제사업 안내.: Advance payment of treatment costs (up to KRW 2 million per person), SOS Gyeonggi education legal support group, Edu-Keeper legal support, teacher protection mutual aid.
+  침해 사실을 안 학교장이 가해자와 피해교원을 즉시 분리하는 절차, 예외 사유, 기간(최대 7일 권장).: Procedure for a principal who learns of an infringement to separate the infringer and the victim teacher immediately, exceptions and duration (up to 7 days recommended).
+  키는 `.env` 또는 Streamlit Secrets에 넣습니다. 키 값은 화면에 나오지 않습니다.: Keys go in `.env` or Streamlit Secrets. Key values are never shown on screen.
+  통합 장치(주 담당 전담관)가 생기면 교사가 직접 찾아가는 기관 수와 같은 내용 반복 진술이 줄어든다.: With an integrating device (a lead officer), the number of agencies teachers visit and repeated statements both drop.
+  평균만 보면 긴 꼬리(몇몇 오래 걸린 사안)에 끌려갈 수 있습니다. 상자 가운데 선은 중앙값, 상자는 사안의 가운데 50%입니다.: Means can be pulled by a long tail (a few slow cases). The line in the box is the median; the box holds the middle 50% of cases.
+  ? 학교알리미 '학교폭력 심의 결과' 공시(전국 초·중·고 약 1만 2천 곳)를 시도별로 더했습니다. 4월 공시는 전 학년도 실적이라 공시연도에서 1을 뺀 학년도로 표시합니다. 공시 원자료는 학교알리미 화면에만 있어 공개 집계(school-violence-map)에서 받았습니다.
+  : School Info 'school-violence committee results' disclosures (about 12,000 schools nationwide) summed by province. April disclosures cover the previous school year, so they are shown as disclosure year minus 1. Raw disclosures exist only on School Info screens, so they come from a public aggregation (school-violence-map).
+  학교알리미 Open API에는 학교폭력 심의 결과 항목이 없어, 이 키는 연도별 학생 수(분모)에만 씁니다.: The School Info Open API has no school-violence results, so this key is used only for student counts by year (the denominator).
+  학부모의 수업 중 교사 폭행 (인천, 2021 / 2023.11 1심, 사실 기반): Parent assaults a teacher during class (Incheon, 2021 / first ruling 2023.11, fact-based)
+  학생 간 다툼을 중재한 교사가 학부모로부터 악성 민원과 소송을 당함. 교육감이 1호 사안으로 지정하고 학부모를 형사 고발. [경인일보 8.10, 연합뉴스]: A teacher who mediated a fight between students faces abusive complaints and a lawsuit from a parent. The superintendent designates it Case No. 1 and files a criminal complaint against the parent. [Kyeongin Ilbo 8.10, Yonhap]
+  '학생 수: KESS 시도별 학생수 (초+중+고, 4.1. 기준). 해당 연도 초·중·고 학생 수(4.1. 기준)로 나눴습니다.': 'Students: KESS students by province (elementary + middle + high, as of 4.1.). Divided by that year''s K-12 student count (as of 4.1.).'
+  학생·가정에 대한 상담·복지 연계가 부족하면 교사–학부모 대립이 심해질 수 있다 (허프포스트코리아). 시뮬레이터는 이 부분을 다루지 않는다.: Without counseling and welfare links for students and families, teacher–parent conflict can deepen (HuffPost Korea). The simulator does not cover this.
+  학폭 심의 / 학생 1천 명이(가) 높은 시도일수록 교권 침해 심의도 많은가: Do provinces with higher school-violence cases per 1,000 students also have more teacher-rights cases?
+  행동마다 법령·조례 근거로 허용·조건부 허용·차단을 판정합니다. 드라마식 '물리적 제지'와 '직접 사실조사'가 권한 초과로 막히는지 확인합니다.: Each action is judged allowed, conditionally allowed or blocked on the basis of laws and ordinances. Checks whether drama-style 'physical restraint' and 'direct fact-finding' are blocked as exceeding authority.
+  ? '- **위원회 대기가 효과를 부풀린다 (고침).** 위원회는 심각도 2 이상이면서 단순 상담·민·형사 소송이 아닌 사안만 엽니다. 그래서 지원 1~2개 사안은 위원회로 가지 않고, 3개 이상 사안만 위원회 개최 간격(A 60일, B 30일)만큼 기다립니다. ''종결까지''로 유형을 비교하면 교호적 사안의 큰 격차 대부분이 상호의존이 아니라 위원회 간격 차이입니다. 그래서 기본 지표를 **위원회 대기를 뺀 처리 기간**으로 바꾸고, Home의 H2 판정도 같은 지표로 바꿨습니다.
+
+    - **분석가능성이 결과에 영향이 없었다 (고침).** 예전에는 분석가능성이 무작위로 붙는 이름표일 뿐이라 공학적과 비일상적의 차이가 전부 지원 개수에서 나왔습니다. 이제 해결 절차가 불명확한 사안은 전문가 처리 시간이 1.5배이고, 분산 구조에서는 기관을 옮길 때 40% 확률로 교사가 앞 기관에 되돌아가며, 통합 구조에서는 사례 회의(2시간) 한 번으로 흡수합니다 (`sim/engine.py`의 가정값).
+
+    - **Perrow의 효과는 가정에서 나온다.** 위 메커니즘은 Perrow의 주장을 모델에 넣은 것이라 결과가 그 주장을 ''증명''하지는 않습니다. 보여 주는 것은 ''이 가정이 맞다면 효과가 이만큼''입니다.
+
+    - **Thompson 유형과 Perrow 과업다양성은 같은 변수다.** 둘 다 필요한 지원 개수(1·2·3개 이상)로 정해집니다. 그래서 ''지원 개수'' 축과 산점도가 가장 정직한 보기입니다.
+
+    - **유형과 지원 개수는 팀 가정이다.** 사안 유형별로 필요한 지원은 팀 자료를 바탕으로 정했고, 약 15%는 다른 유형과 겹친 복합 사안이 됩니다. 실측 비율은 사안 유형 비율만 맞췄습니다.
+
+    - **표본이 작은 칸이 있다.** 기본 설정(60일, 하루 3건)에서 장인 유형과 지원 5개 사안은 몇 건뿐입니다. 신뢰구간이 넓은 칸은 방향만 보세요.
+
+    - **같은 시드 한 번의 결과다.** 사이드바의 난수 시드를 바꿔도 방향이 유지되는지 확인하면 더 튼튼합니다.'
+  : '- **Committee wait inflates the effect (fixed).** The committee only opens for cases of severity 2+ that are not simple counseling or civil/criminal suits. So cases with 1–2 needs never go to committee, and only cases with 3+ needs wait out the committee interval (A 60 days, B 30 days). Comparing types by ''time to closure'', most of the big gap for reciprocal cases is the committee interval, not interdependence. So the default metric is now **processing time excluding committee wait**, and the H2 verdict on Home uses the same metric.
+
+    - **Analyzability had no effect (fixed).** Analyzability used to be a random label, so the whole engineering vs non-routine difference came from the number of needs. Now cases with unclear procedures take 1.5× expert time; in the distributed structure the teacher goes back to the previous agency with 40% probability on each transfer, while the integrated structure absorbs it with one case meeting (2 hours) (assumptions in `sim/engine.py`).
+
+    - **Perrow''s effect comes from assumptions.** The mechanism above builds Perrow''s claim into the model, so the result does not ''prove'' it. It shows ''if this assumption holds, the effect is this large''.
+
+    - **Thompson type and Perrow task variety are the same variable.** Both are set by the number of needs (1, 2, 3+). So the ''support needs'' axis and the scatter plot are the most honest views.
+
+    - **Types and need counts are team assumptions.** Needs per case type come from team material, and about 15% become combined cases overlapping another type. Only the case-type shares are fitted to measurements.
+
+    - **Some cells are small.** At the defaults (60 days, 3 cases/day) there are only a few craft-type and 5-need cases. Read only the direction where confidence intervals are wide.
+
+    - **This is one run with one seed.** Check that the direction holds when you change the random seed in the sidebar.'
+  170건 ÷ 45일 (8.24 현장 투입 ~ 2026.10.8): 170 cases ÷ 45 days (field start 8.24 ~ 2026.10.8)
+  ? 교원 대상 신고는 종결 148건 중 불기소·수사개시 전 종결이 약 76%로, 전체 아동학대 사건의 불기소 비율(약 17%)보다 훨씬 높습니다. 다만 단위(사건 대 인원)와 기간이 다르고 교원 대상 자료는 7개월치라, 방향을 보는 참고값입니다. 보건복지부 자료는 전체 아동 대상이며 교원 대상 신고만 따로 뽑은 통계가 아닙니다.
+  : Of 148 closed reports against teachers, about 76% ended without indictment or before investigation, far higher than the non-indictment share for all child-abuse cases (about 17%). But units (cases vs people) and periods differ and the teacher data covers only 7 months, so treat it as a directional reference. The MOHW data covers all children, not reports against teachers specifically.
+  ? '보는 것: 분업과 조정(Gulick·Thompson). 같은 사안이 구조에 따라 누구를 거치고, 교사가 몇 번 다시 진술하는지. 시나리오 사안 1건을 사이드바 설정(기간·하루 사안 수·시드·위원회 정원·사안 생성)의 평소 업무량 속에 넣습니다.'
+  : 'What it shows: division of labor and coordination (Gulick · Thompson). Who the same case passes through in each structure, and how many times the teacher restates it. One scenario case is injected into the normal workload set in the sidebar (period, cases per day, seed, committee capacity, case generation).'
+  '실측: 8.24 실무 투입 후 10.8까지 140건 이상 ≈ 하루 3건 [아시아뉴스통신]': 'Measured: 140+ cases from field start 8.24 to 10.8 ≈ 3 cases/day [Asia News Agency]'
+  안전신문·신아일보 2026.10.22 보도 (경기도교육청 '교권보호 60일' 발표): Anjeon Sinmun · Shina Ilbo, 2026.10.22 (Gyeonggi OE's 'Teacher protection, 60 days' release)
+  '접수 건수는 초기 업무량·이용 현황 지표이며 지원 효과 자체를 뜻하지 않는다. 10.8 당일 보도(아시아뉴스통신)는 ''140건 이상''이라 적었으나, 교육청이 10.22 발표한 10.8 기준 확정치는 170건이다. 출처:': 'Intake counts measure early workload and use, not the effect of support. A report on 10.8 (Asia News Agency) said ''140+'', but the confirmed figure as of 10.8 released by the office on 10.22 is 170. Source:'
+  '조례를 통한 공식화: 「경기도교육청 교권보호전담관 운영 조례」 (2026.10.7 시행)': 'Formalized by ordinance: Gyeonggi OE Ordinance on Teacher-Rights Protection Officers (effective 2026.10.7)'
+  지원 사안 140건 이상 접수 (아시아뉴스통신 10.8): 140+ support cases received (Asia News Agency, 10.8)
+  초기 접수 사안 170건 (2026.10.8 기준): 170 cases received early on (as of 2026.10.8)
+  ? '한계: 원자료가 학년도(3월~이듬해 2월) 단위라 2023년 9월 전후를 나눌 수 없습니다. 2023학년도의 ''교육활동 방해''(1,147건, 22.7%)는 2023.9. 고시로 새로 생긴 유형이라, 늘어난 건수의 상당 부분이 새 유형으로 잡힌 사안입니다. 월별 자료는 교육부 정보공개청구로 받을 수 있습니다.'
+  : 'Limits: raw data is by school year (March to February), so before/after September 2023 cannot be split. ''Obstructing teaching'' in SY2023 (1,147 cases, 22.7%) is a new type created by the 2023.9. notice, so much of the increase is cases counted under the new type. Monthly data can be requested from the MOE.'
+  사안당 평균 지표: Mean metrics per case
+  📊 구조 비교 (수백 건): 📊 Compare structures (hundreds of cases)
+  🧭 사안 추적 (1건): 🧭 Trace one case
+  '실측 분석: 교권보호위원회 심의 건수 추세 보기': 'Measured analysis: see the trend in protection committee cases'
+  구조: Structure
+  지표: Metric
