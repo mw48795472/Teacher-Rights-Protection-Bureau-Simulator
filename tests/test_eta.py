@@ -3,8 +3,8 @@ from agents import eta
 
 def test_estimate_default_then_measured():
     eta.reset()
-    e = eta.estimate(22)
-    assert not e["measured"] and e["calls"] == 31 and e["seconds"] == 31 * eta.DEFAULT_CALL_SEC
+    e = eta.estimate(20)
+    assert not e["measured"] and e["calls"] == 29 and e["seconds"] == 29 * eta.DEFAULT_CALL_SEC
     eta.record(22, 0.0, 0)          # 캐시·오프라인 실행은 기록하지 않는다
     assert not eta.estimate(22)["measured"]
     eta.record(20, 100.0, 28)

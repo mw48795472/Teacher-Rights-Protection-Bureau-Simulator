@@ -43,7 +43,7 @@ def test_llm_mode_block_reroutes_to_alternative_actor(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     calls = []
 
-    def fake(system, user, schema, effort="medium", max_tokens=8000, context=""):
+    def fake(system, user, schema, effort="medium", max_tokens=8000, context="", model=None):
         calls.append(schema.__name__)
         if schema is Verdict:
             if "상근 전담관" in user.split("## 심사할 행동")[1][:40]:
@@ -96,3 +96,58 @@ def test_call_structured_caches_fixed_prefix(monkeypatch):
     assert last == {"type": "text", "text": "진행"}
     s = llm.stats_summary()
     assert s["호출 수"] == 1 and s["캐시 적중률"] == 0.9
+
+
+def test_minor_roles_use_haiku_without_fallback(monkeypatch):
+    """조연은 Haiku(서버 fallback 없이), 주연·심사는 기본 모델(fallback 포함)로 부른다."""
+    from types import SimpleNamespace
+    from agents import llm
+    from agents.actors import ActorAgent
+    from agents.roles import STRUCTURES
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    monkeypatch.delenv("ANTHROPIC_MODEL", raising=False)
+    monkeypatch.delenv("ANTHROPIC_MINOR_MODEL", raising=False)
+    s = STRUCTURES["integrated"]
+    assert ActorAgent("상근 전담관", s).model == "claude-sonnet-5-5"
+    assert ActorAgent("학부모", s).model == "claude-sonnet-5-5"
+    assert ActorAgent("학교장", s).model == "claude-haiku-5-5"
+    seen = []
+
+    def parse(**kw):
+        seen.append(kw)
+        return SimpleNamespace(stop_reason="end_turn", parsed_output="ok", usage=None)
+
+    monkeypatch.setattr(llm, "_client", SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(parse=parse))))
+    llm.call_structured("s", "u", Verdict, model="claude-haiku-5-5")
+    llm.call_structured("s", "u", Verdict)
+    assert seen[0]["model"] == "claude-haiku-5-5" and "fallbacks" not in seen[0] and "betas" not in seen[0]
+    assert seen[1]["model"] == "claude-sonnet-5-5" and seen[1]["fallbacks"] == "default"
+
+
+def test_waiting_role_not_reasked_without_news(monkeypatch):
+    """'지켜본다'로 대기한 역할은 구체적인 요청이 오거나 행동이 3개 더 쌓이기 전에는 다시 부르지 않는다."""
+    from agents import runner
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    asked = []
+
+    def fake(system, user, schema, effort="medium", max_tokens=8000, context="", model=None):
+        if schema is Verdict:
+            return Verdict(decision="허용", category="적법", cited_ids=[], reason="ok", condition="",
+                           alternative_intent="", alternative_actor="", triggers=[])
+        role = system.split("'")[1]
+        asked.append((role, user.count("\n") if "(아직 없음)" not in user else 0))
+        if role == "학교장":   # 알림만 받고 매번 지켜보기만 하는 조연
+            return Action(intent="기타", description="지켜본다", target="", notify=[], rationale="")
+        return Action(intent="지원요청", description="도움 요청", target="", notify=["학교장"], rationale="")
+
+    monkeypatch.setattr(compliance, "call_structured", fake)
+    monkeypatch.setattr(actors, "call_structured", fake)
+    run = runner.run_agents(SPEC, "integrated", _r(), 12)
+    principal = [n for n, (r, _) in enumerate(asked) if r == "학교장"]
+    acted = [i for i, (r, _) in enumerate(asked) if r != "학교장"]
+    # 학교장은 매 행동마다 알림을 받지만, 대기한 뒤에는 행동이 3개 쌓일 때마다만 다시 묻는다
+    for a, b in zip(principal, principal[1:]):
+        assert sum(a < i < b for i in acted) >= runner.WAIT_REASK_AFTER
+    assert run.skipped_waits > 0

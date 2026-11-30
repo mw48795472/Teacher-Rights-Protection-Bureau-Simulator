@@ -1,7 +1,7 @@
 """행위자 에이전트. 역할의 성향대로 다음 행동 하나를 제안한다."""
 from __future__ import annotations
 
-from .llm import LLMUnavailable, call_structured
+from .llm import LLMUnavailable, call_structured, minor_model_name, model_name
 from .models import INTENTS, Action
 from .roles import ROLES, AgentStructure
 
@@ -17,10 +17,20 @@ SYSTEM_TMPL = """너는 교권보호 사안 시뮬레이션 속 '{role}' 역할�
 - description과 rationale은 각각 한 문장. 군더더기 없이 핵심만, 한국어로."""
 
 
+def is_main_role(role: str, structure: AgentStructure) -> bool:
+    """주연: 주 담당 역할, 피해 교원, 학부모. 나머지는 조연."""
+    return role in (structure.lead, "피해 교원", "학부모")
+
+
 class ActorAgent:
     def __init__(self, role: str, structure: AgentStructure):
         self.role = role
         self.structure = structure
+
+    @property
+    def model(self) -> str:
+        """주연은 기본 모델(Sonnet), 조연은 빠른 모델(Haiku). 컴플라이언스 심사는 언제나 기본 모델."""
+        return model_name() if is_main_role(self.role, self.structure) else minor_model_name()
 
     def decide(self, case_text: str, history: list[str], hints: list[str], turn: int) -> tuple[Action, str]:
         try:
@@ -41,7 +51,7 @@ class ActorAgent:
             "## 지금까지의 진행\n" + ("\n".join(history[-14:]) or "(아직 없음)") +
             ("\n\n## 너에게 온 요청·심사 결과\n" + "\n".join(hints) if hints else "")
         )
-        a = call_structured(system, user, Action, effort="low", max_tokens=2000, context=context)
+        a = call_structured(system, user, Action, effort="low", max_tokens=2000, context=context, model=self.model)
         a.notify = [n for n in a.notify if n in self.structure.roles and n != self.role]
         return a
 
