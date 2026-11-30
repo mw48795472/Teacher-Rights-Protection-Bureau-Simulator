@@ -1,9 +1,9 @@
 # 화면 테마: 발표(빔프로젝터)와 오래 보는 화면 모두 눈이 덜 피로하게.
-# 글자를 키우고(18px), 순백 대신 따뜻한 미색 배경, 진한 남색 글자, 차분한 파랑 강조색을 쓴다.
+# 글자를 키우고(20px), 순백 대신 따뜻한 미색 배경, 진한 남색 글자, 차분한 파랑 강조색을 쓴다.
 # 세부 여백·캡션·차트 글자 크기는 app/theme.py 에서 모든 페이지에 함께 적용한다.
 [theme]
 base = "light"
-baseFontSize = 18
+baseFontSize = 20
 primaryColor = "#1f63a8"
 backgroundColor = "#fbfaf7"
 secondaryBackgroundColor = "#f1efe9"
