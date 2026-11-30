@@ -179,34 +179,34 @@ def _face_svg(actor: str, uid: str, size: int = 76) -> str:
 
 def _webtoon(sc: Script) -> str:
     css = """
-.wt{font-family:'Jua',sans-serif;background:#fff;max-width:680px;margin:0 auto;padding:30px 0 10px;color:#222}
-.wt .ttl{font-family:'Do Hyeon',sans-serif;font-size:32px;font-weight:400;margin:0 22px;text-align:center;line-height:1.25}
-.wt .log{font-family:'Gowun Dodum',sans-serif;font-size:16px;text-align:center;color:#5f5f5f;margin:8px 30px 10px}
-.wt .ch{font-family:'Do Hyeon';font-size:22px;color:#444;text-align:center;margin:46px 0 22px;letter-spacing:.06em}
+.wt{font-family:'Jua',sans-serif;background:#fff;max-width:740px;margin:0 auto;padding:30px 0 10px;color:#222}
+.wt .ttl{font-family:'Do Hyeon',sans-serif;font-size:35px;font-weight:400;margin:0 22px;text-align:center;line-height:1.25}
+.wt .log{font-family:'Gowun Dodum',sans-serif;font-size:17.5px;text-align:center;color:#5f5f5f;margin:8px 30px 10px}
+.wt .ch{font-family:'Do Hyeon';font-size:24px;color:#444;text-align:center;margin:46px 0 22px;letter-spacing:.06em}
 .wt .ch:before,.wt .ch:after{content:'';display:inline-block;width:34px;height:2px;background:#ccc;vertical-align:middle;margin:0 12px}
 .wt .cut{position:relative;margin:0 14px 34px;border:2px solid #2b2b2b;border-radius:3px;padding:16px 16px 20px;
  background:linear-gradient(180deg,var(--sky) 0,#fff 78%);overflow:hidden}
 .wt .cut.blk{background:repeating-linear-gradient(135deg,#f6f6f6 0 10px,#fff 10px 20px)}
-.wt .box{font-family:'Gowun Dodum',sans-serif;font-size:16px;line-height:1.6;background:#fffdf3;border:1.5px solid #2b2b2b;
+.wt .box{font-family:'Gowun Dodum',sans-serif;font-size:17.5px;line-height:1.6;background:#fffdf3;border:1.5px solid #2b2b2b;
  padding:6px 10px;display:inline-block;max-width:70%;box-shadow:2px 2px 0 rgba(0,0,0,.12)}
-.wt .box small{display:block;color:#6f6f6f;font-size:13.5px;margin-bottom:1px}
+.wt .box small{display:block;color:#6f6f6f;font-size:15px;margin-bottom:1px}
 .wt .who{display:flex;align-items:flex-end;gap:14px;margin-top:18px}
 .wt .who.r{flex-direction:row-reverse}
-.wt .face{flex:none;text-align:center;font-family:'Gowun Dodum';font-size:14px;color:#444}
+.wt .face{flex:none;text-align:center;font-family:'Gowun Dodum';font-size:15.5px;color:#444}
 .wt .fi{width:76px;height:76px;margin:0 auto;background-size:contain}
-.wt .bal{position:relative;background:#fff;border:2px solid #2b2b2b;border-radius:28px;padding:13px 20px;font-size:19.5px;line-height:1.55;
+.wt .bal{position:relative;background:#fff;border:2px solid #2b2b2b;border-radius:28px;padding:13px 20px;font-size:21.5px;line-height:1.55;
  margin-bottom:34px;max-width:72%}
 .wt .bal:after{content:'';position:absolute;bottom:-11px;left:26px;width:18px;height:18px;background:#fff;border-right:2px solid #2b2b2b;
  border-bottom:2px solid #2b2b2b;transform:skewX(-35deg) rotate(30deg)}
 .wt .r .bal:after{left:auto;right:26px;transform:skewX(35deg) rotate(60deg)}
-.wt .bal.loud{font-size:22px;border-width:2.5px;border-radius:10px;box-shadow:0 0 0 4px #fff,0 0 0 6px #2b2b2b}
+.wt .bal.loud{font-size:24px;border-width:2.5px;border-radius:10px;box-shadow:0 0 0 4px #fff,0 0 0 6px #2b2b2b}
 .wt .bal.radio{border-style:dashed}.wt .bal.radio:after{display:none}
 .wt .blk .bal{color:#555}
-.wt .sfx{position:absolute;top:12px;right:14px;font-family:'Gaegu',cursive;font-weight:700;font-size:26px;transform:rotate(7deg);
+.wt .sfx{position:absolute;top:12px;right:14px;font-family:'Gaegu',cursive;font-weight:700;font-size:28.5px;transform:rotate(7deg);
  -webkit-text-stroke:.6px currentColor;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff}
-.wt .note{font-family:'Gowun Dodum',sans-serif;font-size:14.5px;line-height:1.6;margin-top:12px;padding-top:6px;border-top:1px dashed #ccc}
-.wt .end{background:#222;color:#f3f3f3;padding:20px 22px;font-family:'Gowun Dodum';font-size:16.5px;line-height:1.8;margin:10px 14px 0;border-radius:3px}
-.wt .end b{font-family:'Do Hyeon';font-weight:400;font-size:20px;display:block;margin-bottom:4px}
+.wt .note{font-family:'Gowun Dodum',sans-serif;font-size:16px;line-height:1.6;margin-top:12px;padding-top:6px;border-top:1px dashed #ccc}
+.wt .end{background:#222;color:#f3f3f3;padding:20px 22px;font-family:'Gowun Dodum';font-size:18px;line-height:1.8;margin:10px 14px 0;border-radius:3px}
+.wt .end b{font-family:'Do Hyeon';font-weight:400;font-size:22px;display:block;margin-bottom:4px}
 """
     sfx = SFX.get(sc.lang, SFX["ko"])
     out = [f'<div class="wt"><div class="ttl">{escape(sc.title)}</div><div class="log">{escape(sc.logline)}</div>']

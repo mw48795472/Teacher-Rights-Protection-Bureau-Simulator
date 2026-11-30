@@ -13,7 +13,7 @@ llm_badge()
 
 CSS = """
 <style>
-.block-container {max-width: 1240px;}
+.block-container {max-width: 1360px;}
 .h-wrap, .h-wrap * {word-break: keep-all;}
 .h-hero {padding: 28px 30px; border-radius: 16px; margin: 4px 0 28px;
          background: linear-gradient(135deg, rgba(42,111,219,.10), rgba(42,111,219,.02));
@@ -28,8 +28,8 @@ CSS = """
 .h-sec .n {font-size: .86rem; font-weight: 700; color: #2a6fdb;}
 .h-sec .t {font-size: 1.2rem; font-weight: 700;}
 .h-sec .s {font-size: .86rem; opacity: .82; margin-left: auto;}
-.h-grid {display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));}
-.h-grid.sm {grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));}
+.h-grid {display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));}
+.h-grid.sm {grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));}
 .h-card {border: 1px solid rgba(128,128,128,.22); border-radius: 12px; padding: 16px 18px;
          background: rgba(128,128,128,.03); display: flex; flex-direction: column;}
 .h-card .badge {align-self: flex-start; font-size: .86rem; font-weight: 700; padding: 2px 9px;
@@ -54,7 +54,7 @@ a.h-link .go {margin-top: auto; padding-top: .6rem; font-size: .86rem; font-weig
               border-left: 4px solid #2a6fdb; font-size: .98rem; line-height: 1.6;}
 @media (prefers-color-scheme: dark) {.h-hero .ans {background: rgba(0,0,0,.2);}}
 .h-hero .ans b {color: #2a6fdb;}
-.h-grid.wide {grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));}
+.h-grid.wide {grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));}
 .h-concept h3 {font-size: 1.15rem; margin: 0 0 .15rem; padding: 0;}
 .h-concept .asks {font-size: .88rem; opacity: .82; margin-bottom: .7rem;}
 .h-th {padding: 10px 0; border-top: 1px dashed rgba(128,128,128,.25);}

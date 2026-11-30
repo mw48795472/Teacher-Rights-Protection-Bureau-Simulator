@@ -52,7 +52,7 @@ CSS = """
 .r-key {margin: 14px 0 4px; padding: 12px 16px; border-radius: 10px; border-left: 4px solid #2a9d8f;
         background: rgba(42,157,143,.08); font-size: .95rem; line-height: 1.6;}
 .r-key b {color: #2a9d8f;}
-.r-flow {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); counter-reset: f;}
+.r-flow {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); counter-reset: f;}
 .r-flow .st:before {counter-increment: f; content: counter(f); float: right; font-size: .86rem; font-weight: 700; opacity: .4;}
 .r-flow .st { border: 1px solid rgba(128,128,128,.22); border-top: 4px solid var(--c);
              border-radius: 10px; padding: 10px 12px; background: rgba(128,128,128,.03);}
@@ -70,11 +70,11 @@ CSS = """
 .r-box.top {text-align: center; border-color: rgba(31,99,168,.45); background: rgba(31,99,168,.07);}
 .r-box.mid {text-align: center; border-color: rgba(42,157,143,.5); background: rgba(42,157,143,.08);}
 .r-box .s {font-size: .86rem; opacity: .82;}
-.r-row {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));}
+.r-row {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));}
 .r-row.two {grid-template-columns: 1fr 1fr;}
 .r-down {text-align: center; opacity: .5; font-weight: 700; margin: 4px 0; font-size: .9rem;}
 .r-warn {color: #c0392b; font-weight: 700; font-size: .88rem; text-align: center; margin-top: 8px;}
-.r-steps {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));}
+.r-steps {display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));}
 .r-steps .sp { border: 1px solid rgba(128,128,128,.25); border-radius: 12px; padding: 10px 12px;
               display: flex; flex-direction: column; gap: 4px; background: rgba(128,128,128,.03);}
 .r-steps .sp.hl {border-color: rgba(42,157,143,.6); background: rgba(42,157,143,.07);}
@@ -86,7 +86,7 @@ CSS = """
 .r-steps .mt div {margin-top: 3px;} .r-steps .mt div b {display: block;}
 .r-steps .mt b {font-variant-numeric: tabular-nums;}
 .r-steps .ar {align-self: center; opacity: .45; font-weight: 700;}
-.r-ord {display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));}
+.r-ord {display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));}
 .r-ord .g h5 {margin: 0 0 .4rem; padding: 0; font-size: .86rem; opacity: .82;}
 .r-ord .a {border: 1px solid rgba(128,128,128,.22); border-radius: 9px; padding: 7px 10px; margin-bottom: 6px;
            font-size: .86rem; line-height: 1.4;}
@@ -247,8 +247,8 @@ def _timeline():
         fig.add_shape(type="line", x0=i, x1=i, y0=0, y1=y * .45, line=dict(color=c, width=1.5))
         when = f'{r["date"].month}.{r["date"].day}' + (f'~{r["end"].day}' if r.get("end") else "")
         fig.add_annotation(x=i, y=y * .5, text=f"<b>{when}</b><br>{_wrap(label(r['label']), 16 if en else 9)}",
-                           showarrow=False, yanchor="bottom" if y > 0 else "top", font=dict(size=10 if en else 11),
-                           align="center")
+                           showarrow=False, yanchor="bottom" if y > 0 else "top", font=dict(size=13.5 if en else 15),
+                           align="center", name="fixed")
     # 단계 띠
     phases: dict[str, list[int]] = {}
     for i, r in enumerate(rows):
@@ -263,9 +263,9 @@ def _timeline():
         marker=dict(size=13, color=[PHASE[r["phase"]] for r in rows], line=dict(color="white", width=2)),
         customdata=[[f'{r["date"]:%Y.%m.%d}', r["phase"], r["label"]] for r in rows],
         hovertemplate="%{customdata[0]}<br><b>%{customdata[1]}</b><br>%{customdata[2]}<extra></extra>"))
-    _layout(fig, 440, margin=dict(l=10, r=10, t=10, b=10))
+    _layout(fig, 500, margin=dict(l=10, r=10, t=10, b=10))
     fig.update_yaxes(visible=False, range=[-2.75, 2.15])
-    fig.update_xaxes(visible=False, range=[-.6, n - .4])
+    fig.update_xaxes(visible=False, range=[-.95, n - .05])
     return fig
 
 
