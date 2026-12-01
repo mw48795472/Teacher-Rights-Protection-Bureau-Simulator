@@ -15,7 +15,7 @@ def test_saved_runs_round_trip_with_english(monkeypatch, tmp_path):
     assert precompute(["--offline", "--only", "1", "--out", str(tmp_path)]) == 0
     r = Retriever(load_seed())
     got = saved.load(SPECS[0], r, base=tmp_path)
-    assert got and set(got.runs) == {"integrated", "drama"} and got.max_turns == DEFAULT_TURNS
+    assert got and set(got.runs) == {"distributed", "integrated", "drama"} and got.max_turns == DEFAULT_TURNS
     for k, run in got.runs.items():
         fresh = run_agents(SPECS[0], k, r, DEFAULT_TURNS)
         assert run.metrics == fresh.metrics and run.closed == fresh.closed

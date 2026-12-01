@@ -47,7 +47,7 @@ terms:
   API 키 확인 중…: Checking API keys…
   Claude로 이야기 풀기: Tell the story with Claude
   'H1~H5: 구조·조건별 수백 건 비교, 관할 지도, 분석': 'H1–H5: hundreds of cases by structure and condition, jurisdiction map, analysis'
-  'H6: 행동마다 법령·조례로 허용·차단 판정': 'H6: each action judged allowed or blocked by law and ordinance'
+  'H6: 같은 사건을 기존 분산 구조와 교권보호단에 넣고 행동마다 법령·조례로 판정': 'H6: the same incident in the legacy distributed structure and the Protection Unit, each action judged by law and ordinance'
   Van de Ven 외 (2013): Van de Ven et al. (2013)
   · 행정구역 지도가 아닌 권역 규모 비교: · compares area sizes, not an administrative map
   ※ 기존 기관의 법적 권한과 독립성은 유지: ※ Existing agencies keep their legal powers and independence
@@ -93,7 +93,7 @@ terms:
   '개념 ① 조직환경: 개방체계와 상황이론': 'Concept ① Environment: open systems and contingency theory'
   개념 ② · Lawrence & Lorsch · Gulick: Concept ② · Lawrence & Lorsch · Gulick
   개념 ② · Thompson · Perrow: Concept ② · Thompson · Perrow
-  개념 ② · 법적 권한과 공식 구조: Concept ② · Legal authority and formal structure
+  개념 ② · 개방체계 · Chandler: Concept ② · Open systems · Chandler
   개념 ② 분업과 조정: Concept ② Division of labor and coordination
   개방체계: Open systems
   '개방체계이론 (1): 일반환경과 과업환경': 'Open systems theory (1): general and task environment'
@@ -233,7 +233,7 @@ terms:
   '비교: A 분산 구조 → B 교권보호단': 'Compare: A Distributed → B Protection Unit'
   '비교: B 교권보호단(비상근 중심) → C 인천형(상주 중심)': 'Compare: B Protection Unit (part-time) → C Incheon model (resident)'
   '비교: B0 출범 초기 → B 조례 시행 후': 'Compare: B0 Early launch → B after ordinance'
-  '비교: 드라마식 교권보호국 vs 교권보호단, 행동마다 법령·조례 판정': 'Compare: drama-style Bureau vs Protection Unit, each action judged by law'
+  '비교: A 기존 분산 구조 → B 교권보호단, 행동마다 법령·조례 판정': 'Compare: A Legacy distributed → B Protection Unit, each action judged by law'
   '비교: 20일차부터 7일간 사안 2배, 급증 구간 종결 기간 ÷ 평소 종결 기간': 'Compare: cases double for 7 days from day 20; closure time in surge ÷ normal'
   비교할 구조: Structures to compare
   비밀 업무 (막힘): Covert work (blocked)
@@ -492,7 +492,7 @@ terms:
 
     | 업무매뉴얼 (조례 제25조) | 접수·배정 기준을 통일한 매뉴얼. 없으면 분류 착오가 늘어남 |
 
-    | 드라마식 교권보호국 | 에이전트 시뮬레이션에만 나오는 가상 모델. 요원이 현장을 직접 제압하는 방식이 현실 법 체계에서 어디서 막히는지 보기 위한 비교군 |'
+    | 드라마식 교권보호국 | 에이전트 시뮬레이션에서 참고용으로 고를 수 있는 가상 모델. 요원이 현장을 직접 제압하는 방식이 현실 법 체계에서 어디서 막히는지 보여 줌 |'
   : '
 
     | Term | Meaning |
@@ -519,7 +519,7 @@ terms:
 
     | Work manual (Ord. Art. 25) | Manual unifying intake and assignment rules. Without it, misrouting increases |
 
-    | Drama-style Protection Bureau | Fictional model used only in the agent simulation. A comparison case to see where agents forcibly taking over a scene get blocked by real law |
+    | Drama-style Protection Bureau | Fictional model you can add for reference in the agent simulation. Shows where an agent forcibly taking over the scene runs into the real legal system. |
 
     '
   '''원문 링크''는 팀이 요약했지만 원문 링크가 있는 자료입니다. ''팀 요약''은 링크도 없어 원문 확인이 필요합니다.': '''Source link'' means the team summarized it but a link to the original exists. ''Team summary'' has no link, so the original needs checking.'
@@ -587,7 +587,7 @@ terms:
   각 단계 아래 수치는 기본 설정 시뮬레이션의 사안당 평균입니다 (A 분산 구조 → B 교권보호단). 실제 운영 통계가 아닙니다.: Figures under each step are per-case means from the default simulation (A Distributed → B Protection Unit). They are not real operating statistics.
   각 단계 아래 주황 칸은 시뮬레이터에서 그 단계를 보여 주는 값입니다 (기본 설정, A 분산 구조 → B 교권보호단, 가상 데이터).: The orange boxes under each step show the simulator value for that step (defaults, A Distributed → B Protection Unit, simulated data).
   '감독 구조: 교육부 → 경기 교육청 → 교육지원청 → 위원회·학교': 'Supervision: MOE → Gyeonggi Office of Education → district offices → committees and schools'
-  같은 사건을 두 조직(교권보호단과 드라마식 교권보호국)에 넣고, 인물들이 **각자 성격대로** 움직이게 해 봤어요. 그때마다 컴플라이언스 에이전트가 법령·조례를 펼쳐 보고 *이게 실제로 가능한 일인지* 판정합니다.: We put the same incident into two organizations (the Protection Unit and a drama-style Protection Bureau) and let the characters act **in character**. Each time, a compliance agent checks the laws and ordinances to judge *whether this could really happen*.
+  같은 사건을 **기존 분산 구조**와 **교권보호단**에 넣고, 인물들이 **각자 성격대로** 움직이게 해 봤어요. 그때마다 컴플라이언스 에이전트가 법령·조례를 펼쳐 보고 *이게 실제로 가능한 일인지* 판정합니다.: We put the same incident into the **legacy distributed structure** and the **Protection Unit** and let the characters act **in character**. Each time, a compliance agent checks the laws and ordinances to judge *whether this could really happen*.
   ? '검증하는 가설: H1 통합 장치(Lawrence & Lorsch·Gulick) · H2 사안 유형(Thompson·Perrow) · H3 환경 압력(Burns & Stalker) · H4 제도화(조례) · H5 인력 안정성(Van de Ven·Woodward). Home의 ''가설과 검증'' 참고.'
   : 'Hypotheses tested: H1 integrating device (Lawrence & Lorsch · Gulick) · H2 case type (Thompson · Perrow) · H3 environmental pressure (Burns & Stalker) · H4 institutionalization (ordinance) · H5 staffing stability (Van de Ven · Woodward). See ''Hypotheses and tests'' on Home.'
   경기 초·중·고 2,576곳의 교원 수 비중대로 사안이 생기고, 그 학교 관할 교육지원청의 지역교권보호위원회로 넘어갑니다. 원 크기는 사안 수, 색은 위원회 심의까지 평균 대기입니다.: Cases arise in proportion to teacher counts across Gyeonggi's 2,576 schools and go to the local committee of each school's district office. Circle size is the number of cases; color is the mean wait until committee review.
@@ -610,7 +610,7 @@ terms:
   교육지원청 위치는 시청 부근 대략 위치입니다. 지역교권보호위원회를 교육지원청에 두는 부분은 교원지위법 원문 확인이 필요합니다.: District office locations are approximate, near city hall. Placing local committees in district offices needs checking against the Teachers' Status Act.
   교육청 주도의 통합적 교권보호라는 전략을 실행하려고, 분산 구조를 교육감 직속 교권보호단과 사안별 전담관으로 재설계했다.: To carry out a strategy of office-led integrated protection, the scattered structure was redesigned into a Unit under the superintendent with case officers.
   교육활동 침해행위의 정의, 교권보호위원회, 피해교원 보호조치, 침해학생·보호자 조치를 정한 법률.: Act defining infringement of teaching, protection committees, protection measures for teachers and measures for students and parents.
-  궁금한 건 하나예요. 드라마처럼 요원이 밀어붙이면 통할까, 아니면 전담관이 조정하는 쪽이 통할까? (H6): 'One question: does an agent pushing through like in the drama work, or does officer-led coordination? (H6)'
+  궁금한 건 하나예요. 이론 3장(개방체계·Chandler)이 말하는 '기존 구조 → 새 구조' 전환이 실제 사건 흐름에서도 차이를 만들까? 선생님이 덜 뛰어다니고, 놓치는 절차가 줄고, 법 테두리 안에서 움직일까? (H6) 드라마식 교권보호국(가상)은 참고용으로 골라 볼 수 있어요.: "One question: does the 'old structure → new structure' shift from chapter 3 (open systems, Chandler) make a difference in how a real incident unfolds? Does the teacher run around less, do fewer steps get missed, and does everyone stay within the law? (H6) You can also add the fictional drama-style Bureau for reference."
   기관·제도는 있었지만, 한 사안 안에서 이 기능들을 연결·조정하는 장치가 없어 피해 교원이 직접 찾아다녀야 했다.: Agencies and programs existed, but nothing linked and coordinated these functions within a case, so the victim teacher had to go around in person.
   ? 기관의 법적 권한을 옮긴 것이 아니라, 기존 전문기관을 사안별로 연결하는 조정 기능을 더한 구조입니다. 공식 조직도나 부서 통폐합을 뜻하지 않습니다. 총괄기구가 모든 사안을 직접 처리하면 병목이 생길 수 있어 중앙의 조정과 지역의 현장 대응이 나뉘어야 합니다.
   : It adds a coordinating function that links existing specialist agencies case by case, not a transfer of legal powers. It is not an official org chart or a department merger. If the central body handled every case itself it would become a bottleneck, so central coordination and local field response have to be split.
@@ -619,7 +619,7 @@ terms:
   단순 회귀는 설명 변수가 하나라 VIF가 항상 1입니다. 여러 변수를 함께 넣어 서로의 영향을 통제한 계수와, 변수끼리 얼마나 겹치는지(VIF)를 봅니다.: A simple regression has one explanatory variable, so VIF is always 1. Here several variables go in together, giving coefficients that control for each other and how much they overlap (VIF).
   단순 회귀라 VIF = 1 (다중공선성 없음). 변수를 여러 개 넣은 VIF는 아래 다중 회귀에 있습니다.: Simple regression, so VIF = 1 (no multicollinearity). VIF with several variables is in the multiple regression below.
   드라마 「참교육」과 서이초 사건 이후 커진 사회적 요구 속에서, 경기도교육청은 왜 교권보호 업무를 교육감 직속·전담관 중심 체계로 재조직했으며, 이 체계는 어떤 조건에서 실제 교권 침해에 효과적으로 대응할 수 있는가?: Amid rising public demand after the drama "True Education" and the Seoi Elementary incident, why did the Gyeonggi Office of Education reorganize teacher-rights protection into a system under the superintendent centered on dedicated officers, and under what conditions can it respond effectively to real infringements?
-  드라마식 강제 개입(현장 제압, 직접 조사)은 현실 법체계에서 권한 초과로 막히고, 조정 중심 구조만 제도 안에서 작동한다.: Drama-style forced intervention (subduing the scene, investigating directly) is blocked as exceeding authority under real law; only a coordination-centered structure works within the system.
+  같은 사건에서 인물들이 각자 성향대로 움직여도, 새 구조(교권보호단)에서는 전담관이 사안을 묶어 교사가 직접 찾아가는 창구와 놓치는 후속 절차가 줄고, 조정은 법령·조례가 준 권한 안에서 이뤄진다.: Even when everyone acts in character in the same incident, in the new structure (the Protection Unit) an officer ties the case together, so the teacher visits fewer desks and fewer follow-up steps get missed, and coordination stays within the powers given by law and ordinance.
   드라마의 흥행은 직접 원인으로 단정하지 않고, 교권 문제가 주목받는 환경을 보여 주는 보조 사례로 둡니다. 일반환경·과업환경 구분은 3장 개방체계이론에서 다시 봅니다.: We do not claim the drama's success as a direct cause; it is a side example showing an environment where teacher-rights issues get attention. The general vs task environment distinction returns in Ch. 3 (open systems theory).
   링크는 국가법령정보센터와 경기교권보호지원센터 공식 페이지입니다. 서식·매뉴얼 파일은 `data/resources/`에 넣으면 내려받기 버튼이 생깁니다.: Links go to the official pages of the National Law Information Center and the Gyeonggi support center. Put form and manual files in `data/resources/` to get download buttons.
   '막대는 평균, 오차 막대는 95% 신뢰구간입니다. 막대 위에 마우스를 올리면 사안 수(n)가 나옵니다. 사안이 몇 건 안 되는 유형(예: 장인, 지원 5개)은 오차가 커서 순위를 읽으면 안 됩니다.': Bars are means, error bars 95% confidence intervals. Hover a bar to see the number of cases (n). Types with only a few cases (e.g. craft, 5 needs) have large errors, so do not read their ranking.
@@ -683,7 +683,7 @@ terms:
   '학생 수: KESS 시도별 학생수 (초+중+고, 4.1. 기준). 해당 연도 초·중·고 학생 수(4.1. 기준)로 나눴습니다.': 'Students: KESS students by province (elementary + middle + high, as of 4.1.). Divided by that year''s K-12 student count (as of 4.1.).'
   학생·가정에 대한 상담·복지 연계가 부족하면 교사–학부모 대립이 심해질 수 있다 (허프포스트코리아). 시뮬레이터는 이 부분을 다루지 않는다.: Without counseling and welfare links for students and families, teacher–parent conflict can deepen (HuffPost Korea). The simulator does not cover this.
   학폭 심의 / 학생 1천 명이(가) 높은 시도일수록 교권 침해 심의도 많은가: Do provinces with higher school-violence cases per 1,000 students also have more teacher-rights cases?
-  행동마다 법령·조례 근거로 허용·조건부 허용·차단을 판정합니다. 드라마식 '물리적 제지'와 '직접 사실조사'가 권한 초과로 막히는지 확인합니다.: Each action is judged allowed, conditionally allowed or blocked on the basis of laws and ordinances. Checks whether drama-style 'physical restraint' and 'direct fact-finding' are blocked as exceeding authority.
+  행동마다 법령·조례 근거로 허용·조건부 허용·차단을 판정합니다. 같은 사건을 기존 분산 구조와 교권보호단에 넣어 교사가 찾아간 창구, 놓친 절차, 권한 초과를 비교합니다.: Each action is judged allowed, conditionally allowed or blocked on the basis of laws and ordinances. Puts the same incident into the legacy distributed structure and the Protection Unit and compares desks the teacher visited, missed steps and actions exceeding authority.
   ? '- **위원회 대기가 효과를 부풀린다 (고침).** 위원회는 심각도 2 이상이면서 단순 상담·민·형사 소송이 아닌 사안만 엽니다. 그래서 지원 1~2개 사안은 위원회로 가지 않고, 3개 이상 사안만 위원회 개최 간격(A 60일, B 30일)만큼 기다립니다. ''종결까지''로 유형을 비교하면 교호적 사안의 큰 격차 대부분이 상호의존이 아니라 위원회 간격 차이입니다. 그래서 기본 지표를 **위원회 대기를 뺀 처리 기간**으로 바꾸고, Home의 H2 판정도 같은 지표로 바꿨습니다.
 
     - **분석가능성이 결과에 영향이 없었다 (고침).** 예전에는 분석가능성이 무작위로 붙는 이름표일 뿐이라 공학적과 비일상적의 차이가 전부 지원 개수에서 나왔습니다. 이제 해결 절차가 불명확한 사안은 전문가 처리 시간이 1.5배이고, 분산 구조에서는 기관을 옮길 때 40% 확률로 교사가 앞 기관에 되돌아가며, 통합 구조에서는 사례 회의(2시간) 한 번으로 흡수합니다 (`sim/engine.py`의 가정값).
