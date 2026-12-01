@@ -1,6 +1,6 @@
 """발표용: 모든 시나리오의 에이전트 시뮬레이션 결과를 미리 돌려 data/agent_runs/에 저장한다.
 
-화면 기본값(두 구조 = 통합·드라마식, 최대 행동 15회)으로 config/scenarios.yaml의 시나리오를 하나씩 돌리고,
+세 구조(기존 분산·교권보호단, 참고용 드라마식)를 최대 행동 15회로 config/scenarios.yaml의 시나리오를 하나씩 돌리고,
 English 대본까지 만들어 함께 저장한다. 시나리오 하나가 끝날 때마다 파일을 쓰므로 중간에 끊겨도
 다시 실행하면 이미 저장된 시나리오는 건너뛴다 (--force로 다시 만들기).
 
@@ -26,7 +26,7 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 
-STRUCTURE_KEYS = ["integrated", "drama"]   # 화면 기본 선택과 같다
+STRUCTURE_KEYS = ["distributed", "integrated", "drama"]   # 화면 기본(분산·교권보호단) + 참고용 드라마식
 
 
 def _run_scenario(spec: dict, retriever, turns: int, english: bool, retries: int) -> tuple[dict, dict, dict]:
@@ -100,9 +100,11 @@ def main(argv: list[str] | None = None) -> int:
     for i in picks:
         spec = specs[i]
         p = saved.path_for(spec, out)
-        if not args.force and saved.load(spec, base=out):
+        old = None if args.force else saved.load(spec, base=out)
+        if old and set(STRUCTURE_KEYS) <= set(old.runs):
             print(f"[{i + 1:>2}/{len(specs)}] {spec['name']} … 이미 있음, 건너뜀 ({p.name})", flush=True)
             continue
+        # 예전 파일(교권보호단·드라마식만)은 기존 분산 구조가 빠져 있어 다시 만든다
         print(f"[{i + 1:>2}/{len(specs)}] {spec['name']} … 실행 중", flush=True)
         try:
             runs, en, meta = _run_scenario(spec, retriever, turns, not args.no_english, args.retries)

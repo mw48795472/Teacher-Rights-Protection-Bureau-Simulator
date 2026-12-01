@@ -21,15 +21,20 @@ def test_key_moments_are_short_and_keep_blocks(monkeypatch):
 
 def test_theory_rows_match_hypotheses_offline(monkeypatch):
     rows = {r["가설"]: r for r in digest.theory_rows(_runs(monkeypatch))}
-    assert rows["H6"]["판정"] == "부합"
-    assert rows["H1"]["판정"] == "부합"
-    assert rows["H1 보조"]["판정"] == "부합"
-    assert "전담관" in digest.takeaway(list(rows.values()))
+    assert list(rows) == ["H6 · 창구", "H6 · 후속 절차", "H6 · 법적 권한", "참고"]  # 분산 → 교권보호단이 중심, 드라마식은 참고
+    assert all(r["판정"] == "부합" for r in rows.values())
+    t = digest.takeaway(list(rows.values()))
+    assert "전담관" in t and "분산" in t and "Chandler" in t
 
 
-def test_theory_rows_without_distributed_skip_h1(monkeypatch):
+def test_theory_rows_default_pair_has_no_drama_row(monkeypatch):
+    rows = digest.theory_rows(_runs(monkeypatch, ("distributed", "integrated")))
+    assert [r["가설"] for r in rows] == ["H6 · 창구", "H6 · 후속 절차", "H6 · 법적 권한"]
+
+
+def test_theory_rows_without_distributed_keep_only_reference(monkeypatch):
     rows = digest.theory_rows(_runs(monkeypatch, ("integrated", "drama")))
-    assert [r["가설"] for r in rows] == ["H6"]
+    assert [r["가설"] for r in rows] == ["참고"]
     assert "전담관" in digest.takeaway(rows) and "분산" not in digest.takeaway(rows)
 
 

@@ -19,9 +19,11 @@ from sim import insights
 st.set_page_config(page_title="에이전트 시뮬레이션", page_icon="🏫", layout="wide")
 llm_badge()
 st.title("에이전트 시뮬레이션")
-st.markdown("같은 사건을 두 조직(교권보호단과 드라마식 교권보호국)에 넣고, 인물들이 **각자 성격대로** 움직이게 해 봤어요. "
+st.markdown("같은 사건을 **기존 분산 구조**와 **교권보호단**에 넣고, 인물들이 **각자 성격대로** 움직이게 해 봤어요. "
             "그때마다 컴플라이언스 에이전트가 법령·조례를 펼쳐 보고 *이게 실제로 가능한 일인지* 판정합니다.")
-st.caption("궁금한 건 하나예요. 드라마처럼 요원이 밀어붙이면 통할까, 아니면 전담관이 조정하는 쪽이 통할까? (H6)")
+st.caption("궁금한 건 하나예요. 이론 3장(개방체계·Chandler)이 말하는 '기존 구조 → 새 구조' 전환이 실제 사건 흐름에서도 "
+           "차이를 만들까? 선생님이 덜 뛰어다니고, 놓치는 절차가 줄고, 법 테두리 안에서 움직일까? (H6) "
+           "드라마식 교권보호국(가상)은 참고용으로 골라 볼 수 있어요.")
 
 if llm_enabled():
     st.success(f"Claude 에이전트 모드 (주연·심사 {model_name()}, 조연 {minor_model_name()}). "
@@ -40,7 +42,7 @@ if n_unchecked:
 sc = scenarios()
 c1, c2, c3 = st.columns([2, 2, 1])
 pick = c1.selectbox("시나리오", range(len(sc)), format_func=lambda i: sc[i]["name"])
-keys = c2.multiselect("조직 구조", ["integrated", "drama"], default=["integrated", "drama"],
+keys = c2.multiselect("조직 구조", ["distributed", "integrated", "drama"], default=["distributed", "integrated"],
                       format_func=lambda k: STRUCTURES[k].name)
 max_turns = c3.slider("최대 행동 수", 6, MAX_TURNS, DEFAULT_TURNS, help="한 구조에서 행동은 최대 25회예요.")
 spec = sc[pick]
@@ -112,6 +114,9 @@ if live:
     runs = live["runs"]
 elif stored:
     runs = {k: r for k, r in stored.runs.items() if k in keys} or stored.runs
+    if missing := [k for k in keys if k not in stored.runs]:
+        st.info("저장된 결과에 " + ", ".join(STRUCTURES[k].name for k in missing) + "이(가) 없어요. "
+                "'새로 실행'을 누르거나 `python -m agents.precompute`로 다시 저장하면 함께 비교할 수 있어요.")
     m = stored.meta
     made = (m.get("created_at") or "")[:10]
     by = "오프라인 예시" if m.get("model") == "offline" else f"Claude {m.get('model', '')}"
